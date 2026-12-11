@@ -26,7 +26,7 @@ jobs:
           fi
           cp -a "$SRC"/. .
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -type f -print -delete
+          find . -name .DS_Store -type f -delete
           rm -f druid-magical-tribe-repo.zip .github/workflows/unzip.yml
           find . -path ./.git -prune -o -type f -print | sort
           git config user.name "github-actions[bot]"
