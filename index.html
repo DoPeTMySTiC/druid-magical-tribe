@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>DruiD MagicaL TribE — Support Evolution</title>
+<meta name="description" content="DruiD MagicaL TribE: AUM album, artists, Goa opening, art, market, NFT Vision and community. Founded in Goa, 2016.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ea; --surface:#f8f8f3; --ink:#17211c; --muted:#5a665e; --line:#cfd4c8;
+  --slate:#54687e; --forest:#17352a; --ember:#c6531d; --gold:#9a7420; --chip:#e2e6da;
+  --hero-bg:#101a17; --hero-ink:#f2ecdc; --hero-muted:#b9c2b4;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1411;--surface:#151e1a;--ink:#ece7d8;--muted:#a7b0a2;--line:#2a362f;--slate:#93a9bf;--forest:#9fc6ae;--ember:#ef8a4d;--gold:#d3ab55;--chip:#1e2a23}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin:0 0 .7rem}
+.lede{color:var(--muted);max-width:62ch;font-size:1.05rem}
+section{padding:72px 0}
+.sec-head{margin-bottom:34px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:8px;min-height:58px}
+.nav-in .mark{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-right:6px}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap}
+.nav-links a{padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:.95rem;white-space:nowrap;border-radius:999px}
+.nav-links a:hover{background:var(--chip)}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:56px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .eyebrow{color:#ef8a4d}
+.hero h1{font-size:clamp(2.9rem,7.5vw,5.4rem);letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#d3ab55}
+.hero p.sub{color:var(--hero-muted);font-size:1.12rem;max-width:52ch;margin:20px 0 28px}
+.hero-logo{border-radius:18px;width:min(480px,100%);margin-inline:auto;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid transparent;cursor:pointer;font:inherit}
+.btn-solid{background:#c6531d;color:#fff}
+.btn-ghost{border-color:#4a5a50;color:var(--hero-ink);background:transparent}
+.btn-outline{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;padding-top:24px;border-top:1px solid #2a3831}
+.stats b{font-family:Marcellus,serif;font-size:1.7rem;font-weight:400;display:block}
+.stats span{color:var(--hero-muted);font-size:.88rem}
+
+/* tracks */
+.tracks{border-top:1px solid var(--line)}
+.track{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.track .no{font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.track b{font-size:1.05rem}
+.track small{display:block;color:var(--muted)}
+.track time{font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+
+/* artists */
+.artists{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.artist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.artist.feature{grid-row:span 2;padding:0;overflow:hidden}
+.artist.feature img{width:100%;height:340px;object-fit:cover;object-position:top}
+.artist.feature .pad{padding:24px}
+.artist h3{font-size:1.55rem;margin-bottom:6px}
+.artist .where{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.artist p{color:var(--muted);margin:10px 0 0}
+.tag{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:.82rem}
+
+/* gatherings */
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.place{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface)}
+.place h3{font-size:2rem}
+.place p{color:var(--muted)}
+
+/* art split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%}
+.motifs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.motifs span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface)}
+
+/* market */
+.market-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chip{min-height:40px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.chip[aria-pressed="true"]{background:var(--forest);color:var(--bg);border-color:var(--forest)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:#d3ab55;color:#141a16;border-color:#d3ab55}}
+.market-tools input,.market-tools select{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.market-tools input{flex:1 1 180px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.product{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.product h3{font-size:1.18rem;line-height:1.25}
+.product .kind{color:var(--muted);font-size:.9rem}
+.product .row{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:Marcellus,serif;font-size:1.45rem}
+.enquire{min-height:40px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.92rem}
+.empty{color:var(--muted);padding:28px 0}
+
+/* album / nft */
+.album-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.buy-card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
+.buy-card h3{font-size:1.6rem;margin-bottom:8px}.buy-card p{color:var(--muted)}
+.nft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.nft-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.nft-grid img{width:100%;aspect-ratio:1;object-fit:cover}.nft-grid figcaption{padding:12px 14px;color:var(--muted);font-size:.92rem}
+.placeholder{border:1px dashed var(--gold);border-radius:14px;padding:18px;color:var(--muted);background:var(--surface);margin-top:12px}
+.social a{text-decoration:none}.social a:hover{text-decoration:underline}
+@media(max-width:860px){.album-grid,.nft-grid{grid-template-columns:1fr}}
+/* contact / move */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.social{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.social li{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.social span{color:var(--muted)}
+.social b{font-family:"IBM Plex Mono",monospace;font-weight:500;word-break:break-all}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace}
+.steps p{margin:3px 0 0;color:var(--muted)}
+.note{background:var(--chip);border-radius:14px;padding:18px 20px;margin-top:22px;color:var(--ink)}
+.note p{margin:0}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  section{padding:52px 0}
+  .hero-grid,.split,.two{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .artists,.places,.products{grid-template-columns:1fr 1fr}
+  .artist.feature{grid-column:span 2}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .artists,.places,.products{grid-template-columns:1fr}
+  .artist.feature{grid-column:auto}
+  .stats{gap:20px}
+  .track{grid-template-columns:32px 1fr auto}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="wrap nav-in">
+    <img class="mark" src="assets/tree-of-life.png" alt="">
+    <div class="nav-links">
+      <a href="#groves">Groves</a><a href="#album">AUM Album</a><a href="#artists">Artists</a><a href="#gatherings">Goa Opening</a>
+      <a href="#art">Art &amp; Deco</a><a href="#market">Market</a><a href="#nft-vision">NFT Vision</a><a href="#community">Community · Κοινότητα</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="groves">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Founded in Goa · 2016</p>
+      <h1>Support <em>Evolution</em></h1>
+      <p class="sub">DruiD MagicaL TribE is a tribe of sound, art and gathering — Love, Light &amp; Darkness, born in Goa in 2016, where it all began with our opening, and growing now toward Rafina / Evia, Greece.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#album">AUM — new album</a>
+        <a class="btn btn-ghost" href="#market">Enter the market</a>
+      </div>
+      <div class="stats">
+        <div><b>3</b><span>artists in the grove</span></div>
+        <div><b>Goa</b><span>where it began · opening</span></div>
+        <div><b>11</b><span>pieces in the market</span></div>
+      </div>
+    </div>
+    <img class="hero-logo" src="assets/logo.jpg" alt="DruiD MagicaL TribE — Tree of Life inside a Celtic knot circle">
+  </div>
+</header>
+
+<main>
+<section id="album" aria-labelledby="releases-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">New album · promote first</p><h2 id="releases-h">AUM (Augmented Mentality)</h2>
+<p class="lede">By CyBeRpRiEsT, compiled by CyBeRpRiEsT and produced by DMT Records. Released 12 October 2026. Marketing and ISRC permissions are ready — buckle up. Only John’s album is for sale and promoted first for now.</p></div>
+<div class="tracks">
+<div class="track"><span class="no">01</span><div><b>AUM (Augmented Mentality)</b><small>CyBeRpRiEsT</small></div><time>7:02</time></div>
+<div class="track"><span class="no">02</span><div><b>DaRkEnDeR</b><small>CyBeRpRiEsT</small></div><time>8:38</time></div>
+<div class="track"><span class="no">03</span><div><b>DREAMER</b><small>CyBeRpRiEsT</small></div><time>5:49</time></div>
+<div class="track"><span class="no">04</span><div><b>DOUBTS?</b><small>CyBeRpRiEsT</small></div><time>7:52</time></div>
+<div class="track"><span class="no">05</span><div><b>General Knowledge</b><small>CyBeRpRiEsT</small></div><time>5:37</time></div>
+<div class="track"><span class="no">06</span><div><b>ZEUS (V2)</b><small>CyBeRpRiEsT · ZEUS (V4) music video on DMTV / YouTube</small></div><time>7:21</time></div></div>
+<div class="album-grid">
+<article class="buy-card"><p class="eyebrow">Digital · Bandcamp</p><h3>Digital album — $18+</h3><p>Streaming + high-quality download, 6 tracks, 42:19.</p><p><a class="btn btn-solid" href="https://druidmagicaltribe.bandcamp.com/album/aum-augmented-mentality" target="_blank" rel="noopener">Buy / listen on Bandcamp</a></p></article>
+<article class="buy-card"><p class="eyebrow">Vinyl · Elastic Stage</p><h3>Special-edition 12" vinyl — $38.90</h3><p>Price shown with US shipping setting; final price varies by country.</p><p><a class="btn btn-solid" href="https://elasticstage.com/soundcloud/releases/cyberpriest-aum-augmented-mentality-album" target="_blank" rel="noopener">Order vinyl on Elastic Stage</a></p></article></div>
+<div class="note"><p><strong>Also provided to the tribe — not for sale here:</strong> tracks by oxyo and ZENON (“Time is an illusion”) were provided / sent to John and stay listed with respect; they are not promoted for sale. Old audio files / players are removed — AUM is the release we push first.</p></div>
+</div></section>
+
+<section id="artists" aria-labelledby="artists-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Love, Light &amp; Darkness</p>
+      <h2 id="artists-h">The artists</h2>
+      <p class="lede">Skyholders are the co-founders — here the 25 Founders will also be placed as they sign in. Skyholders above, Undertakers below.</p>
+    </div>
+    <div class="artists">
+      <article class="artist feature">
+        <img src="assets/cyberpriest.jpg" alt="CyBeRpRiEsT, founder of DruiD MagicaL TribE, pencil-sketch portrait">
+        <div class="pad">
+          <p class="where">Athens · Founder</p>
+          <h3>CyBeRpRiEsT</h3>
+          <p>Founder of the tribe. Producer and the hand on the root of the tree — the grove grows from here.</p>
+          <span class="tag">Skyholder</span>
+        </div>
+      </article>
+      <article class="artist"><p class="where">Kerala, India</p><h3>kalikripa</h3><p>Manas Krishna — dark and experimental. Co-founder of DMT Records, half and half with CyBeRpRiEsT. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Athens</p><h3>Optium</h3><p>Forest and dark sounds from Athens. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Skyholder</p><h3>Myrto Kozpani</h3><p>Advises and supports the tribe in everything.</p><div class="placeholder">Photo to be provided by John.</div><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Athens</p><h3>OM Chandra Chaitanya</h3><p>Skyholder from Athens.</p><p><a href="https://www.facebook.com/omchandrachaitanya" target="_blank" rel="noopener">facebook.com/omchandrachaitanya</a></p><span class="tag">Skyholder</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="gatherings" aria-labelledby="gatherings-h" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Gatherings</p>
+      <h2 id="gatherings-h">Where the tribe meets</h2>
+      <p class="lede">One root: Goa, where it all began and we had our opening. New gatherings are announced through the tribe’s social channels.</p>
+    </div>
+    <div class="places">
+      <article class="place"><h3>Goa</h3><p>Where it began in 2016 — the original ground of DruiD MagicaL TribE and our opening.</p><div class="placeholder">Goa opening pictures: to be provided by John — placeholder, no fake photos.</div></article>
+      <article class="place"><h3>Rafina / Evia</h3><p>The community ground we are building now in Greece — see Community below.</p><div class="placeholder">Land pictures: to be provided by John.</div></article>
+      <article class="place"><h3>Psy Forest</h3><p>Our own planned festival, part of the community vision.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="art" aria-labelledby="art-h">
+  <div class="wrap" style="text-align:center;margin-bottom:28px"><figure style="margin:0"><img src="assets/tree-of-life.png" alt="DruiD MagicaL TribE logo — Tree of Life" style="width:min(220px,60vw);height:auto;margin-inline:auto"><figcaption style="color:var(--muted);margin-top:8px">DruiD MagicaL TribE logo — Tree of Life</figcaption></figure></div>
+  <div class="wrap split">
+    <figure style="margin:0"><img src="assets/fluid-art.jpg" alt="Detail of John’s oil painting on granite — golden yellow-orange fiery druid in the centre, hat visible"><figcaption style="color:var(--muted);margin-top:10px">Detail of John’s own drawing on granite, oil painting — a druid. The golden yellow-orange fiery druid in the centre, with his hat.</figcaption></figure>
+    <div>
+      <p class="eyebrow">Art &amp; Deco</p>
+      <h2 id="art-h">Symbols that hold the grove</h2>
+      <p class="lede" style="margin-top:16px">The Tree of Life at the centre, roots and branches inside the knot that never ends. Around it, the Spiral — geometry the tribe decorates, wears and dances inside. There is no flower mandala in our logo.</p>
+      <div class="motifs"><span>Tree of Life</span><span>Spiral</span></div>
+      <div class="note" style="margin-top:28px;text-align:left"><p><strong>DruiD Restaurant — food for the soul.</strong> John holds Greek Culinary Arts European Gourmet and DCT Switzerland European Gourmet Chocolate and Pastry, plus F&amp;B Management. DruiD Restaurant can offer its services at festival grounds or at selected members’ spaces, and larger receptions at friends’ larger venues — organised in advance, to high standards. DruiD MagicaL TribE produce (vegetables, dairy and other products) can support receptions, limited to supply.</p><p><strong>Beery Beery, Plateia Dimitrakou, Rafina</strong> — collaboration: physical copies of the AUM vinyl for sale there, a stand with our products, and small events with catering by DruiD Restaurant. <a href="https://www.facebook.com/DruiD.cafe.restaurant/" target="_blank" rel="noopener">DruiD.cafe.restaurant</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="market" aria-labelledby="market-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Market</p>
+      <h2 id="market-h">Made by the tribe's hands</h2>
+      <p class="lede">El Venado Electrico stands beside the tribe’s own pieces — 11 pieces. All income goes to the benefit of DruiD MagicaL TribE. We are still small, artisanal and non-profit — most products are limited supply, made for the wellbeing of the tribe, not commercial profit. Prices other than Limited Hoodie €125 and DruiD T-Shirt €35 are to be double-checked with suppliers (site dormant at least 6 years). Enquire by email.</p><div class="motifs"><span>Clothing</span><span>Our own produce</span><span>Honey · Μέλι</span><span>Spoon sweets · Γλυκά του κουταλιού</span><span>Canned organic · Κονσερβοποιημένα βιολογικά</span><span>Mother Nature products</span><span>NFT Vision</span></div><p class="lede">Market tabs will also carry products we produce ourselves — packaged honey, spoon sweets, canned organic goods and more that Mother Nature offers — limited supply, as available.</p>
+    </div>
+    <div class="market-tools">
+      <button class="chip" data-filter="all" aria-pressed="true">All 11</button>
+      <button class="chip" data-filter="tops" aria-pressed="false">Tops &amp; tees</button>
+      <button class="chip" data-filter="hoodies" aria-pressed="false">Hoodies</button>
+      <button class="chip" data-filter="macrame" aria-pressed="false">Macramé</button>
+      <input id="search" type="search" placeholder="Search the market…" aria-label="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="listed">As listed</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="products" id="products"></div>
+    <p class="empty" id="empty" hidden>Nothing in the market matches that — try another word.</p>
+  </div>
+</section>
+
+<section id="nft-vision" aria-labelledby="nft-h"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Market tab · NFTs</p><h2 id="nft-h">DruiD MagicaL TribE Vision</h2>
+<p class="lede">Our NFTs are not only digital — they are also physical. When you buy one of our NFTs, you also get a good-quality T-shirt with the design of the NFT you bought. Full details are written in each NFT listing on Rarible. Most pieces are 0.05 ETH.</p></div>
+<div class="nft-grid">
+<figure><img src="https://images.og.rarible.com/prod/image/upload/t_image_big/prod-itemImages/0xc9154424b823b10579895ccbe442d41b9abd96ed:57681448148514604225434056902157335103937987973427689119834052025203648626696/0c1d9e48" alt="DREAMER NFT artwork"><figcaption>DREAMER · 0.05 ETH · NFT + T-shirt</figcaption></figure>
+<figure><img src="assets/tree-of-life.png" alt="Tree of Life — DruiD MagicaL TribE"><figcaption>Tree of Life series · 0.05 ETH · NFT + T-shirt</figcaption></figure>
+<figure><img src="assets/logo.jpg" alt="DruiD MagicaL TribE Vision"><figcaption>KaliKripa, dragons, mandalas and more — see the full sale</figcaption></figure></div>
+<p><a class="btn btn-solid" href="https://og.rarible.com/DruiD_MagicaL_TribE/sale" target="_blank" rel="noopener">All NFTs on sale — Rarible</a> <a class="btn btn-outline" href="https://rarible.com/DruiD_MagicaL_TribE/" target="_blank" rel="noopener">rarible.com/DruiD_MagicaL_TribE</a></p>
+<p class="lede">One central link, a few selected images — the website stays light. Final NFT image selection: John to confirm / provide screenshots.</p>
+</div></section>
+
+<section id="community" aria-labelledby="community-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Community · Κοινότητα — Rafina / Evia, Greece</p>
+      <h2 id="community-h">Less money, more life · Λιγότερα χρήματα, περισσότερη ζωή</h2>
+      <p class="lede">DruiD MagicaL TribE is building from scratch a self-sufficient, natural community in Greece: 1 στρέμμα in Rafina and 1 στρέμμα in Evia, with a plan to buy 4 more near the Evia land. Original non-hybrid seeds, solar power, tools, music, painting, care for animals, our own food, and with nature’s help and knowledge of herbs, care for conditions that can be treated that way — not a pharmacy, and our own Psy Forest festival. We love technology and use it for our benefit, in favour of nature — not against her.</p>
+      <p class="lede">Χτίζουμε από το μηδέν μια αυτοδύναμη, φυσική κοινότητα στην Ελλάδα: 1 στρέμμα στη Ραφήνα και 1 στρέμμα στην Εύβοια, με σχέδιο αγοράς άλλων 4 στρεμμάτων κοντά στη γη της Εύβοιας. Αυθεντικοί μη υβριδικοί σπόροι, ηλιακή ενέργεια, εργαλεία, μουσική, ζωγραφική, φροντίδα ζώων, δική μας τροφή, και με τη βοήθεια της φύσης και τη γνώση των βοτάνων φροντίδα για ασθένειες που μπορούν να αντιμετωπιστούν έτσι — όχι φαρμακείο, και το δικό μας φεστιβάλ Psy Forest. Η τεχνολογία υπέρ της φύσης, όχι εναντίον της.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="font-size:1.7rem;margin-bottom:14px">How to take part · Πώς συμμετέχεις</h3>
+        <ol class="steps">
+          <li><div><strong>Read the invitation · Διάβασε την πρόσκληση</strong><p>Who we look for: not money-oriented, physically and mentally stable, willing to live in Greece, ready to start from zero, work, build, grow and share. · Όχι προσανατολισμένοι στο χρήμα, σταθεροί, πρόθυμοι να ζήσουν στην Ελλάδα, έτοιμοι να ξεκινήσουν από το μηδέν.</p></div></li>
+          <li><div><strong>General form · Γενική φόρμα</strong><p>The simple first step, no legal commitment. Fill in only what is necessary and email it. · Το απλό πρώτο βήμα, χωρίς νομική δέσμευση.</p></div></li>
+          <li><div><strong>The 25 Founders · Οι 25 Ιδρυτές</strong><p>The strict path: the Founding Group of 25 (Ιδρυτική Ομάδα των 25) is the base that will sign into a non-profit legal entity, with legal, financial, practical and moral responsibility. 18+, lawful residence in Greece, long-term commitment. Submitting the form does not create membership. · Η αυστηρή διαδρομή, με μακροπρόθεσμη δέσμευση.</p></div></li>
+          <li><div><strong>Send it · Στείλ' τη</strong><p><a href="mailto:druidmagicaltribe.in@gmail.com?subject=DruiD%20MagicaL%20TribE%20application">druidmagicaltribe.in@gmail.com</a> — every application is read. · Διαβάζουμε κάθε αίτηση.</p></div></li>
+        </ol>
+        <div class="note"><p><strong>Drafts v0.1, 13 November 2026.</strong> The statutes, internal regulation and code of conduct are drafts for discussion, kept as-is. Before any signature or legal use they must be checked by a lawyer/notary in Greece. · Τα νομικά κείμενα είναι προσχέδια· πριν από υπογραφή, έλεγχος από δικηγόρο στην Ελλάδα.</p></div>
+      </div>
+      <div>
+        <h3 style="font-size:1.7rem;margin-bottom:14px">Documents · Έγγραφα (PDF, GR + EN)</h3>
+        <ul class="social" style="margin-top:0">
+          <li><span>00 · Complete material · Πλήρες υλικό</span><b><a href="documents/00-complete-material-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>01 · Open invitation · Ανοιχτή πρόσκληση</span><b><a href="documents/01-invitation-post-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>02 · General application · Γενική φόρμα</span><b><a href="documents/02-general-application-form-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>03 · Founding Group of 25 · Ιδρυτική Ομάδα των 25</span><b><a href="documents/03-founding-group-of-25-form-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>04 · Draft statutes · Προσχέδιο καταστατικού</span><b><a href="documents/04-draft-statutes-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>05 · Internal regulation · Εσωτερικός κανονισμός</span><b><a href="documents/05-internal-regulation-gr-en.pdf" download>PDF ↓</a></b></li>
+          <li><span>06 · Code of conduct · Κώδικας συμπεριφοράς</span><b><a href="documents/06-code-of-conduct-gr-en.pdf" download>PDF ↓</a></b></li>
+        </ul>
+        <details style="margin-top:20px"><summary style="cursor:pointer;font-weight:600">FAQ · Συχνές ερωτήσεις</summary>
+          <p><strong>Is this a festival ticket or a visit?</strong> The Founding Group of 25 is a long-term commitment, not a visit. In a way it is also a ticket: those who support building DruiD MagicaL TribE from the start — through NFTs and through merch made by John, the central core who receives and invests everything into the vision — will get a very large discount at all our events. · <strong>Είναι εισιτήριο ή επίσκεψη;</strong> Οι 25 είναι μακροπρόθεσμη δέσμευση· κατά κάποιον τρόπο είναι και εισιτήριο, με πολύ μεγάλη έκπτωση στα event για όσους στηρίζουν εξ αρχής, μέσω NFT και merch.</p>
+          <p><strong>Do I need money?</strong> The aim is as little money as possible, as much self-sufficiency as possible — honesty about what you can contribute matters more. · <strong>Χρειάζονται χρήματα;</strong> Στόχος όσο το δυνατόν λιγότερα χρήματα, περισσότερη αυτάρκεια.</p>
+          <p><strong>What happens after I apply?</strong> We read every application and reply as soon as we can; founding membership is granted only by formal decision of the collective. · <strong>Μετά την αίτηση;</strong> Διαβάζουμε κάθε αίτηση· η ιδρυτική ιδιότητα δίνεται μόνο με επίσημη απόφαση.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-h">Write to the tribe</h2>
+      <p class="lede" style="margin-top:14px">Bookings, AUM album, market / NFT orders, community applications, or simply to say the tree reached you.</p>
+      <div class="cta-row" style="margin-top:20px">
+        <a class="btn btn-solid" href="mailto:druidmagicaltribe.in@gmail.com">druidmagicaltribe.in@gmail.com</a>
+        <button class="btn btn-outline" id="copy-email" type="button">Copy email</button>
+      </div>
+      <ul class="social">
+        <li><span>Facebook · DruiD MagicaL TribE</span><b><a href="https://www.facebook.com/DruiDMagicaLTribE/" target="_blank" rel="noopener">DruiDMagicaLTribE</a></b></li>
+        <li><span>Facebook · CyBeRpRiEsT</span><b><a href="https://www.facebook.com/djcyberpriest/" target="_blank" rel="noopener">djcyberpriest</a></b></li>
+        <li><span>Facebook · DruiD VisioN</span><b><a href="https://www.facebook.com/DruiDVisioN/" target="_blank" rel="noopener">DruiDVisioN</a></b></li>
+        <li><span>Facebook · CHiLLoM</span><b><a href="https://www.facebook.com/djChillOM/" target="_blank" rel="noopener">djChillOM</a></b></li>
+        <li><span>Facebook · DMT Merch</span><b><a href="https://www.facebook.com/DMTMerch/" target="_blank" rel="noopener">DMTMerch</a></b></li>
+        <li><span>Facebook · DruiD cafe restaurant</span><b><a href="https://www.facebook.com/DruiD.cafe.restaurant/" target="_blank" rel="noopener">DruiD.cafe.restaurant</a></b></li>
+        <li><span>Instagram</span><b><a href="https://www.instagram.com/druidmagicaltribe/" target="_blank" rel="noopener">@druidmagicaltribe</a></b></li>
+        <li><span>SoundCloud · DruiD MagicaL TribE</span><b><a href="https://soundcloud.com/druidmagicaltribe" target="_blank" rel="noopener">druidmagicaltribe</a></b></li>
+        <li><span>SoundCloud · CyBeRpRiEsT (followers-only)</span><b><a href="https://soundcloud.com/cyberpriest" target="_blank" rel="noopener">cyberpriest — push follow</a></b></li>
+        <li><span>YouTube · DMTV</span><b><a href="https://www.youtube.com/@druidmagicaltribe" target="_blank" rel="noopener">@druidmagicaltribe · ZEUS (V4)</a></b></li>
+        <li><span>Bandcamp · AUM digital</span><b><a href="https://druidmagicaltribe.bandcamp.com/album/aum-augmented-mentality" target="_blank" rel="noopener">AUM $18+</a></b></li>
+        <li><span>Elastic Stage · AUM vinyl</span><b><a href="https://elasticstage.com/soundcloud/releases/cyberpriest-aum-augmented-mentality-album" target="_blank" rel="noopener">AUM vinyl $38.90</a></b></li>
+        <li><span>Rarible · NFT Vision</span><b><a href="https://og.rarible.com/DruiD_MagicaL_TribE/sale" target="_blank" rel="noopener">NFTs on sale · 0.05 ETH</a></b></li>
+        <li><span>Torum</span><b><a href="https://www.torum.com/u/dmtvision" target="_blank" rel="noopener">dmtvision</a></b></li>
+        <li><span>Twitch</span><b><a href="https://www.twitch.tv/DruiD_MagicaL_TribE" target="_blank" rel="noopener">DruiD_MagicaL_TribE</a></b></li>
+        <li><span>Discord</span><b><a href="https://discord.gg/peTPQkZSH9" target="_blank" rel="noopener">Join Discord</a></b></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">The move</p>
+      <h2>From Wix to GitHub</h2>
+      <p class="lede" style="margin:14px 0 8px">This assembled draft is ready for John to approve — one file plus artwork and community PDFs, ready for the GitHub repository druid-magical-tribe and GitHub Pages.</p>
+      <ol class="steps">
+        <li><div><strong>Approve this rebuild</strong><p>John gives the word — the general decides.</p></div></li>
+        <li><div><strong>Create the repository</strong><p>A public GitHub repo for Druid Magical Tribe.</p></div></li>
+        <li><div><strong>Push the site</strong><p>This page and its images go up exactly as they are.</p></div></li>
+        <li><div><strong>Switch on GitHub Pages</strong><p>The site goes live on a github.io address.</p></div></li>
+        <li><div><strong>Add the domain when ready</strong><p>druidmagicaltribe.com can point here later.</p></div></li>
+      </ol>
+      <div class="note"><p><strong>Still missing:</strong> Goa opening pictures and Rafina/Evia land pictures (John to provide), final selected NFT screenshots, product photos. Old audio players are removed on purpose. Market orders go by email. The old site stays at <a href="https://cyberpriest.wixsite.com/druidmagicaltribe">cyberpriest.wixsite.com/druidmagicaltribe</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/tree-of-life.png" alt="">
+    <div>© DruiD MagicaL TribE · Support Evolution<br>Love, Light &amp; Darkness — since Goa, 2016.</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status">Email copied</div>
+
+<script>
+var PRODUCTS=[
+ {name:"Moksha Macraments #2",kind:"Macramé",cat:"macrame",price:4},
+ {name:"Moksha Macraments #1",kind:"Macramé",cat:"macrame",price:12},
+ {name:"Ashna Top #2",kind:"Top",cat:"tops",price:25},
+ {name:"Ashna Top #1",kind:"Top",cat:"tops",price:25},
+ {name:"El Venado T-Shirt #2",kind:"El Venado Electrico",cat:"tops",price:25},
+ {name:"El Venado T-Shirt #1",kind:"El Venado Electrico",cat:"tops",price:25},
+ {name:"Organic Cotton T-Shirt #2",kind:"DruiD MagicaL TribE",cat:"tops",price:30},
+ {name:"Organic Cotton T-Shirt #1",kind:"DruiD MagicaL TribE",cat:"tops",price:30},
+ {name:"Limited Hoodie #2",kind:"DruiD MagicaL TribE",cat:"hoodies",price:125},
+ {name:"Limited Hoodie #1",kind:"DruiD MagicaL TribE",cat:"hoodies",price:125},
+ {name:"DruiD T-Shirt",kind:"DruiD MagicaL TribE",cat:"tops",price:35}
+];
+var filter="all";
+var box=document.getElementById("products"),empty=document.getElementById("empty");
+function render(){
+  var q=document.getElementById("search").value.trim().toLowerCase();
+  var sort=document.getElementById("sort").value;
+  var list=PRODUCTS.filter(function(p){
+    return (filter==="all"||p.cat===filter)&&(!q||(p.name+" "+p.kind).toLowerCase().indexOf(q)>-1);
+  });
+  if(sort==="low")list=list.slice().sort(function(a,b){return a.price-b.price});
+  if(sort==="high")list=list.slice().sort(function(a,b){return b.price-a.price});
+  box.innerHTML=list.map(function(p){
+    var subject=encodeURIComponent("Market enquiry: "+p.name+" (€"+p.price+")");
+    return '<article class="product"><h3>'+p.name+'</h3><span class="kind">'+p.kind+'</span>'+
+      '<div class="row"><span class="price">€'+p.price+'</span>'+
+      '<a class="enquire" href="mailto:druidmagicaltribe.in@gmail.com?subject='+subject+'">Enquire</a></div></article>';
+  }).join("");
+  empty.hidden=list.length>0;
+}
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    filter=chip.getAttribute("data-filter");
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false")});
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+render();
+
+document.getElementById("copy-email").addEventListener("click",function(){
+  var email="druidmagicaltribe.in@gmail.com",toast=document.getElementById("toast");
+  function done(){toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},2200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,done)}
+  else{done()}
+});
+</script>
+</body>
+</html>
