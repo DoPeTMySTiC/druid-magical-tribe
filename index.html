@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/dmt-records-logo-black.png">
 <title>DruiD MagicaL TribE — Support Evolution</title>
 <meta name="description" content="DruiD MagicaL TribE: AUM album, artists, Goa opening, art, market, NFT Vision and community. Founded in Goa, 2016.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,12 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,
 .artist h3{font-size:1.55rem;margin-bottom:6px}
 .artist .where{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .artist p{color:var(--muted);margin:10px 0 0}
-.tag{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:.82rem}
+.tag{display:inline-block;margin-top:14px;margin-right:6px;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:.82rem}
+.artist .photo{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.cover-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cover-grid img{width:100%;aspect-ratio:1;object-fit:cover}.cover-grid figcaption{padding:12px 14px;color:var(--muted);font-size:.92rem}
+@media(max-width:860px){.cover-grid{grid-template-columns:1fr}}
 
 /* gatherings */
 .places{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -177,7 +182,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
         <div><b>11</b><span>pieces in the market</span></div>
       </div>
     </div>
-    <img class="hero-logo" src="assets/logo.jpg" alt="DruiD MagicaL TribE — Tree of Life inside a Celtic knot circle">
+    <img class="hero-logo" src="assets/dmt-records-logo-black.png" alt="DruiD MagicaL TribE — Tree of Life inside a Celtic knot circle, DMT Records logo">
   </div>
 </header>
 
@@ -185,6 +190,11 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
 <section id="album" aria-labelledby="releases-h"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">New album · promote first</p><h2 id="releases-h">AUM (Augmented Mentality)</h2>
 <p class="lede">By CyBeRpRiEsT, compiled by CyBeRpRiEsT and produced by DMT Records. Released 12 October 2026. Marketing and ISRC permissions are ready — buckle up. Only John’s album is for sale and promoted first for now.</p></div>
+<div class="cover-grid">
+<figure><img src="assets/aum-cover.jpg" alt="AUM (Augmented Mentality) album cover — glowing Om symbol in a psychedelic forest under a full moon"><figcaption>AUM (Augmented Mentality) — album cover</figcaption></figure>
+<figure><img src="assets/doubts-cover.jpg" alt="DOUBTS? cover art — hooded druids in a psychedelic forest"><figcaption>DOUBTS? — cover art</figcaption></figure>
+<figure><img src="assets/zeus-cover.jpg" alt="ZEUS cover art — Zeus with lightning in a forest, roots for legs"><figcaption>ZEUS — cover art</figcaption></figure>
+</div>
 <div class="tracks">
 <div class="track"><span class="no">01</span><div><b>AUM (Augmented Mentality)</b><small>CyBeRpRiEsT</small></div><time>7:02</time></div>
 <div class="track"><span class="no">02</span><div><b>DaRkEnDeR</b><small>CyBeRpRiEsT</small></div><time>8:38</time></div>
@@ -209,16 +219,16 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
       <article class="artist feature">
         <img src="assets/cyberpriest.jpg" alt="CyBeRpRiEsT, founder of DruiD MagicaL TribE, pencil-sketch portrait">
         <div class="pad">
-          <p class="where">Athens · Founder</p>
+          <p class="where">Athens, Greece</p>
           <h3>CyBeRpRiEsT</h3>
           <p>Founder of the tribe. Producer and the hand on the root of the tree — the grove grows from here.</p>
-          <span class="tag">Skyholder</span>
+          <span class="tag">Founder</span><span class="tag">Skyholder</span><img src="assets/cyberpriest-logo.png" alt="CyBeRpRiEsT logo" style="width:120px;height:120px;object-fit:cover;border-radius:12px;margin-top:16px">
         </div>
       </article>
-      <article class="artist"><p class="where">Kerala, India</p><h3>kalikripa</h3><p>Manas Krishna — dark and experimental. Co-founder of DMT Records, half and half with CyBeRpRiEsT. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
-      <article class="artist"><p class="where">Athens</p><h3>Optium</h3><p>Forest and dark sounds from Athens. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
-      <article class="artist"><p class="where">Skyholder</p><h3>Myrto Kozpani</h3><p>Advises and supports the tribe in everything.</p><div class="placeholder">Photo to be provided by John.</div><span class="tag">Skyholder</span></article>
-      <article class="artist"><p class="where">Athens</p><h3>OM Chandra Chaitanya</h3><p>Skyholder from Athens.</p><p><a href="https://www.facebook.com/omchandrachaitanya" target="_blank" rel="noopener">facebook.com/omchandrachaitanya</a></p><span class="tag">Skyholder</span></article>
+      <article class="artist"><img class="photo" src="assets/kalikripa.jpg" alt="kalikripa — Manas Krishna"><p class="where">Kerala, India</p><h3>kalikripa</h3><p>Manas Krishna — dark and experimental. Co-founder of DMT Records, half and half with CyBeRpRiEsT. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Athens, Greece</p><h3>Optium</h3><p>Forest and dark sounds from Athens. A friend John knows personally.</p><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Athens, Greece</p><h3>Myrto Kozpani</h3><p>Advises and supports the tribe in everything.</p><div class="placeholder">Photo to be provided by John.</div><span class="tag">Skyholder</span></article>
+      <article class="artist"><p class="where">Athens, Greece</p><h3>OM Chandra Chaitanya</h3><p>Skyholder from Athens.</p><p><a href="https://www.facebook.com/omchandrachaitanya" target="_blank" rel="noopener">facebook.com/omchandrachaitanya</a></p><span class="tag">Skyholder</span></article>
     </div>
   </div>
 </section>
@@ -239,7 +249,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
 </section>
 
 <section id="art" aria-labelledby="art-h">
-  <div class="wrap" style="text-align:center;margin-bottom:28px"><figure style="margin:0"><img src="assets/tree-of-life.png" alt="DruiD MagicaL TribE logo — Tree of Life" style="width:min(220px,60vw);height:auto;margin-inline:auto"><figcaption style="color:var(--muted);margin-top:8px">DruiD MagicaL TribE logo — Tree of Life</figcaption></figure></div>
+  <div class="wrap" style="text-align:center;margin-bottom:28px"><figure style="margin:0"><img src="assets/dmt-records-logo-black.png" alt="DruiD MagicaL TribE logo — Tree of Life, DMT Records" style="width:min(260px,60vw);height:auto;margin-inline:auto;border-radius:16px"><figcaption style="color:var(--muted);margin-top:8px">DruiD MagicaL TribE logo — Tree of Life · DMT Records</figcaption></figure></div>
   <div class="wrap split">
     <figure style="margin:0"><img src="assets/fluid-art.jpg" alt="Detail of John’s oil painting on granite — golden yellow-orange fiery druid in the centre, hat visible"><figcaption style="color:var(--muted);margin-top:10px">Detail of John’s own drawing on granite, oil painting — a druid. The golden yellow-orange fiery druid in the centre, with his hat.</figcaption></figure>
     <div>

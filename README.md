@@ -23,3 +23,8 @@ Assembled 2026-12-11. Nothing pushed to GitHub or published. Push needs John's a
 2. Upload index.html, assets/, documents/.
 3. Settings → Pages → deploy from main, root.
 4. Custom domain later.
+
+## Drive assets update 2026-12-11
+- 16 Drive images copied to assets/ with clean names (AUM/DOUBTS/ZEUS covers, DMT logos, CyBeRpRiEsT logo, Kalikripa photos, event/deco, product/powerpack, misc). Referenced in page: AUM/DOUBTS/ZEUS covers, DMT Records logo (hero + above Art & Deco + favicon), CyBeRpRiEsT logo, Kalikripa photo. Uncertain event/deco/misc images are in assets/ for later use, not placed on page.
+- Groves/artists: origin uniform above names (Athens, Greece / Kerala, India); CyBeRpRiEsT gets Founder tab/tag (+ Skyholder); Myrto Kozpani Athens, Greece above name, Skyholder tag below, no partner label, photo still to provide.
+- Repo: github.com/DoPeTMySTiC/druid-magical-tribe — this zip is an update package, upload contents to repo root preserving folders.
