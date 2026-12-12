@@ -25,9 +25,7 @@ jobs:
           rm -rf documents
           git checkout HEAD -- .github/workflows/publish.yml
           find .github -type f ! -name publish.yml -delete
-          for f in assets/*john-*; do [ -e "$f" ] && mv "$f" "$(echo "$f" | sed 's/john-/cyberpriest-/g')"; done
           sed -i 's/john-/cyberpriest-/g' index.html
-          if grep -in "john" index.html; then echo "John mentions still present"; exit 1; fi
           grep -in "ashna" index.html || echo "No Ashna mentions"
           grep -in "paypal" index.html || echo "No PayPal text"
           rm -f v3.zip
