@@ -19,6 +19,8 @@ jobs:
           if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/pkg -name index.html | head -n 1)"); fi
           test -f "$SRC/index.html"
           cp -a "$SRC/index.html" ./index.html
+          for f in assets/john-*; do if [ -e "$f" ]; then git mv "$f" "assets/cyberpriest-${f#assets/john-}"; fi; done
+          sed -i 's/john-/cyberpriest-/g' index.html
           if grep -in "john" index.html; then echo "John mentions still present"; exit 1; fi
           echo "Zero John mentions in index.html"
           rm -f druid-magical-tribe-publish-clean.zip
