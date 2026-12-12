@@ -1,0 +1,35 @@
+name: Publish clean package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract hero index and sync site
+        run: |
+          set -eux
+          rm -rf /tmp/pkg
+          mkdir -p /tmp/pkg
+          unzip -o druid-magical-tribe-publish-clean.zip -d /tmp/pkg
+          find /tmp/pkg -type f
+          SRC=/tmp/pkg/druid-magical-tribe-github
+          if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/pkg -name index.html | head -n 1)"); fi
+          test -f "$SRC/index.html"
+          cp -a "$SRC/index.html" ./index.html
+          BG=$(find /tmp/pkg -name bg-loop.mp4 | head -n 1)
+          if [ -n "$BG" ]; then mkdir -p assets; cp -a "$BG" assets/bg-loop.mp4; ls -lh assets/bg-loop.mp4; fi
+          sed -i 's/john-/cyberpriest-/g' index.html
+          if grep -in "john" index.html; then echo "John mentions still present"; exit 1; fi
+          grep -n "bg-loop" index.html || echo "No bg-loop reference found"
+          git diff --stat
+          rm -f druid-magical-tribe-publish-clean.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Publish no hero box and back to top index"
+          git push
