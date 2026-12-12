@@ -1,0 +1,37 @@
+name: Publish clean package
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract final3.zip and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          curl -fL -o /tmp/final3.zip https://github.com/DoPeTMySTiC/druid-magical-tribe/releases/download/final3-temp/final3.zip
+          ls -lh /tmp/final3.zip
+          rm -rf /tmp/package
+          mkdir /tmp/package
+          unzip -q /tmp/final3.zip -d /tmp/package
+          src=/tmp/package
+          if [ ! -f "$src/index.html" ]; then
+            nested="$(find /tmp/package -mindepth 2 -maxdepth 2 -name index.html -print -quit)"
+            if [ -n "$nested" ]; then src="$(dirname "$nested")"; fi
+          fi
+          test -f "$src/index.html"
+          echo "Package files:"
+          find "$src" -type f | sort
+          rsync -a --delete --exclude '.git/' --exclude 'CNAME' --exclude 'final3.zip' "$src"/ ./
+          rm -f final3.zip /tmp/final3.zip
+          git rm -r --cached .github/workflows/publish.yml || true
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish final3 approved"
+          git push
+          gh release delete final3-temp --yes --cleanup-tag || true
