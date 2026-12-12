@@ -185,7 +185,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
 }
 </style>
 <style>@media(max-width:700px){body{font-size:17px}img,video{max-width:100%;height:auto}.wrap{padding-inline:16px}h1{font-size:2.2rem}h2{font-size:1.7rem}.nav-links{overflow-x:auto;white-space:nowrap}button,a{min-height:44px}}</style><style>.nav-links{max-height:12.5vh;overflow-y:auto}@media(max-width:700px){.nav-links{max-height:12.5vh;overflow-y:auto}}</style></head>
-<body>
+<body><video id="bgvid" autoplay muted loop playsinline src="assets/bg-loop.mp4" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35"></video><div style="position:fixed;inset:0;background:rgba(10,30,20,.55);z-index:-1"></div><button onclick="let v=document.getElementById('bgvid');v.muted=!v.muted;this.textContent=v.muted?'🔇':'🔊'" style="position:fixed;bottom:16px;right:16px;z-index:99">🔇</button>
 
 <nav aria-label="Site">
   <div class="wrap nav-in">
