@@ -192,7 +192,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
     <img class="mark" src="assets/tree-of-life.png" alt="">
     <div class="nav-links">
       <a href="#groves">Groves</a><a href="#album">AUM Album</a><a href="#artists">Artists</a><a href="#gatherings">Goa Opening</a>
-      <a href="#art">Art &amp; Deco</a><a href="#restaurant">DruiD Restaurant</a><a href="#market">Market</a><a href="#cart">Cart</a><a href="#nft-vision">NFT Vision</a><a href="#dmtv">DMTV</a><a href="#services">Services</a><a href="#community">Community · Κοινότητα</a><a href="#contact">Contact</a>
+      <a href="#art">Art &amp; Deco</a><a href="#restaurant">DruiD Restaurant</a><a href="#market">Market</a><a href="cart.html">Cart</a><a href="#nft-vision">NFT Vision</a><a href="#dmtv">DMTV</a><a href="#services">Services</a><a href="#community">Community · Κοινότητα</a><a href="#contact">Contact</a>
     </div>
     <div class="lang-toggle" role="group" aria-label="Language / Γλώσσα"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="el" aria-pressed="false">ΕΛ</button></div>
   </div>
@@ -527,65 +527,21 @@ var saved='en'; try{saved=localStorage.getItem('dmt-lang')||'en';}catch(e){}
 apply(saved==='el'?'el':'en');
 })();
 </script>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:70px;right:16px;z-index:999;background:transparent;border:none;padding:0"><img src="assets/back-skies.webp" style="width:160px;border-radius:20px"></button><div style="text-align:center"><img src="assets/under.webp" style="width:300px"></div><section id="cart" aria-labelledby="cart-h"><div class="wrap">
-<h2 id="cart-h">Cart · Καλάθι</h2>
-<p class="lede">Tap a price in the Market to add a piece here. Then send the order by email — size, shipping and total are confirmed by email before payment. · Πάτα μια τιμή στην Αγορά για να προσθέσεις κομμάτι εδώ. Μετά στείλε την παραγγελία με email — μέγεθος, αποστολή και σύνολο επιβεβαιώνονται με email πριν την πληρωμή.</p>
-<div id="cart-items"><p id="cart-empty">Your cart is empty. · Το καλάθι σου είναι άδειο.</p></div>
-<p><strong>Total · Σύνολο: €<span id="cart-total">0</span></strong></p>
-<p><button type="button" class="btn btn-solid" id="cart-email">Send order by email · Στείλε παραγγελία με email</button>
-<a class="btn btn-ghost" id="cart-paypal" href="https://paypal.me/JohnKolonis" target="_blank" rel="noopener">PayPal</a></p>
-</div></section>
-<script>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:70px;right:16px;z-index:999;background:transparent;border:none;padding:0"><img src="assets/back-skies.webp" style="width:160px;border-radius:20px"></button><div style="text-align:center"><img src="assets/under.webp" style="width:300px"></div><script>
 (function(){
-  var cart=[];
-  try{cart=JSON.parse(localStorage.getItem('dmt-cart')||'[]');}catch(e){cart=[];}
-  function save(){try{localStorage.setItem('dmt-cart',JSON.stringify(cart));}catch(e){}}
-  function total(){return cart.reduce(function(a,x){return a+x.price*x.qty;},0);}
-  function draw(){
-    var box=document.getElementById('cart-items');
-    if(!cart.length){box.innerHTML='<p>Your cart is empty. · Το καλάθι σου είναι άδειο.</p>';}
-    else{
-      box.innerHTML=cart.map(function(x,i){
-        return '<p>'+x.name+' · '+x.size+' · €'+x.price+' × '+x.qty+' = €'+(x.price*x.qty)
-          +' <button type="button" data-dec="'+i+'" aria-label="Less">−</button>'
-          +' <button type="button" data-inc="'+i+'" aria-label="More">+</button>'
-          +' <button type="button" data-del="'+i+'">Remove · Αφαίρεση</button></p>';
-      }).join('');
-    }
-    document.getElementById('cart-total').textContent=total();
-    var pp=document.getElementById('cart-paypal');
-    pp.href='https://paypal.me/JohnKolonis'+(total()>0?'/'+total()+'EUR':'');
-    save();
-  }
   document.addEventListener('click',function(ev){
     var add=ev.target.closest('.add-cart');
-    if(add){
-      var card=add.closest('.product');
-      var size=card&&card.querySelector('.size')?card.querySelector('.size').value:'M';
-      var name=add.getAttribute('data-name'),price=Number(add.getAttribute('data-price'));
-      var found=cart.filter(function(x){return x.name===name&&x.size===size;})[0];
-      if(found){found.qty+=1;}else{cart.push({name:name,size:size,price:price,qty:1});}
-      draw();
-      document.getElementById('cart').scrollIntoView({behavior:'smooth'});
-      return;
-    }
-    var inc=ev.target.getAttribute&&ev.target.getAttribute('data-inc');
-    var dec=ev.target.getAttribute&&ev.target.getAttribute('data-dec');
-    var del=ev.target.getAttribute&&ev.target.getAttribute('data-del');
-    if(inc!==null&&inc!==undefined&&inc!==''){cart[Number(inc)].qty+=1;draw();}
-    else if(dec!==null&&dec!==undefined&&dec!==''){var i=Number(dec);cart[i].qty-=1;if(cart[i].qty<1)cart.splice(i,1);draw();}
-    else if(del!==null&&del!==undefined&&del!==''){cart.splice(Number(del),1);draw();}
+    if(!add)return;
+    var cart=[];
+    try{cart=JSON.parse(localStorage.getItem('dmt-cart')||'[]');}catch(e){cart=[];}
+    var card=add.closest('.product');
+    var size=card&&card.querySelector('.size')?card.querySelector('.size').value:'M';
+    var name=add.getAttribute('data-name'),price=Number(add.getAttribute('data-price'));
+    var found=cart.filter(function(x){return x.name===name&&x.size===size;})[0];
+    if(found){found.qty+=1;}else{cart.push({name:name,size:size,price:price,qty:1});}
+    try{localStorage.setItem('dmt-cart',JSON.stringify(cart));}catch(e){}
+    window.location.href='cart.html';
   });
-  document.getElementById('cart-email').addEventListener('click',function(){
-    if(!cart.length){return;}
-    var lines=cart.map(function(x){return x.name+' · size '+x.size+' · €'+x.price+' x '+x.qty+' = €'+(x.price*x.qty);});
-    var body='Order / Παραγγελία — DruiD MagicaL TribE\n\n'+lines.join('\n')
-      +'\n\nTotal / Σύνολο: €'+total()
-      +'\n\nName / Όνομα:\nAddress / Διεύθυνση:\nPhone / Τηλέφωνο:'
-      +'\n\nPlease confirm size, shipping and total before payment. / Παρακαλώ επιβεβαιώστε μέγεθος, αποστολή και σύνολο πριν την πληρωμή.';
-    window.location.href='mailto:druidmagicaltribe.in@gmail.com?subject='+encodeURIComponent('Market order — DruiD MagicaL TribE')+'&body='+encodeURIComponent(body);
-  });
-  draw();
 })();
 </script>
 </body>

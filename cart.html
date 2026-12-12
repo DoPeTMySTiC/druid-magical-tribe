@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart · Καλάθι — DruiD MagicaL TribE</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;
+    background:radial-gradient(1100px 600px at 20% -10%,#1d5c3a 0,transparent 60%),
+               radial-gradient(900px 600px at 110% 10%,#6b4a12 0,transparent 55%),
+               linear-gradient(160deg,#071a10,#0a2a1a 55%,#06140d);min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  .coin{display:block;width:132px;height:132px;object-fit:cover;border-radius:50%;margin:6px auto 10px;
+    box-shadow:0 0 0 2px rgba(255,179,71,.55),0 18px 44px rgba(0,0,0,.55)}
+  h1{color:#87ceeb;text-align:center;margin:.2em 0 .1em;font-size:clamp(1.7rem,5vw,2.4rem);text-shadow:0 2px 10px #000}
+  .sub{text-align:center;color:#ffe9c4;margin:0 auto 8px;max-width:62ch;line-height:1.55}
+  .lang{display:flex;gap:8px;justify-content:center;margin:16px 0 6px}
+  .lang button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,179,71,.7);
+    background:rgba(20,40,30,.85);color:#ffb347;font-weight:700;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#ffb347;color:#1a1206}
+  .item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:16px 0;border-bottom:1px solid rgba(245,245,240,.25);line-height:1.5}
+  .item b{color:#ffb347}
+  .qty{display:flex;gap:8px;align-items:center}
+  .qty button,.remove{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,179,71,.7);background:rgba(20,40,30,.85);color:#ffd700;font:inherit;font-weight:700}
+  .total{font-size:1.35rem;text-align:right;margin:22px 0}
+  .total b{color:#ffd700}
+  .send{display:block;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:999px;cursor:pointer;
+    background:linear-gradient(90deg,#ffb347,#ffd700);color:#1a1206;font:inherit;font-weight:800;font-size:1.05rem}
+  .paypal{display:block;text-align:center;width:100%;min-height:56px;line-height:56px;margin-top:12px;border-radius:999px;
+    border:1px solid rgba(255,179,71,.7);color:#ffd700;font-weight:800;text-decoration:none}
+  .note{color:#d8e6da;line-height:1.6;font-size:.95rem;margin-top:16px;text-align:center}
+  a{color:#ffd700}
+  .back{display:inline-block;margin-top:22px}
+  .empty{text-align:center;padding:28px 0;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="coin" src="assets/dmtv-coin.webp" alt="DruiD MagicaL TokeN VisioN coin">
+  <h1 id="title">Cart · Καλάθι</h1>
+  <p class="sub" id="subtitle">DruiD MagicaL TribE Market. Send the order by email first — size, shipping and total are confirmed by email before payment.</p>
+
+  <div class="lang" role="group" aria-label="Language / Γλώσσα">
+    <button type="button" id="btn-en" aria-pressed="true">EN</button>
+    <button type="button" id="btn-el" aria-pressed="false">ΕΛ</button>
+  </div>
+
+  <div id="cart-items"></div>
+  <p class="total"><span id="total-label">Total</span>: <b>€<span id="cart-total">0</span></b></p>
+
+  <button type="button" class="send" id="cart-email">Send order by email</button>
+  <a class="paypal" id="cart-paypal" href="https://paypal.me/JohnKolonis" target="_blank" rel="noopener">PayPal</a>
+
+  <p class="note" id="note">Shipping is separate. Payment via PayPal only after email confirmation: druidmagicaltribe.in@gmail.com</p>
+  <a class="back" id="back" href="index.html#market">← Back to the Market</a>
+</main>
+<script>
+(function(){
+  var lang='en';
+  try{lang=localStorage.getItem('dmt-lang')||'en';}catch(e){}
+  var T={
+    en:{title:'Cart',sub:'DruiD MagicaL TribE Market. Send the order by email first — size, shipping and total are confirmed by email before payment.',empty:'Your cart is empty.',total:'Total',send:'Send order by email',note:'Shipping is separate. Payment via PayPal only after email confirmation: druidmagicaltribe.in@gmail.com',back:'← Back to the Market',remove:'Remove',size:'size'},
+    el:{title:'Καλάθι',sub:'Αγορά DruiD MagicaL TribE. Στείλε πρώτα την παραγγελία με email — μέγεθος, αποστολή και σύνολο επιβεβαιώνονται με email πριν την πληρωμή.',empty:'Το καλάθι σου είναι άδειο.',total:'Σύνολο',send:'Στείλε παραγγελία με email',note:'Τα μεταφορικά είναι ξεχωριστά. Πληρωμή με PayPal μόνο μετά από επιβεβαίωση με email: druidmagicaltribe.in@gmail.com',back:'← Πίσω στην Αγορά',remove:'Αφαίρεση',size:'μέγεθος'}
+  };
+  var cart=[];
+  try{cart=JSON.parse(localStorage.getItem('dmt-cart')||'[]');}catch(e){cart=[];}
+  function save(){try{localStorage.setItem('dmt-cart',JSON.stringify(cart));}catch(e){}}
+  function total(){return cart.reduce(function(a,x){return a+x.price*x.qty;},0);}
+  function draw(){
+    var t=T[lang]||T.en;
+    document.documentElement.lang=lang;
+    document.getElementById('title').textContent=t.title;
+    document.getElementById('subtitle').textContent=t.sub;
+    document.getElementById('total-label').textContent=t.total;
+    document.getElementById('cart-email').textContent=t.send;
+    document.getElementById('note').textContent=t.note;
+    document.getElementById('back').textContent=t.back;
+    document.getElementById('btn-en').setAttribute('aria-pressed',lang==='en'?'true':'false');
+    document.getElementById('btn-el').setAttribute('aria-pressed',lang==='el'?'true':'false');
+    var box=document.getElementById('cart-items');
+    if(!cart.length){box.innerHTML='<p class="empty">'+t.empty+'</p>';}
+    else{
+      box.innerHTML=cart.map(function(x,i){
+        return '<div class="item"><div><b>'+x.name+'</b><br>'+t.size+' '+x.size+' · €'+x.price+' × '+x.qty+' = €'+(x.price*x.qty)+'</div>'
+          +'<div class="qty"><button type="button" data-dec="'+i+'" aria-label="Less">−</button><span>'+x.qty+'</span>'
+          +'<button type="button" data-inc="'+i+'" aria-label="More">+</button>'
+          +'<button type="button" class="remove" data-del="'+i+'">'+t.remove+'</button></div></div>';
+      }).join('');
+    }
+    document.getElementById('cart-total').textContent=total();
+    document.getElementById('cart-paypal').href='https://paypal.me/JohnKolonis'+(total()>0?'/'+total()+'EUR':'');
+    save();
+  }
+  document.getElementById('btn-en').addEventListener('click',function(){lang='en';try{localStorage.setItem('dmt-lang','en');}catch(e){}draw();});
+  document.getElementById('btn-el').addEventListener('click',function(){lang='el';try{localStorage.setItem('dmt-lang','el');}catch(e){}draw();});
+  document.addEventListener('click',function(ev){
+    var inc=ev.target.getAttribute&&ev.target.getAttribute('data-inc');
+    var dec=ev.target.getAttribute&&ev.target.getAttribute('data-dec');
+    var del=ev.target.getAttribute&&ev.target.getAttribute('data-del');
+    if(inc!==null&&inc!==undefined&&inc!==''){cart[Number(inc)].qty+=1;draw();}
+    else if(dec!==null&&dec!==undefined&&dec!==''){var i=Number(dec);cart[i].qty-=1;if(cart[i].qty<1)cart.splice(i,1);draw();}
+    else if(del!==null&&del!==undefined&&del!==''){cart.splice(Number(del),1);draw();}
+  });
+  document.getElementById('cart-email').addEventListener('click',function(){
+    if(!cart.length){return;}
+    var lines=cart.map(function(x){return x.name+' · size '+x.size+' · €'+x.price+' x '+x.qty+' = €'+(x.price*x.qty);});
+    var body='Order / Παραγγελία — DruiD MagicaL TribE\n\n'+lines.join('\n')
+      +'\n\nTotal / Σύνολο: €'+total()
+      +'\n\nName / Όνομα:\nAddress / Διεύθυνση:\nPhone / Τηλέφωνο:'
+      +'\n\nPlease confirm size, shipping and total before payment. / Παρακαλώ επιβεβαιώστε μέγεθος, αποστολή και σύνολο πριν την πληρωμή.';
+    window.location.href='mailto:druidmagicaltribe.in@gmail.com?subject='+encodeURIComponent('Market order — DruiD MagicaL TribE')+'&body='+encodeURIComponent(body);
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
