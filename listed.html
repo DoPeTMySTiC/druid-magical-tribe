@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I want to be listed · Θέλω να καταχωρηθώ — DruiD MagicaL TribE</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;
+    background:radial-gradient(1100px 600px at 20% -10%,#1d5c3a 0,transparent 60%),
+               radial-gradient(900px 600px at 110% 10%,#6b4a12 0,transparent 55%),
+               linear-gradient(160deg,#071a10,#0a2a1a 55%,#06140d);min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  .coin{display:block;width:132px;height:132px;object-fit:cover;border-radius:50%;margin:6px auto 10px;
+    box-shadow:0 0 0 2px rgba(255,179,71,.55),0 18px 44px rgba(0,0,0,.55)}
+  h1{color:#87ceeb;text-align:center;margin:.2em 0 .1em;font-size:clamp(1.7rem,5vw,2.4rem);text-shadow:0 2px 10px #000}
+  .sub{text-align:center;color:#ffe9c4;margin:0 auto 8px;max-width:60ch;line-height:1.55}
+  .lang{display:flex;gap:8px;justify-content:center;margin:16px 0 6px}
+  .lang button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,179,71,.7);
+    background:rgba(20,40,30,.85);color:#ffb347;font-weight:700;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#ffb347;color:#1a1206}
+  form{margin-top:14px}
+  label{display:block;margin:18px 0 6px;color:#ffb347;font-weight:700}
+  input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;
+    border:1px solid rgba(245,245,240,.35);background:rgba(6,20,13,.72);color:#f5f5f0;font:inherit}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid #87ceeb;outline-offset:2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:20px 0;color:#f5f5f0;font-weight:400;line-height:1.5}
+  .check input{width:22px;height:22px;min-height:22px;flex:0 0 auto;margin-top:2px}
+  .send{display:block;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:999px;cursor:pointer;
+    background:linear-gradient(90deg,#ffb347,#ffd700);color:#1a1206;font:inherit;font-weight:800;font-size:1.05rem}
+  .note{color:#d8e6da;line-height:1.6;font-size:.95rem;margin-top:16px}
+  a{color:#ffd700}
+  .back{display:inline-block;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="coin" src="assets/dmtv-coin.webp" alt="DruiD MagicaL TokeN VisioN coin">
+  <h1 id="title">I want to be listed</h1>
+  <p class="sub" id="subtitle">Services · Interconnectivity — DruiD MagicaL TribE. Fill this in and it opens in your email app, ready to send to druidmagicaltribe.in@gmail.com. Nothing is published automatically.</p>
+
+  <div class="lang" role="group" aria-label="Language / Γλώσσα">
+    <button type="button" id="btn-en" aria-pressed="true">EN</button>
+    <button type="button" id="btn-el" aria-pressed="false">ΕΛ</button>
+  </div>
+
+  <form id="listed-form">
+    <div class="row">
+      <div>
+        <label for="name" data-en="Full name *" data-el="Ονοματεπώνυμο *">Full name *</label>
+        <input id="name" name="name" required autocomplete="name">
+      </div>
+      <div>
+        <label for="profession" data-en="Profession / specialty *" data-el="Επάγγελμα / ειδικότητα *">Profession / specialty *</label>
+        <input id="profession" name="profession" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="area" data-en="Area you work in *" data-el="Περιοχή εργασίας *">Area you work in *</label>
+        <input id="area" name="area" required>
+      </div>
+      <div>
+        <label for="languages" data-en="Languages" data-el="Γλώσσες">Languages</label>
+        <input id="languages" name="languages" placeholder="Greek / English">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="email" data-en="Your email *" data-el="Το email σου *">Your email *</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div>
+        <label for="phone" data-en="Phone (only if you want it shown)" data-el="Τηλέφωνο (μόνο αν θέλεις να φαίνεται)">Phone (only if you want it shown)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+    </div>
+
+    <label for="link" data-en="Link to your work (site / social)" data-el="Σύνδεσμος για τη δουλειά σου (site / social)">Link to your work (site / social)</label>
+    <input id="link" name="link" type="url" placeholder="https://">
+
+    <label for="relation" data-en="Collaboration with DruiD MagicaL TribE" data-el="Συνεργασία με τη DruiD MagicaL TribE">Collaboration with DruiD MagicaL TribE</label>
+    <select id="relation" name="relation">
+      <option value="Past collaborator">Past collaborator · Παλιός συνεργάτης</option>
+      <option value="Present collaborator">Present collaborator · Τωρινός συνεργάτης</option>
+      <option value="Future collaborator">Future collaborator · Μελλοντικός συνεργάτης</option>
+    </select>
+
+    <label for="description" data-en="What you do — short description *" data-el="Τι κάνεις — σύντομη περιγραφή *">What you do — short description *</label>
+    <textarea id="description" name="description" required></textarea>
+
+    <label class="check">
+      <input type="checkbox" id="consent" required>
+      <span id="consent-text">I agree that DruiD MagicaL TribE may publish the details above in its Services directory, and I understand listing is a recommendation of trust, not a guarantee of my work. Agreements are made directly with me.</span>
+    </label>
+
+    <button class="send" type="submit" id="send">Send by email · Αποστολή με email</button>
+    <p class="note" id="note">Your email app will open with everything filled in — check it and press send there. If no email app opens, write to <a href="mailto:druidmagicaltribe.in@gmail.com">druidmagicaltribe.in@gmail.com</a>.</p>
+  </form>
+
+  <a class="back" href="index.html#services">← DruiD MagicaL TribE</a>
+</main>
+
+<script>
+(function(){
+  var lang='en';
+  var T={
+    en:{title:'I want to be listed',
+        subtitle:'Services · Interconnectivity — DruiD MagicaL TribE. Fill this in and it opens in your email app, ready to send to druidmagicaltribe.in@gmail.com. Nothing is published automatically.',
+        consent:'I agree that DruiD MagicaL TribE may publish the details above in its Services directory, and I understand listing is a recommendation of trust, not a guarantee of my work. Agreements are made directly with me.',
+        send:'Send by email',
+        note:'Your email app will open with everything filled in — check it and press send there. If no email app opens, write to druidmagicaltribe.in@gmail.com.'},
+    el:{title:'Θέλω να καταχωρηθώ',
+        subtitle:'Υπηρεσίες · Διασυνδεσιμότητα — DruiD MagicaL TribE. Συμπλήρωσέ το και θα ανοίξει στην εφαρμογή email σου, έτοιμο για αποστολή στο druidmagicaltribe.in@gmail.com. Τίποτα δεν δημοσιεύεται αυτόματα.',
+        consent:'Συμφωνώ να δημοσιεύσει η DruiD MagicaL TribE τα παραπάνω στοιχεία στον κατάλογο Υπηρεσιών της και καταλαβαίνω ότι η καταχώρηση είναι σύσταση εμπιστοσύνης, όχι εγγύηση για τη δουλειά μου. Οι συμφωνίες γίνονται απευθείας μαζί μου.',
+        send:'Αποστολή με email',
+        note:'Η εφαρμογή email σου θα ανοίξει με όλα συμπληρωμένα — έλεγξέ τα και πάτα αποστολή εκεί. Αν δεν ανοίξει εφαρμογή email, γράψε στο druidmagicaltribe.in@gmail.com.'}
+  };
+  function setLang(next){
+    lang=next;
+    document.documentElement.lang=(lang==='el'?'el':'en');
+    document.getElementById('title').textContent=T[lang].title;
+    document.getElementById('subtitle').textContent=T[lang].subtitle;
+    document.getElementById('consent-text').textContent=T[lang].consent;
+    document.getElementById('send').textContent=T[lang].send;
+    document.getElementById('note').textContent=T[lang].note;
+    document.querySelectorAll('label[data-en]').forEach(function(l){l.textContent=l.getAttribute('data-'+lang);});
+    document.getElementById('btn-en').setAttribute('aria-pressed',lang==='en'?'true':'false');
+    document.getElementById('btn-el').setAttribute('aria-pressed',lang==='el'?'true':'false');
+  }
+  document.getElementById('btn-en').addEventListener('click',function(){setLang('en');});
+  document.getElementById('btn-el').addEventListener('click',function(){setLang('el');});
+
+  document.getElementById('listed-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var subject='Services listing — '+v('name')+' ('+v('profession')+')';
+    var body=[
+      'Name / Όνομα: '+v('name'),
+      'Profession / Επάγγελμα: '+v('profession'),
+      'Area / Περιοχή: '+v('area'),
+      'Languages / Γλώσσες: '+v('languages'),
+      'Email: '+v('email'),
+      'Phone / Τηλέφωνο: '+v('phone'),
+      'Link: '+v('link'),
+      'Collaboration / Συνεργασία: '+v('relation'),
+      '',
+      'Description / Περιγραφή:',
+      v('description'),
+      '',
+      'Consent / Συγκατάθεση: Yes — publish the details above in the Services directory. / Ναι — δημοσιεύστε τα παραπάνω στον κατάλογο Υπηρεσιών.'
+    ].join('\n');
+    window.location.href='mailto:druidmagicaltribe.in@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
