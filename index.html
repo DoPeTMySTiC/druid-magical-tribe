@@ -440,11 +440,11 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
 
 <script>
 var PRODUCTS=[
- {name:"Organic Cotton T-Shirt #2",kind:"DruiD MagicaL TribE",cat:"tops",price:30},
- {name:"Organic Cotton T-Shirt #1",kind:"DruiD MagicaL TribE",cat:"tops",price:30},
- {name:"Limited Hoodie #2",kind:"DruiD MagicaL TribE",cat:"hoodies",price:125},
- {name:"Limited Hoodie #1",kind:"DruiD MagicaL TribE",cat:"hoodies",price:125},
- {name:"DruiD T-Shirt",kind:"DruiD MagicaL TribE",cat:"tops",price:35}
+ {name:"White Hoodie — All-Over",kind:"DruiD MagicaL TribE · DMTV coin inside the hood · made to order",cat:"hoodies",price:125,img:"assets/merch/white-hoodie-all-over.webp"},
+ {name:"Black Hoodie — Grandmother All-Over",kind:"DruiD MagicaL TribE · black-and-white motif, coloured DMTV coin on back · made to order",cat:"hoodies",price:125,img:"assets/merch/black-hoodie-all-over.webp"},
+ {name:"White T-Shirt — All-Over",kind:"DruiD MagicaL TribE · made to order",cat:"tops",price:45,img:"assets/merch/white-tshirt-all-over.webp"},
+ {name:"Black T-Shirt — Grandmother All-Over",kind:"DruiD MagicaL TribE · black-and-white motif, coloured DMTV coin on back · made to order",cat:"tops",price:45,img:"assets/merch/black-tshirt-all-over.webp"},
+ {name:"Floral T-Shirt — All-Over",kind:"DruiD MagicaL TribE · coloured DMTV coin on back · made to order",cat:"tops",price:45,img:"assets/merch/floral-tshirt-all-over.webp"}
 ];
 var filter="all";
 var box=document.getElementById("products"),empty=document.getElementById("empty");
@@ -460,7 +460,7 @@ function render(){
     var subject=encodeURIComponent("Market enquiry: "+p.name);
     var kind=(window.__dmtLang==='el'&&p.kind==='Macramé')?'Μακραμέ':(window.__dmtLang==='el'&&p.kind==='Top')?'Τοπ':p.kind;
     var el=window.__dmtLang==='el';
-    return '<article class="product"><h3>'+p.name+'</h3><span class="kind">'+kind+'</span>'+
+    return '<article class="product">'+(p.img?'<img src="'+p.img+'" alt="'+p.name+' — front and back" loading="lazy" style="width:100%;height:auto;border-radius:16px;margin-bottom:12px">':'')+'<h3>'+p.name+'</h3><span class="kind">'+kind+'</span>'+
       '<div class="row"><label>'+(el?'Μέγεθος':'Size')+' <select class="size" aria-label="'+(el?'Μέγεθος':'Size')+'">'+
       '<option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label></div>'+
       '<div class="row"><button type="button" class="price add-cart" data-name="'+p.name+'" data-price="'+p.price+'">'+'€'+p.price+' · '+(el?'Στο καλάθι':'Add to cart')+'</button>'+
