@@ -167,17 +167,18 @@ $("voiceBtn").onclick=()=>{
  if(recording&&recognition){recognition.stop();return;}
  recognition=new SR();
  recognition.lang=lang==="el"?"el-GR":"en-US";
- recognition.interimResults=true;
- recognition.continuous=true;
- let finalText=$("method").value?$("method").value.trim()+" ":"";
+ recognition.interimResults=false;
+ recognition.continuous=false;
+ recognition.maxAlternatives=1;
  recognition.onresult=e=>{
-  let interim="";
+  let added="";
   for(let i=e.resultIndex;i<e.results.length;i++){
-   const transcript=e.results[i][0].transcript;
-   if(e.results[i].isFinal)finalText+=transcript.trim()+" ";
-   else interim+=transcript;
+   if(e.results[i].isFinal)added+=e.results[i][0].transcript.trim()+" ";
   }
-  $("method").value=(finalText+interim).trim();
+  if(added.trim()){
+   const current=$("method").value.trim();
+   $("method").value=(current?current+" ":"")+added.trim();
+  }
  };
  recognition.onend=()=>{recording=false;$("voiceBtn").classList.remove("recording");$("voiceBtn").textContent=text[lang].voice;};
  recognition.onerror=()=>{recording=false;$("voiceBtn").classList.remove("recording");$("voiceBtn").textContent=text[lang].voice;};
