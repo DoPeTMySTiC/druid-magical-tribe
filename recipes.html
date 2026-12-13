@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Dish · Χτίσε το Πιάτο σου — DruiD MagicaL TribE</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;background:radial-gradient(1100px 600px at 20% -10%,#1d5c3a 0,transparent 60%),radial-gradient(900px 600px at 110% 10%,#6b4a12 0,transparent 55%),linear-gradient(160deg,#071a10,#0a2a1a 55%,#06140d);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
+h1{color:#87ceeb;text-align:center;margin:.2em 0 .1em;font-size:clamp(1.8rem,5vw,2.6rem);text-shadow:0 2px 10px #000}
+.sub{text-align:center;color:#ffe9c4;margin:0 auto 18px;max-width:68ch;line-height:1.6}
+.lang{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.lang button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,179,71,.7);background:rgba(20,40,30,.85);color:#ffb347;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#ffb347;color:#1a1206}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+h2{color:#ffb347;margin:0 0 10px}
+input[type=search],input[type=text],input[type=number]{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,179,71,.55);background:rgba(0,0,0,.35);color:#f5f5f0;font:inherit}
+input[type=search],input[type=text]{width:100%}
+.list{display:flex;flex-wrap:wrap;gap:8px;max-height:420px;overflow:auto;padding:4px 2px}
+.ing{border:1px solid rgba(255,215,0,.55);background:rgba(20,40,30,.85);color:#ffd700;border-radius:999px;padding:9px 13px;cursor:pointer;font:inherit}
+.ing:hover{background:rgba(255,179,71,.2)}
+.row{display:grid;grid-template-columns:1fr 86px 64px 34px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(245,245,240,.22)}
+.row input{width:100%}
+.unit{color:#cfe8d8;font-size:.82rem}
+.cost{text-align:right;font-weight:700;color:#ffd700}
+.remove{border:0;background:transparent;color:#ffb3b3;font-size:1.3rem;cursor:pointer}
+.portions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.portions input{width:84px}
+.totals{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.card{flex:1;min-width:140px;border:1px solid rgba(255,179,71,.45);border-radius:16px;padding:14px;background:rgba(0,0,0,.28)}
+.card b{display:block;font-size:1.45rem;color:#ffd700;margin-top:4px}
+.note{color:#cfe8d8;line-height:1.6;font-size:.95rem}
+.back{display:inline-block;margin-top:22px;color:#ffd700}
+.empty{border:1px dashed rgba(245,245,240,.4);border-radius:14px;padding:16px;color:#cfe8d8;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1 id="title">Χτίσε το Πιάτο σου</h1>
+<p class="sub" id="subtitle">Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.</p>
+<div class="lang">
+<button id="btnEl" aria-pressed="true">Ελληνικά</button>
+<button id="btnEn" aria-pressed="false">English</button>
+</div>
+<div class="grid">
+<section>
+<h2 id="ingredientsTitle">Λίστα υλικών</h2>
+<input type="search" id="search" placeholder="Αναζήτηση υλικού...">
+<div class="list" id="ingredients"></div>
+<p class="note" id="priceNote">Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς.</p>
+</section>
+<section>
+<h2 id="dishTitle">Το πιάτο μου</h2>
+<input type="text" id="dishName" placeholder="Όνομα πιάτου">
+<div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><input type="number" id="portions" min="1" max="1000" value="4"><span class="unit" id="portionsNote">οι ποσότητες είναι για όλες τις μερίδες</span></div>
+<div id="dish"></div>
+<div class="totals">
+<div class="card"><span id="totalLabel">Συνολικό κόστος</span><b id="total">€0.00</b></div>
+<div class="card"><span id="perLabel">Κόστος / μερίδα</span><b id="per">€0.00</b></div>
+<div class="card"><span id="weightLabel">Συνολικό βάρος</span><b id="weight">0 g</b></div>
+</div>
+</section>
+</div>
+<a class="back" href="index.html#restaurant" id="backLink">← Πίσω στο DruiD Restaurant</a>
+</main>
+<script>
+const catalog=[
+["Μανιτάρια","Mushrooms","g",7],["Κρεμμύδι","Onion","g",2],["Σκόρδο","Garlic","g",10],["Πατάτα","Potato","g",1.2],["Καρότο","Carrot","g",1.75],["Ντομάτα","Tomato","g",2.5],["Πιπεριά","Pepper","g",3.5],["Μελιτζάνα","Eggplant","g",2.8],["Κολοκύθι","Zucchini","g",2.4],["Φακές","Lentils","g",2.2],["Ρεβίθια","Chickpeas","g",2.6],["Φασόλια","Beans","g",2.8],["Ρύζι","Rice","g",1.8],["Ζυμαρικά","Pasta","g",1.6],["Αλεύρι","Flour","g",1.5],["Ζάχαρη","Sugar","g",1.7],["Ελαιόλαδο","Olive oil","ml",12.5],["Κρέμα γάλακτος","Cream","ml",5.5],["Γάλα","Milk","ml",1.6],["Βούτυρο","Butter","g",12],["Τυρί φέτα","Feta cheese","g",11],["Παρμεζάνα","Parmesan","g",24],["Κοτόπουλο","Chicken","g",7.5],["Μοσχάρι","Beef","g",16],["Χοιρινό","Pork","g",8.5],["Ψάρι","Fish","g",18],["Γαρίδες","Shrimps","g",22],["Σοκολάτα 70%","Chocolate 70%","g",15],["Κακάο","Cocoa","g",20],["Μέλι","Honey","g",14],["Καρύδια","Walnuts","g",16],["Αμύγδαλα","Almonds","g",15],["Θυμάρι","Thyme","g",40],["Ρίγανη","Oregano","g",30],["Αλάτι","Salt","g",1],["Πιπέρι","Pepper spice","g",40],["Λεμόνι","Lemon","g",2.5],["Ξίδι","Vinegar","ml",3]
+];
+let lang="el";
+let items=[{name:"Μανιτάρια",qty:600},{name:"Κρεμμύδι",qty:150},{name:"Ελαιόλαδο",qty:40}];
+const byName={};catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:x[3]});
+const $=id=>document.getElementById(id);
+const text={
+el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες είναι για όλες τις μερίδες",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
+en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities are for all portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price."}
+};
+function money(v){return "€"+v.toFixed(2)}
+function nameOf(x){return lang==="en"?x[1]:x[0]}
+function renderText(){
+ const t=text[lang];document.documentElement.lang=lang;
+ $("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("ingredientsTitle").textContent=t.ingredients;$("dishTitle").textContent=t.dish;
+ $("search").placeholder=t.search;$("dishName").placeholder=t.dishName;$("portionsLabel").innerHTML="<b>"+t.portions+"</b>";$("portionsNote").textContent=t.portionsNote;
+ $("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("backLink").textContent=t.back;$("priceNote").textContent=t.priceNote;
+ $("btnEl").setAttribute("aria-pressed",lang==="el");$("btnEn").setAttribute("aria-pressed",lang==="en");
+}
+function renderList(){
+ const q=$("search").value.trim().toLowerCase();$("ingredients").innerHTML="";
+ catalog.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)).forEach(x=>{
+  const b=document.createElement("button");b.className="ing";b.textContent="+ "+nameOf(x);
+  b.onclick=()=>{if(!items.some(i=>i.name===x[0])){items.push({name:x[0],qty:x[2]==="ml"?50:100});renderDish();}};
+  $("ingredients").appendChild(b);
+ });
+}
+function renderDish(){
+ const dish=$("dish");dish.innerHTML="";
+ if(!items.length){dish.innerHTML='<div class="empty">'+text[lang].empty+"</div>";}
+ let total=0,weight=0;
+ items.forEach((item,idx)=>{
+  const info=byName[item.name];const cost=(Number(item.qty)||0)/1000*info.price;total+=cost;weight+=Number(item.qty)||0;
+  const row=document.createElement("div");row.className="row";
+  const label=document.createElement("div");label.innerHTML="<b></b><div class='unit'></div>";
+  label.querySelector("b").textContent=lang==="en"?info.en:item.name;
+  label.querySelector(".unit").textContent=money(info.price)+" / "+(info.unit==="ml"?"L":"kg");
+  const qtyCell=document.createElement("div");const qty=document.createElement("input");qty.type="number";qty.min="0";qty.step="10";qty.value=item.qty;
+  qty.onchange=()=>{items[idx].qty=Math.max(0,Number(qty.value)||0);renderDish();};
+  const unit=document.createElement("div");unit.className="unit";unit.textContent=info.unit;
+  qtyCell.appendChild(qty);qtyCell.appendChild(unit);
+  const costEl=document.createElement("div");costEl.className="cost";costEl.textContent=money(cost);
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="×";
+  remove.onclick=()=>{items.splice(idx,1);renderDish();};
+  row.append(label,qtyCell,costEl,remove);dish.appendChild(row);
+ });
+ const p=Math.max(1,Number($("portions").value)||1);
+ $("total").textContent=money(total);$("per").textContent=money(total/p);
+ $("weight").textContent=weight>=1000?(weight/1000).toFixed(2)+" kg":Math.round(weight)+" g/ml";
+}
+$("search").oninput=renderList;
+$("portions").onchange=renderDish;
+$("btnEl").onclick=()=>{lang="el";renderText();renderList();renderDish();};
+$("btnEn").onclick=()=>{lang="en";renderText();renderList();renderDish();};
+renderText();renderList();renderDish();
+</script>
+</body>
+</html>
