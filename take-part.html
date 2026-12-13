@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Take Part · Πώς Συμμετέχεις — DruiD MagicaL TribE</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;background:radial-gradient(1100px 600px at 20% -10%,#1d5c3a 0,transparent 60%),radial-gradient(900px 600px at 110% 10%,#6b4a12 0,transparent 55%),linear-gradient(160deg,#071a10,#0a2a1a 55%,#06140d);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+h1{color:#87ceeb;text-align:center;margin:.2em 0 .1em;font-size:clamp(1.8rem,5vw,2.6rem);text-shadow:0 2px 10px #000}
+.sub{text-align:center;color:#ffe9c4;margin:0 auto 18px;max-width:70ch;line-height:1.65}
+.lang{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.lang button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,179,71,.7);background:rgba(20,40,30,.85);color:#ffb347;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#ffb347;color:#1a1206}
+label{display:block;font-weight:700;color:#ffb347;margin:18px 0 7px}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,179,71,.55);background:rgba(0,0,0,.35);color:#f5f5f0;font:inherit;line-height:1.5}
+textarea{min-height:120px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr;gap:0 18px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.note{border:1px solid rgba(135,206,235,.5);border-radius:16px;padding:16px;line-height:1.65;background:rgba(0,0,0,.25);margin:20px 0}
+.check{display:flex;gap:10px;align-items:flex-start;line-height:1.55;margin:14px 0}.check input{width:auto;margin-top:4px}
+.send{display:block;width:100%;min-height:58px;margin-top:20px;border:0;border-radius:999px;background:#ffb347;color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
+.back{display:inline-block;margin-top:22px;color:#ffd700}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1 id="title">Πώς Συμμετέχεις</h1>
+<p class="sub" id="subtitle">Γενική φόρμα πρώτης επαφής για τη DruiD MagicaL TribE. Συμπλήρωσε μόνο τα απαραίτητα. Η αποστολή ανοίγει το email σου προς τη tribe, ώστε εσύ να ελέγξεις και να στείλεις το μήνυμα.</p>
+<div class="lang"><button id="btnEl" aria-pressed="true">Ελληνικά</button><button id="btnEn" aria-pressed="false">English</button></div>
+<div class="note" id="legalNote"><strong>No legal commitment.</strong> Αυτή είναι γενική φόρμα ενδιαφέροντος. Δεν δημιουργεί ιδιότητα μέλους, δεν αποτελεί σύμβαση, δεν δεσμεύει νομικά ούτε εσένα ούτε τη DruiD MagicaL TribE, και δεν υπόσχεται αποδοχή, θέση, εισιτήριο, έκπτωση ή οποιοδήποτε όφελος. Οποιαδήποτε συμμετοχή, συνεργασία ή ιδρυτική ιδιότητα αποφασίζεται μόνο αργότερα, ξεχωριστά και εγγράφως, μετά από έλεγχο και συμφωνία. Μην στείλεις ευαίσθητα προσωπικά δεδομένα, έγγραφα ταυτότητας, ιατρικά στοιχεία ή οικονομικά στοιχεία σε αυτή τη φόρμα.</div>
+<form id="form">
+<div class="grid">
+<div><label id="lName" for="name">Όνομα / καλλιτεχνικό όνομα *</label><input id="name" required autocomplete="name"></div>
+<div><label id="lEmail" for="email">Email επικοινωνίας *</label><input id="email" type="email" required autocomplete="email"></div>
+<div><label id="lCountry" for="country">Χώρα / περιοχή διαμονής</label><input id="country" autocomplete="country-name"></div>
+<div><label id="lAge" for="age">Είσαι 18+; *</label><select id="age" required><option value="">—</option><option>Ναι / Yes</option><option>Όχι / No</option></select></div>
+<div><label id="lPath" for="path">Τι σε ενδιαφέρει; *</label><select id="path" required><option value="">—</option><option>Επαγγελματίας / Professional</option><option>Απλό μέλος / Simple member</option><option>Ιδρυτική Ομάδα των 25 / Founding Group of 25</option><option>Εθελοντής / Volunteer</option><option>Καλλιτέχνης / Artist</option><option>Άλλο / Other</option></select></div>
+<div><label id="lSkills" for="skills">Ειδικότητα / δεξιότητες</label><input id="skills"></div>
+</div>
+<label id="lLinks" for="links">Links εργασίας / προφίλ, αν υπάρχουν</label><textarea id="links" style="min-height:80px"></textarea>
+<label id="lMessage" for="message">Γιατί θέλεις να συμμετέχεις; *</label><textarea id="message" required></textarea>
+<label id="lAvailability" for="availability">Διαθεσιμότητα / πότε μπορείς να βοηθήσεις</label><textarea id="availability" style="min-height:80px"></textarea>
+<div class="check"><input type="checkbox" id="consent" required><span id="consentText">Συμφωνώ να χρησιμοποιηθούν τα στοιχεία που στέλνω μόνο για να διαβαστεί και να αξιολογηθεί το ενδιαφέρον μου για συμμετοχή στη DruiD MagicaL TribE, και καταλαβαίνω ότι μπορώ να ζητήσω διαγραφή τους με email στο druidmagicaltribe.in@gmail.com. *</span></div>
+<div class="check"><input type="checkbox" id="noCommitment" required><span id="noCommitmentText">Καταλαβαίνω ότι αυτή η γενική φόρμα δεν δημιουργεί νομική δέσμευση, ιδιότητα μέλους ή υπόσχεση αποδοχής για καμία πλευρά. *</span></div>
+<button class="send" id="send" type="submit">Αποστολή με email</button>
+</form>
+<a class="back" id="back" href="index.html#community">← Πίσω στην Κοινότητα</a>
+</main>
+<script>
+let lang="el";const $=id=>document.getElementById(id);
+const T={
+el:{title:"Πώς Συμμετέχεις",subtitle:"Γενική φόρμα πρώτης επαφής για τη DruiD MagicaL TribE. Συμπλήρωσε μόνο τα απαραίτητα. Η αποστολή ανοίγει το email σου προς τη tribe, ώστε εσύ να ελέγξεις και να στείλεις το μήνυμα.",legal:"<strong>No legal commitment.</strong> Αυτή είναι γενική φόρμα ενδιαφέροντος. Δεν δημιουργεί ιδιότητα μέλους, δεν αποτελεί σύμβαση, δεν δεσμεύει νομικά ούτε εσένα ούτε τη DruiD MagicaL TribE, και δεν υπόσχεται αποδοχή, θέση, εισιτήριο, έκπτωση ή οποιοδήποτε όφελος. Οποιαδήποτε συμμετοχή, συνεργασία ή ιδρυτική ιδιότητα αποφασίζεται μόνο αργότερα, ξεχωριστά και εγγράφως, μετά από έλεγχο και συμφωνία. Μην στείλεις ευαίσθητα προσωπικά δεδομένα, έγγραφα ταυτότητας, ιατρικά στοιχεία ή οικονομικά στοιχεία σε αυτή τη φόρμα.",name:"Όνομα / καλλιτεχνικό όνομα *",email:"Email επικοινωνίας *",country:"Χώρα / περιοχή διαμονής",age:"Είσαι 18+; *",path:"Τι σε ενδιαφέρει; *",skills:"Ειδικότητα / δεξιότητες",links:"Links εργασίας / προφίλ, αν υπάρχουν",message:"Γιατί θέλεις να συμμετέχεις; *",availability:"Διαθεσιμότητα / πότε μπορείς να βοηθήσεις",consent:"Συμφωνώ να χρησιμοποιηθούν τα στοιχεία που στέλνω μόνο για να διαβαστεί και να αξιολογηθεί το ενδιαφέρον μου για συμμετοχή στη DruiD MagicaL TribE, και καταλαβαίνω ότι μπορώ να ζητήσω διαγραφή τους με email στο druidmagicaltribe.in@gmail.com. *",noCommitment:"Καταλαβαίνω ότι αυτή η γενική φόρμα δεν δημιουργεί νομική δέσμευση, ιδιότητα μέλους ή υπόσχεση αποδοχής για καμία πλευρά. *",send:"Αποστολή με email",back:"← Πίσω στην Κοινότητα"},
+en:{title:"How to Take Part",subtitle:"General first-contact form for DruiD MagicaL TribE. Fill in only what is necessary. Sending opens your email to the tribe, so you can review and send the message yourself.",legal:"<strong>No legal commitment.</strong> This is a general expression-of-interest form. It does not create membership, is not a contract, does not legally bind you or DruiD MagicaL TribE, and does not promise acceptance, a place, a ticket, a discount or any benefit. Any participation, collaboration or founding status is decided only later, separately and in writing, after review and agreement. Do not send sensitive personal data, identity documents, medical details or financial details through this form.",name:"Name / artist name *",email:"Contact email *",country:"Country / area of residence",age:"Are you 18+? *",path:"What are you interested in? *",skills:"Specialisation / skills",links:"Work / profile links, if any",message:"Why do you want to take part? *",availability:"Availability / when can you help",consent:"I agree that the details I send will be used only to read and assess my interest in taking part in DruiD MagicaL TribE, and I understand I can request deletion by email to druidmagicaltribe.in@gmail.com. *",noCommitment:"I understand this general form creates no legal commitment, membership or promise of acceptance for either side. *",send:"Send by email",back:"← Back to Community"}
+};
+function render(){const t=T[lang];document.documentElement.lang=lang;$("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("legalNote").innerHTML=t.legal;$("lName").textContent=t.name;$("lEmail").textContent=t.email;$("lCountry").textContent=t.country;$("lAge").textContent=t.age;$("lPath").textContent=t.path;$("lSkills").textContent=t.skills;$("lLinks").textContent=t.links;$("lMessage").textContent=t.message;$("lAvailability").textContent=t.availability;$("consentText").textContent=t.consent;$("noCommitmentText").textContent=t.noCommitment;$("send").textContent=t.send;$("back").textContent=t.back;$("btnEl").setAttribute("aria-pressed",lang==="el");$("btnEn").setAttribute("aria-pressed",lang==="en");}
+$("btnEl").onclick=()=>{lang="el";render();};$("btnEn").onclick=()=>{lang="en";render();};
+$("form").onsubmit=e=>{e.preventDefault();const lines=[
+"How to Take Part / Πώς Συμμετέχεις — DruiD MagicaL TribE","",
+"Name / Όνομα: "+$("name").value,
+"Email: "+$("email").value,
+"Country / Χώρα: "+$("country").value,
+"18+: "+$("age").value,
+"Interest / Ενδιαφέρον: "+$("path").value,
+"Skills / Δεξιότητες: "+$("skills").value,"",
+"Links:",""+$("links").value,"",
+"Why / Γιατί:",""+$("message").value,"",
+"Availability / Διαθεσιμότητα:",""+$("availability").value,"",
+"Consent / Συγκατάθεση: Yes",
+"No legal commitment understood / Κατανόηση μη νομικής δέσμευσης: Yes"
+];location.href="mailto:druidmagicaltribe.in@gmail.com?subject="+encodeURIComponent("DruiD MagicaL TribE — How to take part / "+$("name").value)+"&body="+encodeURIComponent(lines.join("\n"));};
+render();
+</script>
+</body>
+</html>
