@@ -34,6 +34,9 @@ input[type=search],input[type=text]{width:100%}
 .card b{display:block;font-size:1.45rem;color:#ffd700;margin-top:4px}
 .note{color:#cfe8d8;line-height:1.6;font-size:.95rem}
 .back{display:inline-block;margin-top:22px;color:#ffd700}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px solid rgba(255,179,71,.55);background:rgba(0,0,0,.35);color:#f5f5f0;font:inherit;line-height:1.6;resize:vertical}
+.savepdf{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;background:#ffb347;color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
+@media print{body{background:#fff;color:#111}.lang,.list,#search,.remove,.savepdf,.back{display:none!important}.wrap{max-width:none}h1,h2,.cost,.card b{color:#111}.sub,.note,.unit{color:#333}input,textarea{border:1px solid #999;background:#fff;color:#111}.card{border-color:#999;background:#fff}}
 .empty{border:1px dashed rgba(245,245,240,.4);border-radius:14px;padding:16px;color:#cfe8d8;line-height:1.6}
 </style>
 </head>
@@ -62,6 +65,9 @@ input[type=search],input[type=text]{width:100%}
 <div class="card"><span id="perLabel">Κόστος / μερίδα</span><b id="per">€0.00</b></div>
 <div class="card"><span id="weightLabel">Συνολικό βάρος</span><b id="weight">0 g</b></div>
 </div>
+<h2 id="methodTitle" style="margin-top:22px">Εκτέλεση</h2>
+<textarea id="method" placeholder="Γράψε εδώ την εκτέλεση της συνταγής..."></textarea>
+<button class="savepdf" id="savePdf" type="button">Αποθήκευση σε PDF</button>
 </section>
 </div>
 <a class="back" href="index.html#restaurant" id="backLink">← Πίσω στο DruiD Restaurant</a>
@@ -75,8 +81,8 @@ let items=[{name:"Μανιτάρια",qty:600},{name:"Κρεμμύδι",qty:150}
 const byName={};catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:x[3]});
 const $=id=>document.getElementById(id);
 const text={
-el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες είναι για όλες τις μερίδες",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
-en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities are for all portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price."}
+el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες είναι για όλες τις μερίδες",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",method:"Εκτέλεση",methodPlaceholder:"Γράψε εδώ την εκτέλεση της συνταγής...",savePdf:"Αποθήκευση σε PDF",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
+en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities are for all portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",method:"Method",methodPlaceholder:"Write the recipe method here...",savePdf:"Save to PDF",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price."}
 };
 function money(v){return "€"+v.toFixed(2)}
 function nameOf(x){return lang==="en"?x[1]:x[0]}
@@ -84,7 +90,7 @@ function renderText(){
  const t=text[lang];document.documentElement.lang=lang;
  $("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("ingredientsTitle").textContent=t.ingredients;$("dishTitle").textContent=t.dish;
  $("search").placeholder=t.search;$("dishName").placeholder=t.dishName;$("portionsLabel").innerHTML="<b>"+t.portions+"</b>";$("portionsNote").textContent=t.portionsNote;
- $("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("backLink").textContent=t.back;$("priceNote").textContent=t.priceNote;
+ $("methodTitle").textContent=t.method;$("method").placeholder=t.methodPlaceholder;$("savePdf").textContent=t.savePdf;$("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("backLink").textContent=t.back;$("priceNote").textContent=t.priceNote;
  $("btnEl").setAttribute("aria-pressed",lang==="el");$("btnEn").setAttribute("aria-pressed",lang==="en");
 }
 function renderList(){
@@ -122,6 +128,7 @@ $("search").oninput=renderList;
 $("portions").onchange=renderDish;
 $("btnEl").onclick=()=>{lang="el";renderText();renderList();renderDish();};
 $("btnEn").onclick=()=>{lang="en";renderText();renderList();renderDish();};
+$("savePdf").onclick=()=>window.print();
 renderText();renderList();renderDish();
 </script>
 </body>
