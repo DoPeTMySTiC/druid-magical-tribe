@@ -29,11 +29,11 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 <p class="eyebrow">DruiD MagicaL TribE · DMTV Gaming</p>
 <h1>FORKANOID</h1>
 <p class="sub">Forest + Arkanoid. Guide the living log, bounce the fairy orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
-<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span></div>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span></div>
 <div class="stage"><canvas id="game" width="720" height="960" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div class="controls"><button id="musicBtn" type="button">🔊 Music: On</button><span class="pill" id="trackName">♪ CyBeRpRiEsT</span></div>
 <div class="controls"><button id="startBtn" type="button">▶ Start / Launch</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><a class="btn" href="index.html#dmtv">← Back to DMTV</a></div>
-<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>. Clear every breakable forest block to enter the next grove.</p>
+<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>, and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. Clear every breakable forest block to enter the next grove.</p>
 <p class="small">DMTV worlds also have gaming. This one is our own game.</p>
 </main>
 <script>
@@ -42,6 +42,7 @@ const W=cv.width,H=cv.height;
 let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
 let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
 let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
+let stickyArmed=false;const TOP_WALL=208; // owl / FORKANOID sign / fairy strip stays visible above the bricks
 const bgImg=new Image();bgImg.src='assets/forkanoid-bg.jpg';
 const keys={};
 const types=[
@@ -50,14 +51,19 @@ const types=[
  {name:'Crystal',emoji:'🔮',color:'#7e57c2',dark:'#311b92',hp:2,points:40},
  {name:'Rune',emoji:'ᚱ',color:'#ffb300',dark:'#7a4d00',hp:2,points:50},
  {name:'Moonstone',emoji:'🌙',color:'#26a69a',dark:'#004d40',hp:3,points:80},
- {name:'Spirit',emoji:'👁️',color:'#5e35b1',dark:'#1a0533',hp:3,points:100}
+ {name:'Spirit',emoji:'👁️',color:'#5e35b1',dark:'#1a0533',hp:3,points:100},
+ {name:'Honey',emoji:'🍯',color:'#ffb300',dark:'#8d5a00',hp:1,points:150,sticky:true}
 ];
 function setMsg(t){document.getElementById('msg').textContent=t}
-function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textContent=lives}
+function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textContent=lives;syncSticky()}
+function syncSticky(){const el=document.getElementById('stickyPill');if(!el)return;const stuck=balls.some(b=>b.stuck);
+ if(stuck){el.style.display='';el.textContent='🍯 Stuck to the log — aim, click / tap / Space to launch!'}
+ else if(stickyArmed){el.style.display='';el.textContent='🍯 Sticky armed — next catch sticks to the log'}
+ else el.style.display='none'}
 const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),livesEl=document.getElementById('lives');
 function makeLevel(){
  bricks=[];gifts=[];particles=[];
- const cols=9,rows=Math.min(5+level,8),bw=68,bh=34,gap=7,ox=(W-(cols*bw+(cols-1)*gap))/2,oy=178;
+ const cols=9,rows=Math.min(5+level,8),bw=68,bh=34,gap=7,ox=(W-(cols*bw+(cols-1)*gap))/2,oy=222;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
   const pattern=(r+c+level)%7;
   if(level>1&&pattern===6&&r>1)continue;
@@ -67,14 +73,23 @@ function makeLevel(){
   const t=types[ti];
   bricks.push({x:ox+c*(bw+gap),y:oy+r*(bh+gap),w:bw,h:bh,type:t,hp:t.hp,max:t.hp,alive:true,wob:Math.random()*6.28});
  }
- resetBall();hud();
+ // Exactly one rare golden Honey (sticky) brick per level
+ if(bricks.length){const hb=bricks[Math.floor(Math.random()*bricks.length)];const ht=types[types.length-1];hb.type=ht;hb.hp=ht.hp;hb.max=ht.hp;hb.sticky=true}
+ stickyArmed=false;resetBall();hud();
 }
 function resetBall(){
- launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[]}];setMsg('Tap / click / Space to launch');
+ launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0}];setMsg('Tap / click / Space to launch');syncSticky();
 }
 function launch(){
  if(paused){paused=false;setMsg('Go, little fairy');return}
  running=true;
+ const stuckBall=balls.find(b=>b.stuck);
+ if(stuckBall){
+  const speed=stuckBall.stuckSpeed||430+level*28;
+  const ang=(-90+stuckBall.stuckOffset*62)*Math.PI/180;
+  stuckBall.stuck=false;stuckBall.vx=Math.cos(ang)*speed;stuckBall.vy=Math.sin(ang)*speed;
+  stuckBall.x=Math.max(stuckBall.r,Math.min(W-stuckBall.r,paddle.x+paddle.w/2+stuckBall.stuckOffset*(paddle.w/2)));stuckBall.y=paddle.y-stuckBall.r-2;setMsg('Break the forest wall');syncSticky();return;
+ }
  if(!launched){
   launched=true;
   const speed=430+level*28,ang=(-90+(Math.random()*50-25))*Math.PI/180;
@@ -82,25 +97,27 @@ function launch(){
   setMsg('Break the forest wall');
  }
 }
-function restart(){score=0;level=1;lives=3;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
+function restart(){score=0;level=1;lives=3;stickyArmed=false;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
 function burst(x,y,color,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.5,t:0,color,r:2+Math.random()*4})}}
-function dropGift(x,y){
+function dropGift(x,y,forceSticky){
+ if(forceSticky){gifts.push({k:'sticky',e:'🍯',label:'Sticky Honey',x,y,vy:190,r:20});return}
  if(Math.random()>0.18)return;
  const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fairies'},{k:'slow',e:'🍃',label:'Slow Wind'},{k:'life',e:'❤️',label:'Extra Life'}];
  const g=kinds[Math.floor(Math.random()*kinds.length)];gifts.push({...g,x,y,vy:190,r:20});
 }
 function applyGift(g){
  setMsg(g.label+'!');
+ if(g.k==='sticky'){stickyArmed=true;setMsg('🍯 Sticky Honey! The fairy will stick to the log')}
  if(g.k==='wide'){paddle.w=Math.min(250,paddle.base+78);setTimeout(()=>{paddle.w=paddle.base},12000)}
  if(g.k==='life'){lives=Math.min(6,lives+1)}
  if(g.k==='slow'){balls.forEach(b=>{b.vx*=.72;b.vy*=.72})}
  if(g.k==='multi'&&balls.length<5){
-  const src=balls[0];[-0.55,0.55].forEach(a=>{const c=Math.cos(a),s=Math.sin(a);balls.push({x:src.x,y:src.y,r:13,vx:src.vx*c-src.vy*s,vy:src.vx*s+src.vy*c,trail:[]})});
+  const src=balls[0];[-0.55,0.55].forEach(a=>{const c=Math.cos(a),s=Math.sin(a);balls.push({x:src.x,y:src.y,r:13,vx:src.vx*c-src.vy*s,vy:src.vx*s+src.vy*c,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0})});
  }
  hud();
 }
 function loseLife(){
- lives--;hud();shake=12;
+ lives--;stickyArmed=false;hud();shake=12;
  if(lives<=0){setMsg('The forest sleeps. Restart to play again');running=false;launched=false;balls=[];return}
  paddle.w=paddle.base;resetBall();setMsg('One life lost. Launch again');
 }
@@ -110,15 +127,21 @@ function update(dt){
  if(keys.ArrowRight)paddle.x+=paddle.speed*dt;
  paddle.x=Math.max(8,Math.min(W-paddle.w-8,paddle.x));
  if(!launched&&balls[0]){balls[0].x=paddle.x+paddle.w/2;balls[0].y=paddle.y-16}
+ for(const b of balls)if(b.stuck){b.x=Math.max(b.r,Math.min(W-b.r,paddle.x+paddle.w/2+b.stuckOffset*(paddle.w/2)));b.y=paddle.y-16}
  for(const b of balls){
-  if(!launched)continue;
+  if(!launched||b.stuck)continue;
   b.trail.push({x:b.x,y:b.y});if(b.trail.length>14)b.trail.shift();
   b.x+=b.vx*dt;b.y+=b.vy*dt;
   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)} if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
-  if(b.y<b.r+8){b.y=b.r+8;b.vy=Math.abs(b.vy)}
+  if(b.y<TOP_WALL+b.r){b.y=TOP_WALL+b.r;b.vy=Math.abs(b.vy)}
   if(b.vy>0&&b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x-b.r&&b.x<=paddle.x+paddle.w+b.r){
-   const rel=(b.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+   const rel=Math.max(-1,Math.min(1,(b.x-(paddle.x+paddle.w/2))/(paddle.w/2)));
    const speed=Math.min(760,Math.hypot(b.vx,b.vy)*1.015+4);
+   if(stickyArmed){
+    stickyArmed=false;b.stuck=true;b.stuckOffset=rel;b.stuckSpeed=speed;b.vx=0;b.vy=0;b.trail=[];
+    b.x=paddle.x+paddle.w/2+rel*(paddle.w/2);b.y=paddle.y-16;
+    burst(b.x,paddle.y,'#ffb300',14);setMsg('🍯 Stuck! Move the log to aim, click / tap / Space to launch');syncSticky();continue;
+   }
    const ang=(-90+rel*62)*Math.PI/180;
    b.vx=Math.cos(ang)*speed;b.vy=Math.sin(ang)*speed;b.y=paddle.y-b.r-1;burst(b.x,paddle.y,'#9be15d',6);
   }
@@ -129,7 +152,7 @@ function update(dt){
     const overlapY=Math.min(b.y+b.r-br.y,br.y+br.h-(b.y-b.r));
     if(overlapX<overlapY)b.vx*=-1;else b.vy*=-1;
     br.hp--;burst(b.x,b.y,br.type.color,br.hp<=0?22:10);
-    if(br.hp<=0){br.alive=false;score+=br.type.points;dropGift(br.x+br.w/2,br.y+br.h/2)}
+    if(br.hp<=0){br.alive=false;score+=br.type.points;dropGift(br.x+br.w/2,br.y+br.h/2,br.sticky)}
     else score+=5;
     hud();break;
    }
@@ -153,6 +176,13 @@ function drawBackground(t){
   const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
   ctx.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
   ctx.fillStyle='rgba(3,25,14,.34)';ctx.fillRect(0,0,W,H);
+  // Top trio strip, full width and anchored to the top so nothing is cropped:
+  // owl left, FORKANOID sign centre, fairy right, visible above the bricks.
+  const topH=W*bgImg.naturalHeight/bgImg.naturalWidth;
+  ctx.drawImage(bgImg,0,0,W,topH);
+  const fade=ctx.createLinearGradient(0,topH-110,0,topH);
+  fade.addColorStop(0,'rgba(3,25,14,0)');fade.addColorStop(1,'rgba(3,25,14,.55)');
+  ctx.fillStyle=fade;ctx.fillRect(0,topH-110,W,110);
  }else{
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07301b');g.addColorStop(.55,'#0b4527');g.addColorStop(1,'#04170d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  }
@@ -171,6 +201,8 @@ function draw(t){
   // vines / sparkles like the post artwork
   ctx.strokeStyle='rgba(155,225,93,.8)';ctx.beginPath();ctx.moveTo(x+4,y+h-4);ctx.quadraticCurveTo(x+w*.35,y+4,x+w*.62,y+h-5);ctx.quadraticCurveTo(x+w*.82,y+6,x+w-4,y+h*.45);ctx.stroke();
   ctx.fillStyle='rgba(255,240,160,.9)';[[x+9,y+8],[x+w-11,y+10],[x+w*.72,y+h-8]].forEach(pt=>{ctx.beginPath();ctx.arc(pt[0],pt[1],1.7,0,6.29);ctx.fill()});
+  if(br.sticky){ctx.strokeStyle=`rgba(255,213,79,${.65+.35*Math.sin(t/180)})`;ctx.lineWidth=3;roundRect(x-2,y-2,w+4,h+4,14);ctx.stroke();
+   ctx.fillStyle='rgba(255,179,0,.95)';[x+w*.25,x+w*.55,x+w*.8].forEach((dx,i)=>{ctx.beginPath();ctx.ellipse(dx,y+h+3+((t/240+i*2)%5),3.2,5.5,0,0,6.29);ctx.fill()})}
   ctx.font='23px serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;ctx.fillText(br.type.emoji,x+w/2,y+h/2+1);ctx.shadowBlur=0;
   if(br.hp<br.max){ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x+w*.25,y+3);ctx.lineTo(x+w*.42,y+h*.5);ctx.lineTo(x+w*.3,y+h-3);ctx.moveTo(x+w*.7,y+4);ctx.lineTo(x+w*.58,y+h*.55);ctx.stroke()}
