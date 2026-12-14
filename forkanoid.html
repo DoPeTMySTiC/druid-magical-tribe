@@ -41,6 +41,7 @@ const W=cv.width,H=cv.height;
 let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
 let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
 let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
+const bgImg=new Image();bgImg.src='assets/forkanoid-bg.jpg';
 const keys={};
 const types=[
  {name:'Leaf',emoji:'🍃',color:'#43a047',dark:'#1b5e20',hp:1,points:10},
@@ -55,7 +56,7 @@ function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textC
 const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),livesEl=document.getElementById('lives');
 function makeLevel(){
  bricks=[];gifts=[];particles=[];
- const cols=9,rows=Math.min(5+level,9),bw=68,bh=34,gap=7,ox=(W-(cols*bw+(cols-1)*gap))/2,oy=92;
+ const cols=9,rows=Math.min(5+level,8),bw=68,bh=34,gap=7,ox=(W-(cols*bw+(cols-1)*gap))/2,oy=178;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
   const pattern=(r+c+level)%7;
   if(level>1&&pattern===6&&r>1)continue;
@@ -145,11 +146,22 @@ function update(dt){
 }
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function drawBackground(t){
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07301b');g.addColorStop(.55,'#0b4527');g.addColorStop(1,'#04170d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.fillStyle='rgba(255,248,190,.92)';ctx.beginPath();ctx.arc(W-92,72,34,0,6.29);ctx.fill();
- ctx.fillStyle='rgba(7,48,27,.35)';ctx.beginPath();ctx.arc(W-108,62,30,0,6.29);ctx.fill();
- for(let i=0;i<9;i++){const x=18+i*86;ctx.fillStyle='rgba(20,70,38,.78)';ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(x+34,H-250-(i%3)*55);ctx.lineTo(x+68,H);ctx.closePath();ctx.fill();ctx.fillStyle='#3e2723';ctx.fillRect(x+29,H-92,10,92)}
- ctx.font='34px serif';ctx.fillText('🦉',34,58);ctx.fillText('🧚',W-150,126);ctx.fillText('🍄',28,H-28);ctx.fillText('🌿',W-58,H-28);
+ if(bgImg.complete&&bgImg.naturalWidth){
+  // Same enchanted forest artwork as the FORKANOID post image, used as the living game background.
+  const scale=Math.max(W/bgImg.naturalWidth,H/bgImg.naturalHeight);
+  const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
+  ctx.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
+  ctx.fillStyle='rgba(3,25,14,.34)';ctx.fillRect(0,0,W,H);
+  // Wooden FORKANOID sign, matching the post image.
+  ctx.save();ctx.translate(W/2,72);ctx.rotate(Math.sin(t/1400)*.008);
+  const sg=ctx.createLinearGradient(-230,-42,230,42);sg.addColorStop(0,'#8a5a2b');sg.addColorStop(.5,'#c98a45');sg.addColorStop(1,'#6d431f');
+  ctx.fillStyle=sg;roundRect(-238,-44,476,88,18);ctx.fill();ctx.strokeStyle='#3e2723';ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle='#3b220f';ctx.font='900 52px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('FORKANOID',0,3);
+  ctx.font='24px serif';ctx.fillText('🍄',-205,24);ctx.fillText('🍄',205,24);ctx.fillText('🌿',-205,-24);ctx.fillText('🌿',205,-24);ctx.restore();
+  ctx.font='46px serif';ctx.textAlign='left';ctx.fillText('🦉',22,142);ctx.textAlign='right';ctx.fillText('🧚',W-22,150);
+ }else{
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07301b');g.addColorStop(.55,'#0b4527');g.addColorStop(1,'#04170d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
  if(fireflies.length<42)fireflies.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.28,s:.4+Math.random()});
  for(const f of fireflies){f.y-=f.s*.25;f.x+=Math.sin(t/700+f.p)*.35;if(f.y<0)f.y=H;const a=.35+.55*Math.abs(Math.sin(t/450+f.p));ctx.fillStyle=`rgba(255,240,140,${a})`;ctx.beginPath();ctx.arc(f.x,f.y,2.4,0,6.29);ctx.fill()}
 }
