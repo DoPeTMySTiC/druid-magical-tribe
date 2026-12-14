@@ -26,6 +26,9 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 .legend{max-width:760px;margin:14px auto 0;color:#d9f2c9;line-height:1.55;font-size:.98rem}
 .legend b{color:#ffd700}.small{font-size:.86rem;color:#b9d8a8}
 @media(max-width:700px){canvas{aspect-ratio:3/4.35;max-height:72vh}.wrap{padding-top:10px}}
+#gameShell:fullscreen,#gameShell:-webkit-full-screen{background:radial-gradient(circle at 50% -10%,#1d5c35 0,#0a2e1a 42%,#04140c 78%);overflow-y:auto;width:100%;height:100%;padding:10px 8px 16px;text-align:center}
+#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{aspect-ratio:3/4;width:min(96vw,calc((100vh - 215px)*.75));max-height:calc(100vh - 215px)}
+#fsBtn{border-color:#9be15d}
 </style>
 </head>
 <body>
@@ -33,12 +36,14 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 <p class="eyebrow">DruiD MagicaL TribE · DMTV Gaming</p>
 <h1>FORKANOID</h1>
 <p class="sub">Forest + Arkanoid. Guide the living log, bounce the fairy orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
+<div id="gameShell">
 <div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span><span class="pill" id="slowWindPill" style="display:none;border-color:#a5f3fc;color:#e0f7ff">🌬️ Slow Wind</span></div>
-<div class="controls" style="margin:2px 0 10px"><button id="slowWindBtn" type="button" disabled>🌬️ Slow Wind ×0</button></div>
+<div class="controls" style="margin:2px 0 10px"><button id="slowWindBtn" type="button" disabled>🌬️ Slow Wind ×0</button><button id="fsBtn" type="button">⛶ Full Screen</button></div>
 <div class="stage"><canvas id="game" width="720" height="960" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div class="controls"><button id="musicBtn" type="button">🔊 Music: On</button><span class="pill" id="trackName">♪ CyBeRpRiEsT</span></div>
 <div class="controls"><button id="startBtn" type="button">▶ Start / Launch</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><a class="btn" href="index.html#dmtv">← Back to DMTV</a></div>
-<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a light wind blows upward from below, the fairy floats lighter and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
+</div>
+<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a slow wind carries her: she drifts much slower, gently rising and falling, floating in the upper two-thirds of the grove and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
 <p class="small">DMTV worlds also have gaming. This one is our own game.</p>
 </main>
 <script>
@@ -47,7 +52,7 @@ const W=cv.width,H=cv.height;
 let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
 let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
 let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
-let stickyArmed=false,pierceTimeLeft=0,mushroomScale=1,slowWindCharges=0,slowWindTimeLeft=0,windStreaks=[]; // bricks stay below the owl / FORKANOID sign / fairy strip; the fairy ball flies all the way to the top edge
+let stickyArmed=false,pierceTimeLeft=0,mushroomScale=1,slowWindCharges=0,slowWindTimeLeft=0,windStreaks=[],windRestore=0; // bricks stay below the owl / FORKANOID sign / fairy strip; the fairy ball flies all the way to the top edge
 const bgImg=new Image();bgImg.src='assets/forkanoid-bg.jpg';
 const keys={};
 const types=[
@@ -78,12 +83,12 @@ function syncSlowWind(){const btn=document.getElementById('slowWindBtn'),pill=do
  btn.className=slowWindTimeLeft>0?'active':(slowWindCharges>0?'charged':'');
  btn.style.setProperty('--windGlow',Math.min(5,slowWindCharges+(slowWindTimeLeft>0?2:0)));
  if(pill){const sec=Math.ceil(slowWindTimeLeft);
-  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind '+sec+'s — updraft, no life can be lost'}}
+  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind '+sec+'s — floating slow, no life can be lost'}}
   else{pill.style.display='none';slowWindShown=-1}}}
 function activateSlowWind(){
  if(slowWindTimeLeft>0||slowWindCharges<=0)return;
  if(!running||!launched||paused){setMsg('🌬️ Launch the fairy first, then press Slow Wind');return}
- slowWindCharges--;slowWindTimeLeft=15;setMsg('🌬️ Slow Wind! Updraft for 15 seconds — she cannot fall');syncSlowWind();
+ slowWindCharges--;slowWindTimeLeft=15;windRestore=0;balls.forEach((b,i)=>{if(b.windPhase===undefined)b.windPhase=i*2.1+Math.random()*2});setMsg('🌬️ Slow Wind! She floats slow in the upper grove for 15 seconds');syncSlowWind();
 }
 const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),livesEl=document.getElementById('lives');
 function makeLevel(){
@@ -103,7 +108,7 @@ function makeLevel(){
   const hb=bricks[pick()],ht=types[6];hb.type=ht;hb.hp=ht.hp;hb.max=ht.hp;hb.sticky=true;
   const cb=bricks[pick()],ct=types[7];cb.type=ct;cb.hp=ct.hp;cb.max=ct.hp;cb.piercing=true;
   const wb=bricks[pick()],wt=types[8];wb.type=wt;wb.hp=wt.hp;wb.max=wt.hp;wb.slowwind=true}
- stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;resetBall();hud();
+ stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windRestore=0;windStreaks=[];mushroomScale=1;resetBall();hud();
 }
 function resetBall(){
  launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0}];setMsg('Tap / click / Space to launch');syncSticky();
@@ -125,7 +130,7 @@ function launch(){
   setMsg('Break the forest wall');
  }
 }
-function restart(){score=0;level=1;lives=3;stickyArmed=false;pierceTimeLeft=0;slowWindCharges=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
+function restart(){score=0;level=1;lives=3;stickyArmed=false;pierceTimeLeft=0;slowWindCharges=0;slowWindTimeLeft=0;windRestore=0;windStreaks=[];mushroomScale=1;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
 function burst(x,y,color,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.5,t:0,color,r:2+Math.random()*4})}}
 function dropGift(x,y,forceKind){
  if(forceKind==='sticky'){gifts.push({k:'sticky',e:'🍯',label:'Sticky Honey',x,y,vy:190,r:20});return}
@@ -148,17 +153,18 @@ function applyGift(g){
  hud();
 }
 function loseLife(){
- lives--;stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;hud();shake=12;
+ lives--;stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windRestore=0;windStreaks=[];mushroomScale=1;hud();shake=12;
  if(lives<=0){setMsg('The forest sleeps. Restart to play again');running=false;launched=false;balls=[];return}
  paddle.w=paddle.base;resetBall();setMsg('One life lost. Launch again');
 }
 function update(dt){
  if(!running||paused)return;
  if(pierceTimeLeft>0){pierceTimeLeft=Math.max(0,pierceTimeLeft-dt);syncPierce()}
+ if(windRestore>0&&slowWindTimeLeft<=0)windRestore=Math.max(0,windRestore-dt);
  if(slowWindTimeLeft>0){slowWindTimeLeft=Math.max(0,slowWindTimeLeft-dt);
-  if(slowWindTimeLeft===0){balls.forEach(b=>{if(!b.stuck&&b.vy>-280)b.vy=-280});setMsg('🌬️ Slow Wind fades — fly, little fairy')}
+  if(slowWindTimeLeft===0){windRestore=1.6;balls.forEach(b=>{if(!b.stuck&&b.vy>110)b.vy=110});setMsg('🌬️ Slow Wind fades — fly, little fairy')}
   syncSlowWind();
-  for(let i=0;i<3;i++)windStreaks.push({x:Math.random()*W,y:H+10,vy:-(260+Math.random()*320),sway:Math.random()*6.28,leaf:Math.random()<.3});
+  for(let i=0;i<3;i++)windStreaks.push({x:Math.random()*W,y:H+10,vy:-(110+Math.random()*150),sway:Math.random()*6.28,leaf:Math.random()<.3});
  }
  for(const w of windStreaks){w.y+=w.vy*dt;w.x+=Math.sin(w.sway+=dt*4)*36*dt}
  windStreaks=windStreaks.filter(w=>w.y>-30);
@@ -170,9 +176,28 @@ function update(dt){
  for(const b of balls){
   if(!launched||b.stuck)continue;
   b.trail.push({x:b.x,y:b.y});if(b.trail.length>14)b.trail.shift();
-  if(slowWindTimeLeft>0){b.vy-=620*dt;if(b.vy>190)b.vy=190;if(b.vy<-620)b.vy=-620}
+  if(slowWindTimeLeft>0){
+   // Slow Wind: much slower overall, gentle sinusoidal bobbing (rise and fall),
+   // wandering drift, floating only in the upper two-thirds — never below.
+   const elapsed=15-slowWindTimeLeft;
+   b.vy+=Math.sin(elapsed*1.7+(b.windPhase||0))*300*dt; // soft bobbing lift
+   b.vx+=Math.cos(elapsed*1.15+(b.windPhase||0))*55*dt; // wandering sideways drift
+   // ease total speed down to a slow float (no sudden stop)
+   let sp=Math.hypot(b.vx,b.vy);const cap=215;
+   if(sp>cap){const ns=Math.max(cap,sp-850*dt);b.vx*=ns/sp;b.vy*=ns/sp;sp=ns}
+   if(sp>0&&sp<105){b.vx*=105/sp;b.vy*=105/sp} // never stalls
+   if(Math.abs(b.vx)>165)b.vx=Math.sign(b.vx)*165;
+   if(Math.abs(b.vx)<42)b.vx=(b.vx<0?-42:42); // keep drifting
+   if(b.vy>175)b.vy=175;if(b.vy<-175)b.vy=-175;
+  }else if(windRestore>0){
+   // After Slow Wind: ease back up to normal speed gradually, safely
+   const target=430+level*28,sp=Math.hypot(b.vx,b.vy);
+   if(sp>0&&sp<target){const ns=Math.min(target,sp+260*dt);b.vx*=ns/sp;b.vy*=ns/sp}
+  }
   b.x+=b.vx*dt;b.y+=b.vy*dt;
-  if(slowWindTimeLeft>0){const windFloor=paddle.y-110;if(b.vy>0&&b.y>windFloor){b.y=windFloor;b.vy=-Math.max(240,Math.abs(b.vy)*.85)}}
+  if(slowWindTimeLeft>0){const windFloor=H*2/3; // soft floor at two-thirds height
+   if(b.y>windFloor-70&&b.vy>0)b.vy-=(b.y-(windFloor-70))*4.5*dt; // cushion of air
+   if(b.y>windFloor){b.y=windFloor;b.vy=-Math.min(115,Math.abs(b.vy)*.55+42)}}
   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)} if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
   if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
   if(b.vy>0&&b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x-b.r&&b.x<=paddle.x+paddle.w+b.r){
@@ -330,6 +355,22 @@ document.getElementById('slowWindBtn').onclick=activateSlowWind;
 document.getElementById('startBtn').onclick=launch;
 document.getElementById('pauseBtn').onclick=togglePause;
 document.getElementById('resetBtn').onclick=restart;
+
+// --- Full screen: whole game shell (HUD + canvas + controls) ---
+const gameShell=document.getElementById('gameShell'),fsBtn=document.getElementById('fsBtn');
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function toggleFullscreen(){
+ try{
+  if(fsElement()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)exit.call(document)}
+  else{const req=gameShell.requestFullscreen||gameShell.webkitRequestFullscreen;if(req){const r=req.call(gameShell);if(r&&r.catch)r.catch(()=>{})}}
+ }catch(e){}
+}
+if(fsBtn){
+ if(!(gameShell.requestFullscreen||gameShell.webkitRequestFullscreen))fsBtn.style.display='none'; // unsupported (e.g. some mobile browsers): hide gracefully
+ else fsBtn.onclick=toggleFullscreen;
+ const syncFs=()=>{fsBtn.textContent=fsElement()?'⛶ Exit Full Screen':'⛶ Full Screen'};
+ document.addEventListener('fullscreenchange',syncFs);document.addEventListener('webkitfullscreenchange',syncFs);
+}
 
 // --- Music: CyBeRpRiEsT tracks, AUM first, then random (never same twice in a row) ---
 const tracks=[{title:'AUM (Augmented Mentality)',src:'assets/music/aum.mp3'},{title:'DOUBTS?',src:'assets/music/doubts.mp3'},{title:'ZEUS (V2)',src:'assets/music/zeus.mp3'}];
