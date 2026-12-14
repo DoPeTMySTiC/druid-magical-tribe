@@ -19,6 +19,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:78vh;mar
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
 button,a.btn{appearance:none;border:2px solid #ffd700;background:linear-gradient(#2e7d32,#14532d);color:#fff8d6;border-radius:999px;padding:12px 22px;font:700 1rem Georgia,serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 button:hover,a.btn:hover{filter:brightness(1.15)}
+#slowWindBtn{border-color:#5b7a72;background:linear-gradient(#27443c,#122b24);color:#9fc4b8;opacity:.55;cursor:not-allowed;box-shadow:none;transition:all .3s}
+#slowWindBtn.charged{opacity:1;cursor:pointer;border-color:#e0f7ff;color:#083344;background:linear-gradient(120deg,#e0f7ff,#a5f3fc 45%,#ffffff 60%,#bae6fd);animation:windSparkle 1.1s ease-in-out infinite alternate}
+#slowWindBtn.active{opacity:1;cursor:default;border-color:#fff;color:#083344;background:linear-gradient(120deg,#fff,#a5f3fc,#e0f7ff);animation:windSparkle .45s ease-in-out infinite alternate}
+@keyframes windSparkle{from{box-shadow:0 0 calc(6px + var(--windGlow,0)*4px) rgba(165,243,252,.55),0 0 calc(2px + var(--windGlow,0)*2px) #fff;filter:brightness(1)}to{box-shadow:0 0 calc(18px + var(--windGlow,0)*9px) rgba(165,243,252,.95),0 0 calc(8px + var(--windGlow,0)*5px) #fff;filter:brightness(1.22)}}
 .legend{max-width:760px;margin:14px auto 0;color:#d9f2c9;line-height:1.55;font-size:.98rem}
 .legend b{color:#ffd700}.small{font-size:.86rem;color:#b9d8a8}
 @media(max-width:700px){canvas{aspect-ratio:3/4.35;max-height:72vh}.wrap{padding-top:10px}}
@@ -29,11 +33,12 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 <p class="eyebrow">DruiD MagicaL TribE · DMTV Gaming</p>
 <h1>FORKANOID</h1>
 <p class="sub">Forest + Arkanoid. Guide the living log, bounce the fairy orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
-<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span></div>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span><span class="pill" id="slowWindPill" style="display:none;border-color:#a5f3fc;color:#e0f7ff">🌬️ Slow Wind</span></div>
+<div class="controls" style="margin:2px 0 10px"><button id="slowWindBtn" type="button" disabled>🌬️ Slow Wind ×0</button></div>
 <div class="stage"><canvas id="game" width="720" height="960" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div class="controls"><button id="musicBtn" type="button">🔊 Music: On</button><span class="pill" id="trackName">♪ CyBeRpRiEsT</span></div>
 <div class="controls"><button id="startBtn" type="button">▶ Start / Launch</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><a class="btn" href="index.html#dmtv">← Back to DMTV</a></div>
-<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>, and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
+<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a light wind blows upward from below, the fairy floats lighter and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
 <p class="small">DMTV worlds also have gaming. This one is our own game.</p>
 </main>
 <script>
@@ -42,7 +47,7 @@ const W=cv.width,H=cv.height;
 let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
 let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
 let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
-let stickyArmed=false,pierceTimeLeft=0,mushroomScale=1; // bricks stay below the owl / FORKANOID sign / fairy strip; the fairy ball flies all the way to the top edge
+let stickyArmed=false,pierceTimeLeft=0,mushroomScale=1,slowWindCharges=0,slowWindTimeLeft=0,windStreaks=[]; // bricks stay below the owl / FORKANOID sign / fairy strip; the fairy ball flies all the way to the top edge
 const bgImg=new Image();bgImg.src='assets/forkanoid-bg.jpg';
 const keys={};
 const types=[
@@ -53,10 +58,11 @@ const types=[
  {name:'Moonstone',emoji:'🌙',color:'#26a69a',dark:'#004d40',hp:3,points:80},
  {name:'Spirit',emoji:'👁️',color:'#5e35b1',dark:'#1a0533',hp:3,points:100},
  {name:'Honey',emoji:'🍯',color:'#ffb300',dark:'#8d5a00',hp:1,points:150,sticky:true},
- {name:'Comet Crystal',emoji:'☄️',color:'#00e5ff',dark:'#006064',hp:1,points:200,piercing:true}
+ {name:'Comet Crystal',emoji:'☄️',color:'#00e5ff',dark:'#006064',hp:1,points:200,piercing:true},
+ {name:'Slow Wind',emoji:'🌬️',color:'#a5f3fc',dark:'#155e75',hp:1,points:120,slowwind:true}
 ];
 function setMsg(t){document.getElementById('msg').textContent=t}
-function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textContent=lives;syncSticky();syncPierce()}
+function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textContent=lives;syncSticky();syncPierce();syncSlowWind()}
 function syncSticky(){const el=document.getElementById('stickyPill');if(!el)return;const stuck=balls.some(b=>b.stuck);
  if(stuck){el.style.display='';el.textContent='🍯 Stuck to the log — aim, click / tap / Space to launch!'}
  else if(stickyArmed){el.style.display='';el.textContent='🍯 Sticky armed — next catch sticks to the log'}
@@ -65,6 +71,20 @@ let pierceShown=-1;
 function syncPierce(){const el=document.getElementById('piercePill');if(!el)return;const sec=Math.ceil(pierceTimeLeft);
  if(pierceTimeLeft>0){el.style.display='';if(sec!==pierceShown){pierceShown=sec;el.textContent='☄️ Piercing '+sec+'s — through the bricks!'}}
  else{el.style.display='none';pierceShown=-1}}
+let slowWindShown=-1;
+function syncSlowWind(){const btn=document.getElementById('slowWindBtn'),pill=document.getElementById('slowWindPill');if(!btn)return;
+ btn.textContent='🌬️ Slow Wind ×'+slowWindCharges+(slowWindTimeLeft>0?' · '+Math.ceil(slowWindTimeLeft)+'s':'');
+ btn.disabled=slowWindCharges<=0||slowWindTimeLeft>0;
+ btn.className=slowWindTimeLeft>0?'active':(slowWindCharges>0?'charged':'');
+ btn.style.setProperty('--windGlow',Math.min(5,slowWindCharges+(slowWindTimeLeft>0?2:0)));
+ if(pill){const sec=Math.ceil(slowWindTimeLeft);
+  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind '+sec+'s — updraft, no life can be lost'}}
+  else{pill.style.display='none';slowWindShown=-1}}}
+function activateSlowWind(){
+ if(slowWindTimeLeft>0||slowWindCharges<=0)return;
+ if(!running||!launched||paused){setMsg('🌬️ Launch the fairy first, then press Slow Wind');return}
+ slowWindCharges--;slowWindTimeLeft=15;setMsg('🌬️ Slow Wind! Updraft for 15 seconds — she cannot fall');syncSlowWind();
+}
 const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),livesEl=document.getElementById('lives');
 function makeLevel(){
  bricks=[];gifts=[];particles=[];
@@ -79,10 +99,11 @@ function makeLevel(){
   bricks.push({x:ox+c*(bw+gap),y:oy+r*(bh+gap),w:bw,h:bh,type:t,hp:t.hp,max:t.hp,alive:true,wob:Math.random()*6.28});
  }
  // Exactly one rare golden Honey (sticky) brick and one rare Comet Crystal (piercing) brick per level
- if(bricks.length>=2){const idx=[...bricks.keys()];const pick=()=>idx.splice(Math.floor(Math.random()*idx.length),1)[0];
+ if(bricks.length>=3){const idx=[...bricks.keys()];const pick=()=>idx.splice(Math.floor(Math.random()*idx.length),1)[0];
   const hb=bricks[pick()],ht=types[6];hb.type=ht;hb.hp=ht.hp;hb.max=ht.hp;hb.sticky=true;
-  const cb=bricks[pick()],ct=types[7];cb.type=ct;cb.hp=ct.hp;cb.max=ct.hp;cb.piercing=true}
- stickyArmed=false;pierceTimeLeft=0;mushroomScale=1;resetBall();hud();
+  const cb=bricks[pick()],ct=types[7];cb.type=ct;cb.hp=ct.hp;cb.max=ct.hp;cb.piercing=true;
+  const wb=bricks[pick()],wt=types[8];wb.type=wt;wb.hp=wt.hp;wb.max=wt.hp;wb.slowwind=true}
+ stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;resetBall();hud();
 }
 function resetBall(){
  launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0}];setMsg('Tap / click / Space to launch');syncSticky();
@@ -104,13 +125,14 @@ function launch(){
   setMsg('Break the forest wall');
  }
 }
-function restart(){score=0;level=1;lives=3;stickyArmed=false;pierceTimeLeft=0;mushroomScale=1;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
+function restart(){score=0;level=1;lives=3;stickyArmed=false;pierceTimeLeft=0;slowWindCharges=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
 function burst(x,y,color,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.5,t:0,color,r:2+Math.random()*4})}}
 function dropGift(x,y,forceKind){
  if(forceKind==='sticky'){gifts.push({k:'sticky',e:'🍯',label:'Sticky Honey',x,y,vy:190,r:20});return}
  if(forceKind==='pierce'){gifts.push({k:'pierce',e:'☄️',label:'Comet Pierce',x,y,vy:190,r:20});return}
+ if(forceKind==='slowwind'){gifts.push({k:'slowwind',e:'🌬️',label:'Slow Wind',x,y,vy:190,r:20});return}
  if(Math.random()>0.18)return;
- const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fairies'},{k:'slow',e:'🍃',label:'Slow Wind'},{k:'life',e:'❤️',label:'Extra Life'}];
+ const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fairies'},{k:'life',e:'❤️',label:'Extra Life'}];
  const g=kinds[Math.floor(Math.random()*kinds.length)];gifts.push({...g,x,y,vy:190,r:20});
 }
 function applyGift(g){
@@ -119,20 +141,27 @@ function applyGift(g){
  if(g.k==='pierce'){pierceTimeLeft=10;setMsg('☄️ Comet Pierce! 10 seconds through the bricks')}
  if(g.k==='wide'){paddle.w=Math.min(250,paddle.base+78);mushroomScale=Math.min(2.2,mushroomScale+.35);setTimeout(()=>{paddle.w=paddle.base},12000)}
  if(g.k==='life'){lives=Math.min(6,lives+1)}
- if(g.k==='slow'){balls.forEach(b=>{b.vx*=.72;b.vy*=.72})}
+ if(g.k==='slowwind'){slowWindCharges++;setMsg('🌬️ Slow Wind collected ×'+slowWindCharges+' — press the button above the game when you choose')}
  if(g.k==='multi'&&balls.length<5){
   const src=balls[0];[-0.55,0.55].forEach(a=>{const c=Math.cos(a),s=Math.sin(a);balls.push({x:src.x,y:src.y,r:13,vx:src.vx*c-src.vy*s,vy:src.vx*s+src.vy*c,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0})});
  }
  hud();
 }
 function loseLife(){
- lives--;stickyArmed=false;pierceTimeLeft=0;mushroomScale=1;hud();shake=12;
+ lives--;stickyArmed=false;pierceTimeLeft=0;slowWindTimeLeft=0;windStreaks=[];mushroomScale=1;hud();shake=12;
  if(lives<=0){setMsg('The forest sleeps. Restart to play again');running=false;launched=false;balls=[];return}
  paddle.w=paddle.base;resetBall();setMsg('One life lost. Launch again');
 }
 function update(dt){
  if(!running||paused)return;
  if(pierceTimeLeft>0){pierceTimeLeft=Math.max(0,pierceTimeLeft-dt);syncPierce()}
+ if(slowWindTimeLeft>0){slowWindTimeLeft=Math.max(0,slowWindTimeLeft-dt);
+  if(slowWindTimeLeft===0){balls.forEach(b=>{if(!b.stuck&&b.vy>-280)b.vy=-280});setMsg('🌬️ Slow Wind fades — fly, little fairy')}
+  syncSlowWind();
+  for(let i=0;i<3;i++)windStreaks.push({x:Math.random()*W,y:H+10,vy:-(260+Math.random()*320),sway:Math.random()*6.28,leaf:Math.random()<.3});
+ }
+ for(const w of windStreaks){w.y+=w.vy*dt;w.x+=Math.sin(w.sway+=dt*4)*36*dt}
+ windStreaks=windStreaks.filter(w=>w.y>-30);
  if(keys.ArrowLeft)paddle.x-=paddle.speed*dt;
  if(keys.ArrowRight)paddle.x+=paddle.speed*dt;
  paddle.x=Math.max(8,Math.min(W-paddle.w-8,paddle.x));
@@ -141,7 +170,9 @@ function update(dt){
  for(const b of balls){
   if(!launched||b.stuck)continue;
   b.trail.push({x:b.x,y:b.y});if(b.trail.length>14)b.trail.shift();
+  if(slowWindTimeLeft>0){b.vy-=620*dt;if(b.vy>190)b.vy=190;if(b.vy<-620)b.vy=-620}
   b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(slowWindTimeLeft>0){const windFloor=paddle.y-110;if(b.vy>0&&b.y>windFloor){b.y=windFloor;b.vy=-Math.max(240,Math.abs(b.vy)*.85)}}
   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)} if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
   if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
   if(b.vy>0&&b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x-b.r&&b.x<=paddle.x+paddle.w+b.r){
@@ -161,14 +192,14 @@ function update(dt){
     if(pierceTimeLeft>0){
      // Comet Pierce: straight through, brick breaks, no bounce
      br.alive=false;score+=br.type.points;burst(b.x,b.y,'#00e5ff',26);
-     dropGift(br.x+br.w/2,br.y+br.h/2,br.sticky?'sticky':br.piercing?'pierce':null);
+     dropGift(br.x+br.w/2,br.y+br.h/2,br.sticky?'sticky':br.piercing?'pierce':br.slowwind?'slowwind':null);
      hud();continue;
     }
     const overlapX=Math.min(b.x+b.r-br.x,br.x+br.w-(b.x-b.r));
     const overlapY=Math.min(b.y+b.r-br.y,br.y+br.h-(b.y-b.r));
     if(overlapX<overlapY)b.vx*=-1;else b.vy*=-1;
     br.hp--;burst(b.x,b.y,br.type.color,br.hp<=0?22:10);
-    if(br.hp<=0){br.alive=false;score+=br.type.points;dropGift(br.x+br.w/2,br.y+br.h/2,br.sticky?'sticky':br.piercing?'pierce':null)}
+    if(br.hp<=0){br.alive=false;score+=br.type.points;dropGift(br.x+br.w/2,br.y+br.h/2,br.sticky?'sticky':br.piercing?'pierce':br.slowwind?'slowwind':null)}
     else score+=5;
     hud();break;
    }
@@ -190,17 +221,26 @@ function drawBackground(t){
   // One smooth background, never stretched and with no seam or patch:
   // the artwork is drawn once at canvas width in its natural aspect, anchored
   // to the top so the owl (left), FORKANOID sign (centre) and fairy (right)
-  // stay fully visible above the bricks. Below it, the same forest continues
-  // as a vertically mirrored reflection, which meets the original edge-to-edge
-  // (pixel-perfect join, no cut line) and is dimmed by one long soft gradient
-  // so it reads as deep forest floor / reflection under the play area.
+  // stay fully visible above the bricks. Below it the forest continues
+  // seamlessly (see ping-pong tiling below, forest only — the owl, sign and
+  // fairy are never reflected) and is dimmed by one long soft gradient so it
+  // reads as deep forest floor under the play area.
   const topH=W*bgImg.naturalHeight/bgImg.naturalWidth;
   ctx.drawImage(bgImg,0,0,W,topH);
   if(topH<H){
-   ctx.save();ctx.translate(0,2*topH);ctx.scale(1,-1);
-   ctx.drawImage(bgImg,0,0,W,topH);
-   ctx.restore();
-   if(2*topH<H){ctx.fillStyle='#04170d';ctx.fillRect(0,2*topH,W,H-2*topH)}
+   // Lower half: forest only — no mirrored owl, sign or fairy. Ping-pong tile
+   // (mirror / normal / mirror) the figure-free lower forest band of the
+   // artwork (source rows below the fairy), so every join is edge-to-edge
+   // seamless, nothing is stretched, and no reflection of the trio appears.
+   const segTop=topH*.46,segH=topH-segTop; // scaled rows ~221..480: forest floor only
+   const srcY=bgImg.naturalHeight*.46,srcH=bgImg.naturalHeight-srcY;
+   let yy=topH,flip=true;
+   while(yy<H){
+    ctx.save();
+    if(flip){ctx.translate(0,yy+segH);ctx.scale(1,-1);ctx.drawImage(bgImg,0,srcY,bgImg.naturalWidth,srcH,0,0,W,segH)}
+    else ctx.drawImage(bgImg,0,srcY,bgImg.naturalWidth,srcH,0,yy,W,segH);
+    ctx.restore();yy+=segH;flip=!flip;
+   }
   }
   const shade=ctx.createLinearGradient(0,topH*.55,0,H);
   shade.addColorStop(0,'rgba(3,25,14,0)');shade.addColorStop(.45,'rgba(3,25,14,.38)');shade.addColorStop(1,'rgba(3,25,14,.62)');
@@ -214,6 +254,10 @@ function drawBackground(t){
 function draw(t){
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
  drawBackground(t);
+ if(slowWindTimeLeft>0){ctx.save();ctx.lineCap='round';
+  for(const w of windStreaks){ctx.strokeStyle='rgba(224,247,255,.55)';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(w.x,w.y);ctx.quadraticCurveTo(w.x+10,w.y-26,w.x+2,w.y-54);ctx.stroke();
+   if(w.leaf){ctx.font='15px serif';ctx.textAlign='center';ctx.fillText('🍃',w.x+8,w.y-30)}}
+  ctx.restore()}
  for(const br of bricks){if(!br.alive)continue;const y=br.y+Math.sin(t/650+br.wob)*1.4,x=br.x,w=br.w,h=br.h;
   ctx.save();ctx.shadowColor=br.type.color;ctx.shadowBlur=14;
   const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#ffffff');g.addColorStop(.18,br.type.color);g.addColorStop(.72,br.type.dark);g.addColorStop(1,'#12081f');
@@ -227,6 +271,8 @@ function draw(t){
    ctx.fillStyle='rgba(255,179,0,.95)';[x+w*.25,x+w*.55,x+w*.8].forEach((dx,i)=>{ctx.beginPath();ctx.ellipse(dx,y+h+3+((t/240+i*2)%5),3.2,5.5,0,0,6.29);ctx.fill()})}
   if(br.piercing){ctx.strokeStyle=`rgba(0,229,255,${.65+.35*Math.sin(t/150)})`;ctx.lineWidth=3;roundRect(x-2,y-2,w+4,h+4,14);ctx.stroke();
    ctx.strokeStyle='rgba(178,235,242,.9)';ctx.lineWidth=2;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(x+w*.18+i*8,y+h-4);ctx.lineTo(x+w*.42+i*8,y+5);ctx.stroke()}}
+  if(br.slowwind){ctx.strokeStyle=`rgba(224,247,255,${.7+.3*Math.sin(t/170)})`;ctx.lineWidth=3;roundRect(x-2,y-2,w+4,h+4,14);ctx.stroke();
+   ctx.strokeStyle='rgba(165,243,252,.95)';ctx.lineWidth=2;for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(x+8,y+h*.38+i*11);ctx.quadraticCurveTo(x+w*.5,y+h*.2+i*11,x+w-9,y+h*.42+i*11);ctx.stroke()}}
   ctx.font='23px serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;ctx.fillText(br.type.emoji,x+w/2,y+h/2+1);ctx.shadowBlur=0;
   if(br.hp<br.max){ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x+w*.25,y+3);ctx.lineTo(x+w*.42,y+h*.5);ctx.lineTo(x+w*.3,y+h-3);ctx.moveTo(x+w*.7,y+4);ctx.lineTo(x+w*.58,y+h*.55);ctx.stroke()}
@@ -269,7 +315,7 @@ function draw(t){
   ctx.font='14px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🧚',0,1);
   ctx.restore()}
  for(const p of particles){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}ctx.globalAlpha=1;
- if(!running){ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 58px Georgia';ctx.textAlign='center';ctx.fillText('FORKANOID',W/2,H/2-34);ctx.fillStyle='#eaffdf';ctx.font='25px Georgia';ctx.fillText('Press Start / Launch',W/2,H/2+18);ctx.font='34px serif';ctx.fillText('🌲 🍄 🍯 🦉 🧚 ☄️ 🌲',W/2,H/2+74)}
+ if(!running){ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 58px Georgia';ctx.textAlign='center';ctx.fillText('FORKANOID',W/2,H/2-34);ctx.fillStyle='#eaffdf';ctx.font='25px Georgia';ctx.fillText('Press Start / Launch',W/2,H/2+18);ctx.font='34px serif';ctx.fillText('🌲 🍄 🍯 🦉 🧚 ☄️ 🌬️ 🌲',W/2,H/2+74)}
  if(paused){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2)}
  ctx.restore();
 }
@@ -280,6 +326,7 @@ cv.addEventListener('pointerdown',e=>{moveTo(e.clientX);launch()});
 window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '){e.preventDefault();launch()}if(e.key.toLowerCase()==='p')togglePause()});
 window.addEventListener('keyup',e=>keys[e.key]=false);
 function togglePause(){if(!running)return;paused=!paused;setMsg(paused?'Paused':'Go, little fairy')}
+document.getElementById('slowWindBtn').onclick=activateSlowWind;
 document.getElementById('startBtn').onclick=launch;
 document.getElementById('pauseBtn').onclick=togglePause;
 document.getElementById('resetBtn').onclick=restart;
