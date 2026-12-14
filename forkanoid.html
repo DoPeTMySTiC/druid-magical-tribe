@@ -28,11 +28,12 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 <main class="wrap">
 <p class="eyebrow">DruiD MagicaL TribE · DMTV Gaming</p>
 <h1>FORKANOID</h1>
-<p class="sub">Forest + Arkanoid. Guide the living log, bounce the firefly orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
+<p class="sub">Forest + Arkanoid. Guide the living log, bounce the fairy orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
 <div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span></div>
 <div class="stage"><canvas id="game" width="720" height="960" aria-label="FORKANOID forest brick breaker game"></canvas></div>
+<div class="controls"><button id="musicBtn" type="button">🔊 Music: On</button><span class="pill" id="trackName">♪ CyBeRpRiEsT</span></div>
 <div class="controls"><button id="startBtn" type="button">▶ Start / Launch</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><a class="btn" href="index.html#dmtv">← Back to DMTV</a></div>
-<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fireflies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>. Clear every breakable forest block to enter the next grove.</p>
+<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>. Clear every breakable forest block to enter the next grove.</p>
 <p class="small">DMTV worlds also have gaming. This one is our own game.</p>
 </main>
 <script>
@@ -72,7 +73,7 @@ function resetBall(){
  launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[]}];setMsg('Tap / click / Space to launch');
 }
 function launch(){
- if(paused){paused=false;setMsg('Go, little firefly');return}
+ if(paused){paused=false;setMsg('Go, little fairy');return}
  running=true;
  if(!launched){
   launched=true;
@@ -85,7 +86,7 @@ function restart(){score=0;level=1;lives=3;paddle.w=paddle.base;paddle.x=W/2-pad
 function burst(x,y,color,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.5,t:0,color,r:2+Math.random()*4})}}
 function dropGift(x,y){
  if(Math.random()>0.18)return;
- const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fireflies'},{k:'slow',e:'🍃',label:'Slow Wind'},{k:'life',e:'❤️',label:'Extra Life'}];
+ const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fairies'},{k:'slow',e:'🍃',label:'Slow Wind'},{k:'life',e:'❤️',label:'Extra Life'}];
  const g=kinds[Math.floor(Math.random()*kinds.length)];gifts.push({...g,x,y,vy:190,r:20});
 }
 function applyGift(g){
@@ -152,13 +153,6 @@ function drawBackground(t){
   const dw=bgImg.naturalWidth*scale,dh=bgImg.naturalHeight*scale;
   ctx.drawImage(bgImg,(W-dw)/2,(H-dh)/2,dw,dh);
   ctx.fillStyle='rgba(3,25,14,.34)';ctx.fillRect(0,0,W,H);
-  // Wooden FORKANOID sign, matching the post image.
-  ctx.save();ctx.translate(W/2,72);ctx.rotate(Math.sin(t/1400)*.008);
-  const sg=ctx.createLinearGradient(-230,-42,230,42);sg.addColorStop(0,'#8a5a2b');sg.addColorStop(.5,'#c98a45');sg.addColorStop(1,'#6d431f');
-  ctx.fillStyle=sg;roundRect(-238,-44,476,88,18);ctx.fill();ctx.strokeStyle='#3e2723';ctx.lineWidth=4;ctx.stroke();
-  ctx.fillStyle='#3b220f';ctx.font='900 52px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('FORKANOID',0,3);
-  ctx.font='24px serif';ctx.fillText('🍄',-205,24);ctx.fillText('🍄',205,24);ctx.fillText('🌿',-205,-24);ctx.fillText('🌿',205,-24);ctx.restore();
-  ctx.font='46px serif';ctx.textAlign='left';ctx.fillText('🦉',22,142);ctx.textAlign='right';ctx.fillText('🧚',W-22,150);
  }else{
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07301b');g.addColorStop(.55,'#0b4527');g.addColorStop(1,'#04170d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  }
@@ -168,11 +162,53 @@ function drawBackground(t){
 function draw(t){
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
  drawBackground(t);
- for(const br of bricks){if(!br.alive)continue;const y=br.y+Math.sin(t/650+br.wob)*1.4;const g=ctx.createLinearGradient(br.x,y,br.x,y+br.h);g.addColorStop(0,br.type.color);g.addColorStop(1,br.type.dark);ctx.fillStyle=g;roundRect(br.x,y,br.w,br.h,10);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(br.type.emoji,br.x+br.w/2,y+br.h/2+1);if(br.max>1){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(br.x+8,y+br.h-6,(br.w-16)*(br.hp/br.max),3)}}
+ for(const br of bricks){if(!br.alive)continue;const y=br.y+Math.sin(t/650+br.wob)*1.4,x=br.x,w=br.w,h=br.h;
+  ctx.save();ctx.shadowColor=br.type.color;ctx.shadowBlur=14;
+  const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#ffffff');g.addColorStop(.18,br.type.color);g.addColorStop(.72,br.type.dark);g.addColorStop(1,'#12081f');
+  ctx.fillStyle=g;roundRect(x,y,w,h,12);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(255,215,0,.75)';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;roundRect(x+3,y+3,w-6,h-6,9);ctx.stroke();
+  // vines / sparkles like the post artwork
+  ctx.strokeStyle='rgba(155,225,93,.8)';ctx.beginPath();ctx.moveTo(x+4,y+h-4);ctx.quadraticCurveTo(x+w*.35,y+4,x+w*.62,y+h-5);ctx.quadraticCurveTo(x+w*.82,y+6,x+w-4,y+h*.45);ctx.stroke();
+  ctx.fillStyle='rgba(255,240,160,.9)';[[x+9,y+8],[x+w-11,y+10],[x+w*.72,y+h-8]].forEach(pt=>{ctx.beginPath();ctx.arc(pt[0],pt[1],1.7,0,6.29);ctx.fill()});
+  ctx.font='23px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;ctx.fillText(br.type.emoji,x+w/2,y+h/2+1);ctx.shadowBlur=0;
+  if(br.hp<br.max){ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x+w*.25,y+3);ctx.lineTo(x+w*.42,y+h*.5);ctx.lineTo(x+w*.3,y+h-3);ctx.moveTo(x+w*.7,y+4);ctx.lineTo(x+w*.58,y+h*.55);ctx.stroke()}
+  if(br.max>1){ctx.fillStyle='rgba(0,0,0,.5)';roundRect(x+8,y+h-7,w-16,4,2);ctx.fill();ctx.fillStyle='#ffd700';roundRect(x+8,y+h-7,(w-16)*(br.hp/br.max),4,2);ctx.fill()}
+  ctx.restore()}
  for(const g of gifts){ctx.font='30px serif';ctx.textAlign='center';ctx.fillText(g.e,g.x,g.y)}
- const pg=ctx.createLinearGradient(paddle.x,paddle.y,paddle.x,paddle.y+paddle.h);pg.addColorStop(0,'#a9743f');pg.addColorStop(.55,'#6d431f');pg.addColorStop(1,'#3e2723');ctx.fillStyle=pg;roundRect(paddle.x,paddle.y,paddle.w,paddle.h,14);ctx.fill();ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.stroke();
- ctx.font='20px serif';ctx.textAlign='center';ctx.fillText('🌿',paddle.x+18,paddle.y+13);ctx.fillText('🍄',paddle.x+paddle.w-18,paddle.y+13);
- for(const b of balls){b.trail.forEach((p,i)=>{ctx.fillStyle=`rgba(255,215,0,${i/b.trail.length*.28})`;ctx.beginPath();ctx.arc(p.x,p.y,b.r*(i/b.trail.length),0,6.29);ctx.fill()});const rg=ctx.createRadialGradient(b.x-4,b.y-5,2,b.x,b.y,b.r+8);rg.addColorStop(0,'#fffde7');rg.addColorStop(.45,'#ffd700');rg.addColorStop(1,'rgba(255,140,0,.15)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill();ctx.font='15px serif';ctx.fillText('✨',b.x,b.y+1)}
+ // Living log paddle, like the graphic log in the post image
+ ctx.save();ctx.shadowColor='rgba(155,225,93,.65)';ctx.shadowBlur=16;
+ const pg=ctx.createLinearGradient(paddle.x,paddle.y-8,paddle.x,paddle.y+paddle.h+10);
+ pg.addColorStop(0,'#d9a05b');pg.addColorStop(.35,'#8a5a2b');pg.addColorStop(.75,'#5b3410');pg.addColorStop(1,'#2e1a08');
+ ctx.fillStyle=pg;roundRect(paddle.x,paddle.y-6,paddle.w,paddle.h+12,18);ctx.fill();ctx.shadowBlur=0;
+ ctx.strokeStyle='rgba(255,215,0,.55)';ctx.lineWidth=1.6;ctx.stroke();
+ // bark lines
+ ctx.strokeStyle='rgba(46,26,8,.75)';ctx.lineWidth=2;
+ for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(paddle.x+14,paddle.y-1+i*7);ctx.bezierCurveTo(paddle.x+paddle.w*.35,paddle.y-5+i*7,paddle.x+paddle.w*.65,paddle.y+4+i*7,paddle.x+paddle.w-14,paddle.y-1+i*7);ctx.stroke()}
+ // end rings
+ [paddle.x+13,paddle.x+paddle.w-13].forEach(cx=>{for(let r=10;r>2;r-=3){ctx.strokeStyle=r%2?'#e8c07a':'#6d431f';ctx.beginPath();ctx.ellipse(cx,paddle.y+paddle.h/2,r*.72,r,0,0,6.29);ctx.stroke()}});
+ // moss, leaves, mushrooms
+ ctx.fillStyle='rgba(105,190,70,.9)';
+ for(let i=0;i<9;i++){const mx=paddle.x+18+i*(paddle.w-36)/8;ctx.beginPath();ctx.ellipse(mx,paddle.y-5,11,5.5,0,0,6.29);ctx.fill()}
+ ctx.font='19px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('🌿',paddle.x+30,paddle.y-9);ctx.fillText('🍄',paddle.x+paddle.w-32,paddle.y-10);ctx.fillText('🍃',paddle.x+paddle.w/2,paddle.y-10);
+ ctx.restore();
+ for(const b of balls){
+  b.trail.forEach((pt,i)=>{const f=i/b.trail.length;ctx.fillStyle=`rgba(255,190,240,${f*.35})`;ctx.beginPath();ctx.arc(pt.x,pt.y,b.r*f,0,6.29);ctx.fill();
+   if(i%3===0){ctx.fillStyle=`rgba(255,240,160,${f*.8})`;ctx.font='10px serif';ctx.textAlign='center';ctx.fillText('✦',pt.x+Math.sin(i*2.1)*7,pt.y+Math.cos(i*1.7)*7)}});
+  const flap=Math.sin(t/55)*.55;
+  ctx.save();ctx.translate(b.x,b.y);
+  // fairy wings
+  ctx.fillStyle='rgba(190,240,255,.72)';ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1;
+  [-1,1].forEach(side=>{ctx.save();ctx.rotate(side*(.75+flap*.45));ctx.beginPath();ctx.ellipse(side*b.r*1.05,-b.r*.55,b.r*1.05,b.r*.42,side*-.5,0,6.29);ctx.fill();ctx.stroke();ctx.restore();
+   ctx.save();ctx.rotate(side*(1.25+flap*.35));ctx.beginPath();ctx.ellipse(side*b.r*.8,b.r*.35,b.r*.75,b.r*.3,side*.45,0,6.29);ctx.fill();ctx.stroke();ctx.restore()});
+  // glowing fairy orb body
+  ctx.shadowColor='#ffb7ec';ctx.shadowBlur=24;
+  const rg=ctx.createRadialGradient(-4,-5,2,0,0,b.r+9);rg.addColorStop(0,'#ffffff');rg.addColorStop(.35,'#ffe9f8');rg.addColorStop(.68,'#ffb7ec');rg.addColorStop(1,'rgba(255,140,220,.12)');
+  ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,b.r,0,6.29);ctx.fill();ctx.shadowBlur=0;
+  ctx.font='14px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🧚',0,1);
+  ctx.restore()}
  for(const p of particles){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}ctx.globalAlpha=1;
  if(!running){ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 58px Georgia';ctx.textAlign='center';ctx.fillText('FORKANOID',W/2,H/2-34);ctx.fillStyle='#eaffdf';ctx.font='25px Georgia';ctx.fillText('Press Start / Launch',W/2,H/2+18);ctx.font='34px serif';ctx.fillText('🌲 🍄 🦉 🧚 🔮 🌲',W/2,H/2+74)}
  if(paused){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2)}
@@ -184,10 +220,25 @@ cv.addEventListener('pointermove',e=>moveTo(e.clientX));
 cv.addEventListener('pointerdown',e=>{moveTo(e.clientX);launch()});
 window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '){e.preventDefault();launch()}if(e.key.toLowerCase()==='p')togglePause()});
 window.addEventListener('keyup',e=>keys[e.key]=false);
-function togglePause(){if(!running)return;paused=!paused;setMsg(paused?'Paused':'Go, little firefly')}
+function togglePause(){if(!running)return;paused=!paused;setMsg(paused?'Paused':'Go, little fairy')}
 document.getElementById('startBtn').onclick=launch;
 document.getElementById('pauseBtn').onclick=togglePause;
 document.getElementById('resetBtn').onclick=restart;
+
+// --- Music: CyBeRpRiEsT tracks, random playback ---
+const tracks=[{title:'AUM (Augmented Mentality)',src:'assets/music/aum.mp3'},{title:'DOUBTS?',src:'assets/music/doubts.mp3'},{title:'ZEUS (V2)',src:'assets/music/zeus.mp3'}];
+const audio=new Audio();audio.volume=.55;audio.preload='auto';
+let musicOn=true,musicStarted=false,curTrack=-1;
+const trackEl=document.getElementById('trackName'),musicBtn=document.getElementById('musicBtn');
+function playRandom(){
+ let n;do{n=Math.floor(Math.random()*tracks.length)}while(tracks.length>1&&n===curTrack);
+ curTrack=n;audio.src=tracks[n].src;trackEl.textContent='♪ CyBeRpRiEsT — '+tracks[n].title;
+ if(musicOn)audio.play().catch(()=>{});
+}
+function startMusic(){if(musicStarted)return;musicStarted=true;playRandom()}
+audio.addEventListener('ended',playRandom);
+musicBtn.onclick=()=>{musicOn=!musicOn;musicBtn.textContent=musicOn?'🔊 Music: On':'🔇 Music: Off';if(musicOn){startMusic();audio.play().catch(()=>{})}else audio.pause()};
+['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,startMusic,{once:false}));
 makeLevel();requestAnimationFrame(loop);
 </script>
 </body>
