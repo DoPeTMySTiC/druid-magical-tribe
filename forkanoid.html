@@ -42,7 +42,7 @@ const W=cv.width,H=cv.height;
 let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
 let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
 let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
-let stickyArmed=false;const TOP_WALL=208; // owl / FORKANOID sign / fairy strip stays visible above the bricks
+let stickyArmed=false; // bricks stay below the owl / FORKANOID sign / fairy strip; the fairy ball flies all the way to the top edge
 const bgImg=new Image();bgImg.src='assets/forkanoid-bg.jpg';
 const keys={};
 const types=[
@@ -133,7 +133,7 @@ function update(dt){
   b.trail.push({x:b.x,y:b.y});if(b.trail.length>14)b.trail.shift();
   b.x+=b.vx*dt;b.y+=b.vy*dt;
   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)} if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
-  if(b.y<TOP_WALL+b.r){b.y=TOP_WALL+b.r;b.vy=Math.abs(b.vy)}
+  if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
   if(b.vy>0&&b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x-b.r&&b.x<=paddle.x+paddle.w+b.r){
    const rel=Math.max(-1,Math.min(1,(b.x-(paddle.x+paddle.w/2))/(paddle.w/2)));
    const speed=Math.min(760,Math.hypot(b.vx,b.vy)*1.015+4);
@@ -257,17 +257,20 @@ document.getElementById('startBtn').onclick=launch;
 document.getElementById('pauseBtn').onclick=togglePause;
 document.getElementById('resetBtn').onclick=restart;
 
-// --- Music: CyBeRpRiEsT tracks, random playback ---
+// --- Music: CyBeRpRiEsT tracks, AUM first, then random (never same twice in a row) ---
 const tracks=[{title:'AUM (Augmented Mentality)',src:'assets/music/aum.mp3'},{title:'DOUBTS?',src:'assets/music/doubts.mp3'},{title:'ZEUS (V2)',src:'assets/music/zeus.mp3'}];
 const audio=new Audio();audio.volume=.55;audio.preload='auto';
 let musicOn=true,musicStarted=false,curTrack=-1;
 const trackEl=document.getElementById('trackName'),musicBtn=document.getElementById('musicBtn');
-function playRandom(){
- let n;do{n=Math.floor(Math.random()*tracks.length)}while(tracks.length>1&&n===curTrack);
+function playTrack(n){
  curTrack=n;audio.src=tracks[n].src;trackEl.textContent='♪ CyBeRpRiEsT — '+tracks[n].title;
  if(musicOn)audio.play().catch(()=>{});
 }
-function startMusic(){if(musicStarted)return;musicStarted=true;playRandom()}
+function playRandom(){
+ let n;do{n=Math.floor(Math.random()*tracks.length)}while(tracks.length>1&&n===curTrack);
+ playTrack(n);
+}
+function startMusic(){if(musicStarted)return;musicStarted=true;playTrack(0)}
 audio.addEventListener('ended',playRandom);
 musicBtn.onclick=()=>{musicOn=!musicOn;musicBtn.textContent=musicOn?'🔊 Music: On':'🔇 Music: Off';if(musicOn){startMusic();audio.play().catch(()=>{})}else audio.pause()};
 ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,startMusic,{once:false}));
