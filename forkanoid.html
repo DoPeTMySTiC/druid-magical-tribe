@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FORKANOID — DruiD MagicaL TribE</title>
+<meta name="description" content="FORKANOID, the forest Arkanoid game of DruiD MagicaL TribE. Break the enchanted forest wall with the firefly orb.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#04140c;color:#f5f5f0;font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(circle at 50% -10%,#1d5c35 0,#0a2e1a 42%,#04140c 78%);overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 34px;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#9be15d;font-size:.78rem;margin:8px 0 4px}
+h1{margin:0;font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:.08em;color:#ffd700;text-shadow:0 0 18px rgba(255,183,71,.55),0 4px 0 #5b3410}
+.sub{color:#dff5d2;margin:6px auto 14px;max-width:720px;line-height:1.45}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pill{border:1px solid rgba(155,225,93,.55);border-radius:999px;padding:7px 14px;background:rgba(0,0,0,.28);color:#eaffdf;font-weight:bold}
+.stage{position:relative;margin:0 auto;width:min(94vw,760px)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:78vh;margin:0 auto;border:3px solid #8a5a2b;border-radius:22px;background:linear-gradient(#062b18,#0a3d22 48%,#051b0f);box-shadow:0 0 0 4px rgba(255,215,0,.16),0 18px 50px rgba(0,0,0,.55);touch-action:none}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+button,a.btn{appearance:none;border:2px solid #ffd700;background:linear-gradient(#2e7d32,#14532d);color:#fff8d6;border-radius:999px;padding:12px 22px;font:700 1rem Georgia,serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+button:hover,a.btn:hover{filter:brightness(1.15)}
+.legend{max-width:760px;margin:14px auto 0;color:#d9f2c9;line-height:1.55;font-size:.98rem}
+.legend b{color:#ffd700}.small{font-size:.86rem;color:#b9d8a8}
+@media(max-width:700px){canvas{aspect-ratio:3/4.35;max-height:72vh}.wrap{padding-top:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="eyebrow">DruiD MagicaL TribE · DMTV Gaming</p>
+<h1>FORKANOID</h1>
+<p class="sub">Forest + Arkanoid. Guide the living log, bounce the firefly orb, and break the enchanted forest wall. Mushrooms, crystals, runes, owls, fairies and forest spirits are watching.</p>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Level <span id="level">1</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill" id="msg">Tap / click / Space to launch</span></div>
+<div class="stage"><canvas id="game" width="720" height="960" aria-label="FORKANOID forest brick breaker game"></canvas></div>
+<div class="controls"><button id="startBtn" type="button">▶ Start / Launch</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><a class="btn" href="index.html#dmtv">← Back to DMTV</a></div>
+<p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fireflies</b>, <b>🍃 Slow Wind</b>, <b>❤️ Extra Life</b>. Clear every breakable forest block to enter the next grove.</p>
+<p class="small">DMTV worlds also have gaming. This one is our own game.</p>
+</main>
+<script>
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height;
+let score=0,level=1,lives=3,running=false,paused=false,launched=false,last=0,shake=0;
+let paddle={x:W/2-78,y:H-72,w:156,h:24,base:156,speed:760};
+let balls=[],bricks=[],gifts=[],particles=[],fireflies=[];
+const keys={};
+const types=[
+ {name:'Leaf',emoji:'🍃',color:'#43a047',dark:'#1b5e20',hp:1,points:10},
+ {name:'Mushroom',emoji:'🍄',color:'#c62828',dark:'#6d1010',hp:1,points:20},
+ {name:'Crystal',emoji:'🔮',color:'#7e57c2',dark:'#311b92',hp:2,points:40},
+ {name:'Rune',emoji:'ᚱ',color:'#ffb300',dark:'#7a4d00',hp:2,points:50},
+ {name:'Moonstone',emoji:'🌙',color:'#26a69a',dark:'#004d40',hp:3,points:80},
+ {name:'Spirit',emoji:'👁️',color:'#5e35b1',dark:'#1a0533',hp:3,points:100}
+];
+function setMsg(t){document.getElementById('msg').textContent=t}
+function hud(){scoreEl.textContent=score;levelEl.textContent=level;livesEl.textContent=lives}
+const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),livesEl=document.getElementById('lives');
+function makeLevel(){
+ bricks=[];gifts=[];particles=[];
+ const cols=9,rows=Math.min(5+level,9),bw=68,bh=34,gap=7,ox=(W-(cols*bw+(cols-1)*gap))/2,oy=92;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const pattern=(r+c+level)%7;
+  if(level>1&&pattern===6&&r>1)continue;
+  let ti=0;
+  if(r===0)ti=level>=3?5:3;else if(r===1)ti=2;else if((r+c)%5===0)ti=4;else if((r+c)%3===0)ti=1;else ti=0;
+  if(level===1&&ti>2)ti=2;
+  const t=types[ti];
+  bricks.push({x:ox+c*(bw+gap),y:oy+r*(bh+gap),w:bw,h:bh,type:t,hp:t.hp,max:t.hp,alive:true,wob:Math.random()*6.28});
+ }
+ resetBall();hud();
+}
+function resetBall(){
+ launched=false;balls=[{x:paddle.x+paddle.w/2,y:paddle.y-16,r:13,vx:0,vy:0,trail:[]}];setMsg('Tap / click / Space to launch');
+}
+function launch(){
+ if(paused){paused=false;setMsg('Go, little firefly');return}
+ running=true;
+ if(!launched){
+  launched=true;
+  const speed=430+level*28,ang=(-90+(Math.random()*50-25))*Math.PI/180;
+  balls.forEach(b=>{b.vx=Math.cos(ang)*speed;b.vy=Math.sin(ang)*speed});
+  setMsg('Break the forest wall');
+ }
+}
+function restart(){score=0;level=1;lives=3;paddle.w=paddle.base;paddle.x=W/2-paddle.w/2;paused=false;running=true;makeLevel();setMsg('Tap / click / Space to launch')}
+function burst(x,y,color,n=14){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.5,t:0,color,r:2+Math.random()*4})}}
+function dropGift(x,y){
+ if(Math.random()>0.18)return;
+ const kinds=[{k:'wide',e:'🍄',label:'Wide Log'},{k:'multi',e:'✨',label:'Triple Fireflies'},{k:'slow',e:'🍃',label:'Slow Wind'},{k:'life',e:'❤️',label:'Extra Life'}];
+ const g=kinds[Math.floor(Math.random()*kinds.length)];gifts.push({...g,x,y,vy:190,r:20});
+}
+function applyGift(g){
+ setMsg(g.label+'!');
+ if(g.k==='wide'){paddle.w=Math.min(250,paddle.base+78);setTimeout(()=>{paddle.w=paddle.base},12000)}
+ if(g.k==='life'){lives=Math.min(6,lives+1)}
+ if(g.k==='slow'){balls.forEach(b=>{b.vx*=.72;b.vy*=.72})}
+ if(g.k==='multi'&&balls.length<5){
+  const src=balls[0];[-0.55,0.55].forEach(a=>{const c=Math.cos(a),s=Math.sin(a);balls.push({x:src.x,y:src.y,r:13,vx:src.vx*c-src.vy*s,vy:src.vx*s+src.vy*c,trail:[]})});
+ }
+ hud();
+}
+function loseLife(){
+ lives--;hud();shake=12;
+ if(lives<=0){setMsg('The forest sleeps. Restart to play again');running=false;launched=false;balls=[];return}
+ paddle.w=paddle.base;resetBall();setMsg('One life lost. Launch again');
+}
+function update(dt){
+ if(!running||paused)return;
+ if(keys.ArrowLeft)paddle.x-=paddle.speed*dt;
+ if(keys.ArrowRight)paddle.x+=paddle.speed*dt;
+ paddle.x=Math.max(8,Math.min(W-paddle.w-8,paddle.x));
+ if(!launched&&balls[0]){balls[0].x=paddle.x+paddle.w/2;balls[0].y=paddle.y-16}
+ for(const b of balls){
+  if(!launched)continue;
+  b.trail.push({x:b.x,y:b.y});if(b.trail.length>14)b.trail.shift();
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)} if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
+  if(b.y<b.r+8){b.y=b.r+8;b.vy=Math.abs(b.vy)}
+  if(b.vy>0&&b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x-b.r&&b.x<=paddle.x+paddle.w+b.r){
+   const rel=(b.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+   const speed=Math.min(760,Math.hypot(b.vx,b.vy)*1.015+4);
+   const ang=(-90+rel*62)*Math.PI/180;
+   b.vx=Math.cos(ang)*speed;b.vy=Math.sin(ang)*speed;b.y=paddle.y-b.r-1;burst(b.x,paddle.y,'#9be15d',6);
+  }
+  for(const br of bricks){
+   if(!br.alive)continue;
+   if(b.x+b.r>br.x&&b.x-b.r<br.x+br.w&&b.y+b.r>br.y&&b.y-b.r<br.y+br.h){
+    const overlapX=Math.min(b.x+b.r-br.x,br.x+br.w-(b.x-b.r));
+    const overlapY=Math.min(b.y+b.r-br.y,br.y+br.h-(b.y-b.r));
+    if(overlapX<overlapY)b.vx*=-1;else b.vy*=-1;
+    br.hp--;burst(b.x,b.y,br.type.color,br.hp<=0?22:10);
+    if(br.hp<=0){br.alive=false;score+=br.type.points;dropGift(br.x+br.w/2,br.y+br.h/2)}
+    else score+=5;
+    hud();break;
+   }
+  }
+ }
+ balls=balls.filter(b=>b.y<H+40);
+ if(launched&&balls.length===0)loseLife();
+ for(const g of gifts){g.y+=g.vy*dt;if(g.y+g.r>=paddle.y&&g.y-g.r<=paddle.y+paddle.h&&g.x>=paddle.x&&g.x<=paddle.x+paddle.w){g.caught=true;applyGift(g)}}
+ gifts=gifts.filter(g=>!g.caught&&g.y<H+40);
+ for(const p of particles){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt}
+ particles=particles.filter(p=>p.t<p.life);
+ if(bricks.length&&bricks.every(b=>!b.alive)){
+  level++;score+=250;setMsg('Grove cleared! Level '+level);makeLevel();
+ }
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawBackground(t){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07301b');g.addColorStop(.55,'#0b4527');g.addColorStop(1,'#04170d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,248,190,.92)';ctx.beginPath();ctx.arc(W-92,72,34,0,6.29);ctx.fill();
+ ctx.fillStyle='rgba(7,48,27,.35)';ctx.beginPath();ctx.arc(W-108,62,30,0,6.29);ctx.fill();
+ for(let i=0;i<9;i++){const x=18+i*86;ctx.fillStyle='rgba(20,70,38,.78)';ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(x+34,H-250-(i%3)*55);ctx.lineTo(x+68,H);ctx.closePath();ctx.fill();ctx.fillStyle='#3e2723';ctx.fillRect(x+29,H-92,10,92)}
+ ctx.font='34px serif';ctx.fillText('🦉',34,58);ctx.fillText('🧚',W-150,126);ctx.fillText('🍄',28,H-28);ctx.fillText('🌿',W-58,H-28);
+ if(fireflies.length<42)fireflies.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.28,s:.4+Math.random()});
+ for(const f of fireflies){f.y-=f.s*.25;f.x+=Math.sin(t/700+f.p)*.35;if(f.y<0)f.y=H;const a=.35+.55*Math.abs(Math.sin(t/450+f.p));ctx.fillStyle=`rgba(255,240,140,${a})`;ctx.beginPath();ctx.arc(f.x,f.y,2.4,0,6.29);ctx.fill()}
+}
+function draw(t){
+ ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
+ drawBackground(t);
+ for(const br of bricks){if(!br.alive)continue;const y=br.y+Math.sin(t/650+br.wob)*1.4;const g=ctx.createLinearGradient(br.x,y,br.x,y+br.h);g.addColorStop(0,br.type.color);g.addColorStop(1,br.type.dark);ctx.fillStyle=g;roundRect(br.x,y,br.w,br.h,10);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(br.type.emoji,br.x+br.w/2,y+br.h/2+1);if(br.max>1){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(br.x+8,y+br.h-6,(br.w-16)*(br.hp/br.max),3)}}
+ for(const g of gifts){ctx.font='30px serif';ctx.textAlign='center';ctx.fillText(g.e,g.x,g.y)}
+ const pg=ctx.createLinearGradient(paddle.x,paddle.y,paddle.x,paddle.y+paddle.h);pg.addColorStop(0,'#a9743f');pg.addColorStop(.55,'#6d431f');pg.addColorStop(1,'#3e2723');ctx.fillStyle=pg;roundRect(paddle.x,paddle.y,paddle.w,paddle.h,14);ctx.fill();ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.stroke();
+ ctx.font='20px serif';ctx.textAlign='center';ctx.fillText('🌿',paddle.x+18,paddle.y+13);ctx.fillText('🍄',paddle.x+paddle.w-18,paddle.y+13);
+ for(const b of balls){b.trail.forEach((p,i)=>{ctx.fillStyle=`rgba(255,215,0,${i/b.trail.length*.28})`;ctx.beginPath();ctx.arc(p.x,p.y,b.r*(i/b.trail.length),0,6.29);ctx.fill()});const rg=ctx.createRadialGradient(b.x-4,b.y-5,2,b.x,b.y,b.r+8);rg.addColorStop(0,'#fffde7');rg.addColorStop(.45,'#ffd700');rg.addColorStop(1,'rgba(255,140,0,.15)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill();ctx.font='15px serif';ctx.fillText('✨',b.x,b.y+1)}
+ for(const p of particles){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}ctx.globalAlpha=1;
+ if(!running){ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 58px Georgia';ctx.textAlign='center';ctx.fillText('FORKANOID',W/2,H/2-34);ctx.fillStyle='#eaffdf';ctx.font='25px Georgia';ctx.fillText('Press Start / Launch',W/2,H/2+18);ctx.font='34px serif';ctx.fillText('🌲 🍄 🦉 🧚 🔮 🌲',W/2,H/2+74)}
+ if(paused){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd700';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2)}
+ ctx.restore();
+}
+function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;update(dt);draw(ts);requestAnimationFrame(loop)}
+function moveTo(clientX){const r=cv.getBoundingClientRect();const x=(clientX-r.left)/r.width*W;paddle.x=Math.max(8,Math.min(W-paddle.w-8,x-paddle.w/2))}
+cv.addEventListener('pointermove',e=>moveTo(e.clientX));
+cv.addEventListener('pointerdown',e=>{moveTo(e.clientX);launch()});
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '){e.preventDefault();launch()}if(e.key.toLowerCase()==='p')togglePause()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+function togglePause(){if(!running)return;paused=!paused;setMsg(paused?'Paused':'Go, little firefly')}
+document.getElementById('startBtn').onclick=launch;
+document.getElementById('pauseBtn').onclick=togglePause;
+document.getElementById('resetBtn').onclick=restart;
+makeLevel();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
