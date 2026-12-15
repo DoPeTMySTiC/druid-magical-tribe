@@ -26,8 +26,16 @@ button:hover,a.btn:hover{filter:brightness(1.15)}
 .legend{max-width:760px;margin:14px auto 0;color:#d9f2c9;line-height:1.55;font-size:.98rem}
 .legend b{color:#ffd700}.small{font-size:.86rem;color:#b9d8a8}
 @media(max-width:700px){canvas{aspect-ratio:3/4.35;max-height:72vh}.wrap{padding-top:10px}}
-#gameShell:fullscreen,#gameShell:-webkit-full-screen{background:radial-gradient(circle at 50% -10%,#1d5c35 0,#0a2e1a 42%,#04140c 78%);overflow-y:auto;width:100%;height:100%;padding:10px 8px 16px;text-align:center}
-#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{aspect-ratio:3/4;width:min(96vw,calc((100vh - 215px)*.75));max-height:calc(100vh - 215px)}
+#gameShell:fullscreen,#gameShell:-webkit-full-screen{background:radial-gradient(circle at 50% -10%,#1d5c35 0,#0a2e1a 42%,#04140c 78%);overflow:hidden;width:100vw;height:100vh;height:100dvh;padding:0;text-align:center;position:relative}
+#gameShell:fullscreen .stage,#gameShell:-webkit-full-screen .stage{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{aspect-ratio:3/4;width:min(100vw,75vh);width:min(100vw,75dvh);height:min(133.333vw,100vh);height:min(133.333vw,100dvh);max-height:100vh;max-height:100dvh;border:none;border-radius:0;box-shadow:none}
+#gameShell:fullscreen .hud,#gameShell:-webkit-full-screen .hud{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:5;margin:0;width:max-content;max-width:98vw;gap:6px}
+#gameShell:fullscreen .pill,#gameShell:-webkit-full-screen .pill{padding:4px 10px;font-size:.82rem;background:rgba(0,0,0,.45)}
+#gameShell:fullscreen .controls,#gameShell:-webkit-full-screen .controls{position:absolute;left:50%;transform:translateX(-50%);z-index:5;margin:0;gap:6px;width:max-content;max-width:98vw}
+#gameShell:fullscreen .controls:nth-of-type(2),#gameShell:-webkit-full-screen .controls:nth-of-type(2){top:42px}
+#gameShell:fullscreen .controls:nth-of-type(4),#gameShell:-webkit-full-screen .controls:nth-of-type(4){bottom:48px}
+#gameShell:fullscreen .controls:nth-of-type(5),#gameShell:-webkit-full-screen .controls:nth-of-type(5){bottom:6px}
+#gameShell:fullscreen button,#gameShell:-webkit-full-screen button,#gameShell:fullscreen a.btn,#gameShell:-webkit-full-screen a.btn{padding:7px 14px;font-size:.86rem;background:linear-gradient(rgba(46,125,50,.82),rgba(20,83,45,.82))}
 #fsBtn{border-color:#9be15d}
 </style>
 </head>
