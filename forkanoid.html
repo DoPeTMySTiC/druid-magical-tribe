@@ -175,10 +175,10 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 <p>A future version may offer optional Google Play Games sign-in; it will be announced here first and will never be required to play.</p>
 </div>
 <button id="launchBtn" type="button">▶ Launch</button>
-<div class="startMusicRow"><button id="startMusicBtn" type="button">🔊 Music: On</button><button id="startNextBtn" type="button" title="Next CyBeRpRiEsT track">⏭ Next track</button></div>
+<div class="startMusicRow"><button id="startMusicBtn" type="button">🔊 Music: On</button><button id="startNextBtn" type="button" title="Next track">⏭ Next track</button></div>
 <p class="legend"><b>How to play:</b> move your finger to guide the log. Tap to launch the fairy. Catch falling gifts: 🍄 Wide Log, ✨ Triple Fairies, ❤️ Extra Life, 🍯 Sticky Honey (up to 3 fairies stick to the log — a 4th bounces off at a random angle), ☄️ Comet Pierce, 🌬️ Slow Wind. Clear every breakable forest block to enter the next grove — 20 geometric stages (circle, triangle, diamond, spiral, heart, maze, mandala…), each faster with tougher bricks. After stage 20 the patterns loop harder, the numbering keeps counting to stage 100 — clear stage 100 to finish the game. Checkpoints every twenty stages: pass stage 20, 40, 60 or 80 and, if you lose, Play Again returns you to stage 21, 41, 61 or 81 — not back to stage 1. 🌬️ Slow Wind can be pressed with a second finger while you keep holding and moving the log.</p>
 <p id="bestScoreLine" style="display:none"></p>
-<p class="startCredit">Developed by John &amp; Marley for DruiD MagicaL TribE<br>Music by CyBeRpRiEsT</p>
+<p class="startCredit">Developed by John &amp; Marley for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</p>
 </div>
 <div id="gameShell">
 <div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Lives <span id="lives">3</span></span></div><div class="pill" id="msg">Tap to launch</div><div id="statusRow"><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span><span class="pill" id="slowWindPill" style="display:none;border-color:#a5f3fc;color:#e0f7ff">🌬️ Slow Wind</span></div>
@@ -186,8 +186,8 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 <div class="stage"><canvas id="game" width="450" height="600" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div id="overlay"><div class="overlayPanel"><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayPrimary" type="button"></button><button id="overlaySecondary" type="button"></button></div></div>
 
-<div class="appCredit">Developed by John &amp; Marley for DruiD MagicaL TribE · Music by CyBeRpRiEsT</div>
-<div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled>🌬️ ×0</button><button id="musicBtn" type="button">🔊 Music</button><button id="nextBtn" type="button" title="Next CyBeRpRiEsT track">⏭ Next</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button></div>
+<div class="appCredit">Developed by John &amp; Marley for DruiD MagicaL TribE · Music by DruiD MagicaL TribE Records artists</div>
+<div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled>🌬️ ×0</button><button id="musicBtn" type="button">🔊 Music</button><button id="nextBtn" type="button" title="Next track">⏭ Next</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button></div>
 <div class="controls" id="navControls"><button id="homeBtn" type="button">⌂ Back to main screen</button><button id="exitBtn" type="button">✕ Exit game</button></div>
 </div>
 <p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a slow wind carries her: she drifts much slower, gently rising and falling, floating in the upper two-thirds of the grove and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
@@ -771,19 +771,19 @@ document.getElementById('launchBtn').onclick=()=>{
 };
 document.addEventListener('fullscreenchange',()=>setTimeout(refreshRect,80));
 
-// --- Music: CyBeRpRiEsT playlist, AUM first, then random (never same twice in a row) ---
-// Future releases: drop the mp3 into assets/music/ and add one {title,src} line here —
+// --- Music: DruiD MagicaL TribE Records artists playlist, AUM first, then random ---
+// Future releases (any Tribe artist): drop mp3 into assets/music/, add one {title,artist,src} line —
 // the ⏭ Next buttons and end-of-track shuffle pick it up automatically.
 const tracks=[
- {title:'AUM (Augmented Mentality)',src:'assets/music/aum.mp3'},
- {title:'DOUBTS?',src:'assets/music/doubts.mp3'},
- {title:'ZEUS (V2)',src:'assets/music/zeus.mp3'}
+ {title:'AUM (Augmented Mentality)',artist:'CyBeRpRiEsT',src:'assets/music/aum.mp3'},
+ {title:'DOUBTS?',artist:'CyBeRpRiEsT',src:'assets/music/doubts.mp3'},
+ {title:'ZEUS (V2)',artist:'CyBeRpRiEsT',src:'assets/music/zeus.mp3'}
 ];
-const audio=new Audio();audio.volume=.55;audio.preload='auto';
+const audio=new Audio();audio.volume=.55;audio.preload='none' // stream on play only, saves bandwidth;
 let musicOn=true,musicStarted=false,curTrack=-1;
 const musicBtn=document.getElementById('musicBtn'),startMusicBtn=document.getElementById('startMusicBtn'),nextBtn=document.getElementById('nextBtn'),startNextBtn=document.getElementById('startNextBtn');
 function playTrack(n){
- curTrack=n;audio.src=tracks[n].src;setMsg('♪ CyBeRpRiEsT — '+tracks[n].title);
+ curTrack=n;audio.src=tracks[n].src;setMsg('♪ '+(tracks[n].artist||'DruiD MagicaL TribE Records')+' — '+tracks[n].title);
  if(musicOn)audio.play().catch(()=>{});
 }
 function playRandom(){
@@ -833,6 +833,6 @@ deleteBtn.onclick=()=>{
 };
 loadProfile();syncBestLine();makeLevel();requestAnimationFrame(loop);
 </script>
-<p class="legend" style="text-align:center;margin-top:18px">🌲 Developed by <b>John &amp; Marley</b> for <b>DruiD MagicaL TribE</b> · Music by <b>CyBeRpRiEsT</b> 🧚</p>
+<p class="legend" style="text-align:center;margin-top:18px">🌲 Developed by <b>John &amp; Marley</b> for <b>DruiD MagicaL TribE</b> · Music by <b>DruiD MagicaL TribE Records artists</b> 🧚</p>
 </body>
 </html>
