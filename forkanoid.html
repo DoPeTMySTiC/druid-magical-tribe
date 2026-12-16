@@ -141,6 +141,13 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell .controls{gap:4px;left:6px;right:6px}
 #gameShell .controls button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:.74rem;touch-action:manipulation}
 #gameShell #navControls button{font-size:.8rem;padding:8px 4px}
+
+/* v1.4.2: Slow Wind button never grows (charges only, no seconds) + banner wraps */
+#gameShell .controls button{white-space:nowrap;overflow:hidden;text-overflow:clip}
+#slowWindBtn{flex:0 0 auto}
+#msg{white-space:normal;width:max-content;line-height:1.25}
+#statusRow{max-width:96vw;flex-wrap:wrap}
+#statusRow .pill{white-space:normal;text-align:center;line-height:1.25}
 </style>
 </head>
 <body>
@@ -221,21 +228,22 @@ function randomBounceAngle(rel){ // log full: never straight up, never the aimed
  return ang*Math.PI/180}
 let pierceShown=-1;
 function syncPierce(){const el=document.getElementById('piercePill');if(!el)return;const sec=Math.ceil(pierceTimeLeft);
- if(pierceTimeLeft>0){el.style.display='';if(sec!==pierceShown){pierceShown=sec;el.textContent='☄️ Piercing '+sec+'s — through the bricks!'}}
+ if(pierceTimeLeft>0){el.style.display='';if(sec!==pierceShown){pierceShown=sec;el.textContent='☄️ Piercing'}}
  else{el.style.display='none';pierceShown=-1}}
 let slowWindShown=-1;
 function syncSlowWind(){const btn=document.getElementById('slowWindBtn'),pill=document.getElementById('slowWindPill');if(!btn)return;
- const lbl='🌬️ ×'+slowWindCharges+(slowWindTimeLeft>0?' '+Math.ceil(slowWindTimeLeft)+'s':'');if(btn.textContent!==lbl)btn.textContent=lbl;
+ const lbl='🌬️ ×'+slowWindCharges; // v1.4.2 charges only, no seconds — button never expands
+ if(btn.textContent!==lbl)btn.textContent=lbl;
  btn.disabled=slowWindCharges<=0||slowWindTimeLeft>0;
  btn.className=slowWindTimeLeft>0?'active':(slowWindCharges>0?'charged':'');
  btn.style.setProperty('--windGlow',Math.min(5,slowWindCharges+(slowWindTimeLeft>0?2:0)));
  if(pill){const sec=Math.ceil(slowWindTimeLeft);
-  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind '+sec+'s — floating slow, no life can be lost'}}
+  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind — floating slow'}}
   else{pill.style.display='none';slowWindShown=-1}}}
 function activateSlowWind(){
  if(slowWindTimeLeft>0||slowWindCharges<=0)return;
- if(!running||!launched||paused){setMsg('🌬️ Launch the fairy first, then press Slow Wind');return}
- slowWindCharges--;slowWindTimeLeft=15;windRestore=0;balls.forEach((b,i)=>{if(b.windPhase===undefined)b.windPhase=i*2.1+Math.random()*2});setMsg('🌬️ Slow Wind! She floats slow in the upper grove for 15 seconds');syncSlowWind();
+ if(!running||!launched||paused){setMsg('🌬️ Launch first, then Slow Wind');return}
+ slowWindCharges--;slowWindTimeLeft=15;windRestore=0;balls.forEach((b,i)=>{if(b.windPhase===undefined)b.windPhase=i*2.1+Math.random()*2});setMsg('🌬️ Slow Wind! Floating slow');syncSlowWind();
 }
 const scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives');
 
@@ -540,7 +548,7 @@ function applyGift(g){
  if(g.k==='pierce'){pierceTimeLeft=10;setMsg('☄️ Comet Pierce! 10 seconds through the bricks')}
  if(g.k==='wide'){paddle.w=Math.min(250,paddleBase()+78);mushroomScale=Math.min(2.2,mushroomScale+.35);if(wideTimer)clearTimeout(wideTimer);wideTimer=setTimeout(()=>{paddle.w=paddleBase();wideTimer=null},12000)}
  if(g.k==='life'){lives=Math.min(6,lives+1)}
- if(g.k==='slowwind'){slowWindCharges++;setMsg('🌬️ Slow Wind collected ×'+slowWindCharges+' — press the button above the game when you choose')}
+ if(g.k==='slowwind'){slowWindCharges++;setMsg('🌬️ Slow Wind ×'+slowWindCharges+' — press when you choose')}
  if(g.k==='multi'&&balls.length<5){
   const src=balls.find(b=>!b.stuck)||balls[0];const svx=src.stuck?0:src.vx,svy=src.stuck?-ballSpeed():src.vy;[-0.55,0.55].forEach(a=>{const c=Math.cos(a),s=Math.sin(a);balls.push({x:src.x,y:src.y,r:13,vx:svx*c-svy*s,vy:svx*s+svy*c,trail:[],stuck:false,stuckOffset:0,stuckSpeed:0,stuckTime:0})});
  }
