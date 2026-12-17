@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build Your Dish · Χτίσε το Πιάτο σου — DruiD MagicaL TribE</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/druid-magical-tribe-logo.png" type="image/png" sizes="1000x1000">
-<link rel="apple-touch-icon" href="/assets/druid-magical-tribe-logo.png">
+<link rel="icon" href="assets/druid-magical-tribe-logo.png" type="image/svg+xml">
+<link rel="icon" href="assets/druid-magical-tribe-logo.png" type="image/png" sizes="1000x1000">
+<link rel="apple-touch-icon" href="assets/druid-magical-tribe-logo.png">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DruiD MagicaL TribE">
@@ -24,11 +24,11 @@
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;background:radial-gradient(1100px 600px at 20% -10%,#1d5c3a 0,transparent 60%),radial-gradient(900px 600px at 110% 10%,#6b4a12 0,transparent 55%),linear-gradient(160deg,#071a10,#0a2a1a 55%,#06140d);min-height:100vh}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f5f0;background:radial-gradient(900px 500px at 15% -5%,rgba(46,125,50,.55),transparent 60%),radial-gradient(800px 500px at 110% 15%,rgba(255,167,38,.28),transparent 55%),repeating-linear-gradient(92deg,rgba(101,67,33,.16) 0 46px,rgba(62,39,35,.16) 46px 92px),linear-gradient(160deg,#071a10,#0d2f1c 55%,#06140d);min-height:100vh}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
 h1{color:#87ceeb;text-align:center;margin:.2em 0 .1em;font-size:clamp(1.8rem,5vw,2.6rem);text-shadow:0 2px 10px #000}
 .sub{text-align:center;color:#ffe9c4;margin:0 auto 18px;max-width:68ch;line-height:1.6}
-.lang{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.lang{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}.footer{text-align:center;margin-top:34px;color:#cfe8d8;line-height:1.8}.footer a{color:#ffd700}.stepper{display:flex;align-items:stretch;gap:4px}.stepper input{flex:1;min-width:0}.stepbtns{display:flex;flex-direction:column;gap:2px}.stepbtns button{width:30px;flex:1;border:1px solid rgba(255,179,71,.6);border-radius:8px;background:rgba(20,40,30,.9);color:#ffb347;cursor:pointer;font-size:.8rem;line-height:1}
 .lang button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,179,71,.7);background:rgba(20,40,30,.85);color:#ffb347;font-weight:700;cursor:pointer}
 .lang button[aria-pressed="true"]{background:#ffb347;color:#1a1206}
 .grid{display:grid;grid-template-columns:1fr;gap:22px}
@@ -39,7 +39,7 @@ input[type=search],input[type=text]{width:100%}
 .list{display:block;max-height:560px;overflow:auto;padding:4px 2px}.cat{color:#87ceeb;margin:16px 0 8px;font-size:1rem}.cat:first-child{margin-top:4px}.catitems{display:flex;flex-wrap:wrap;gap:8px}
 .ing{border:1px solid rgba(255,215,0,.55);background:rgba(20,40,30,.85);color:#ffd700;border-radius:999px;padding:9px 13px;cursor:pointer;font:inherit}
 .ing:hover{background:rgba(255,179,71,.2)}
-.row{display:grid;grid-template-columns:1fr 86px 64px 34px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(245,245,240,.22)}
+.row{display:grid;grid-template-columns:1fr 118px 64px 34px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(245,245,240,.22)}
 .row input{width:100%}
 .unit{color:#cfe8d8;font-size:.82rem}
 .cost{text-align:right;font-weight:700;color:#ffd700}
@@ -62,8 +62,12 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 <h1 id="title">Χτίσε το Πιάτο σου</h1>
 <p class="sub" id="subtitle">Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.</p>
 <div class="lang">
-<button id="btnEl" aria-pressed="true">Ελληνικά</button>
-<button id="btnEn" aria-pressed="false">English</button>
+<button data-lang="el" aria-pressed="true">Ελληνικά</button>
+<button data-lang="en" aria-pressed="false">English</button>
+<button data-lang="de" aria-pressed="false">Deutsch</button>
+<button data-lang="es" aria-pressed="false">Español</button>
+<button data-lang="fr" aria-pressed="false">Français</button>
+<button data-lang="it" aria-pressed="false">Italiano</button>
 </div>
 <div class="grid">
 <section>
@@ -75,7 +79,7 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 <section>
 <h2 id="dishTitle">Το πιάτο μου</h2>
 <input type="text" id="dishName" placeholder="Όνομα πιάτου">
-<div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><input type="number" id="portions" min="1" max="1000" value="4"><span class="unit" id="portionsNote">οι ποσότητες ακολουθούν τις μερίδες αυτόματα</span></div>
+<div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><span class="stepper"><input type="number" id="portions" min="1" max="1000" value="4"><span class="stepbtns"><button type="button" id="portionsUp">▲</button><button type="button" id="portionsDown">▼</button></span></span><span class="unit" id="portionsNote">οι ποσότητες ακολουθούν τις μερίδες αυτόματα</span></div>
 <div id="dish"></div>
 <div class="totals">
 <div class="card"><span id="totalLabel">Συνολικό κόστος</span><b id="total">€0.00</b></div>
@@ -88,7 +92,7 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 <button class="savepdf" id="savePdf" type="button">Αποθήκευση σε PDF</button>
 </section>
 </div>
-<a class="back" href="index.html#restaurant" id="backLink">← Πίσω στο DruiD Restaurant</a>
+<footer class="footer"><div><a href="https://druidmagicaltribe.com">druidmagicaltribe.com</a> · <a href="https://druidmagicaltribe.com/privacy-build-your-dish.html" id="privacyLink">Privacy</a> · <a href="https://druidmagicaltribe.com/terms-build-your-dish.html" id="termsLink">Terms</a></div><div id="rights">© DruiD MagicaL TribE · Developed by John &amp; Marley · All rights reserved</div></footer>
 </main>
 <script>
 const catalog=[
@@ -112,29 +116,38 @@ const catalog=[
 // Γλυκά υλικά & ξηροί καρποί / Sweet ingredients & nuts
 ["Ζάχαρη λευκή","White sugar","g",1.4,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Ζάχαρη καστανή","Brown sugar","g",2.2,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Μέλι","Honey","g",13,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Αλεύρι για όλες τις χρήσεις","All-purpose flour","g",1.2,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Αλεύρι ολικής","Wholemeal flour","g",1.6,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Σιμιγδάλι","Semolina","g",1.8,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Κακάο","Cocoa","g",16,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Σοκολάτα κουβερτούρα","Dark chocolate","g",13,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Σοκολάτα γάλακτος","Milk chocolate","g",12,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Λευκή σοκολάτα","White chocolate","g",13,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Καρύδια","Walnuts","g",15,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Αμύγδαλα","Almonds","g",15,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Φουντούκια","Hazelnuts","g",16,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Φιστίκια Αιγίνης","Pistachios","g",24,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Κουκουνάρι","Pine nuts","g",45,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Σουσάμι","Sesame seeds","g",8,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Σταφίδες","Raisins","g",7,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Βανίλια","Vanilla","g",120,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Μπέικιν πάουντερ","Baking powder","g",8,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"],["Μαγιά ξηρή","Dry yeast","g",18,"Γλυκά υλικά & ξηροί καρποί","Sweet ingredients & nuts"]
 ];
+const ingNames={"de": "Kartoffel|Trockene Zwiebel|Frühlingszwiebel|Knoblauch|Karotte|Tomate|Kirschtomaten|Gurke|Grüne Paprika|Rote Paprika|Gelbe Paprika|Aubergine|Zucchini|Kürbis|Brokkoli|Blumenkohl|Kohl|Salat|Spinat|Wildkräuter|Grüne Bohnen|Erbsen|Mais|Weiße Champignons|Portobello-Pilze|Austernpilze|Shiitake-Pilze|Rote Bete|Sellerie|Lauch|Artischocke|Spargel|Radieschen|Süßkartoffel|Frischer Ingwer|Frische Chili|Zitrone|Orange|Mandarine|Apfel|Birne|Banane|Trauben|Wassermelone|Melone|Pfirsich|Nektarine|Aprikose|Kirsche|Erdbeere|Brombeere|Heidelbeere|Himbeere|Ananas|Mango|Avocado|Kiwi|Feige|Granatapfel|Limette|Ganzes Hähnchen|Hähnchenbrust|Hähnchenschenkel|Putenbrust|Rinderschulter|Rinderfilet|Rinderhackfleisch|Schweinekeule|Schweinekotelett|Schweinehackfleisch|Lamm|Ziege|Ente|Kaninchen|Speck|Schinken|Dorfwurst|Salami|Dorade|Wolfsbarsch|Lachsfilet|Frischer Thunfisch|Kabeljau|Sardine|Sardelle|Garnelen|Tintenfisch|Oktopus|Sepia|Miesmuscheln|Austern|Krabbe|Milch|Sahne|Butter|Abgetropfter Joghurt|Feta|Anthotyro|Mizithra|Graviera|Kefalotyri|Parmesan|Mozzarella|Halloumi|Mascarpone|Eier|Kleine Linsen|Große Linsen|Kichererbsen|Mittlere Bohnen|Riesenbohnen|Fava-Erbsen|Carolina-Reis|Basmati-Reis|Arborio-Reis|Quinoa|Bulgur|Orzo|Spaghetti|Penne|Tagliatelle|Dorfbrot|Filoteig|Blätterteig|Salz|Schwarzer Pfeffer|Oregano|Thymian|Rosmarin|Lorbeerblatt|Zimt|Nelke|Muskatnuss|Kreuzkümmel|Süßes Paprikapulver|Geräuchertes Paprikapulver|Kurkuma|Currypulver|Petersilie|Dill|Basilikum|Minze|Frischer Koriander|Safran|Natives Olivenöl extra|Sonnenblumenöl|Sesamöl|Weinessig|Balsamico-Essig|Tomatensauce|Tomatenmark|Mayonnaise|Senf|Ketchup|Sojasauce|Tahini|Kalamata-Oliven|Kapern|Weißer Zucker|Brauner Zucker|Honig|Weizenmehl|Vollkornmehl|Grieß|Kakao|Zartbitterschokolade|Milchschokolade|Weiße Schokolade|Walnüsse|Mandeln|Haselnüsse|Pistazien|Pinienkerne|Sesamsamen|Rosinen|Vanille|Backpulver|Trockenhefe", "es": "Patata|Cebolla seca|Cebolleta|Ajo|Zanahoria|Tomate|Tomates cherry|Pepino|Pimiento verde|Pimiento rojo|Pimiento amarillo|Berenjena|Calabacín|Calabaza|Brócoli|Coliflor|Repollo|Lechuga|Espinaca|Hierbas silvestres|Judías verdes|Guisantes|Maíz|Champiñones blancos|Champiñones portobello|Setas ostra|Setas shiitake|Remolacha|Apio|Puerro|Alcachofa|Espárragos|Rábano|Batata|Jengibre fresco|Chile fresco|Limón|Naranja|Mandarina|Manzana|Pera|Plátano|Uvas|Sandía|Melón|Melocotón|Nectarina|Albaricoque|Cereza|Fresa|Mora|Arándano|Frambuesa|Piña|Mango|Aguacate|Kiwi|Higo|Granada|Lima|Pollo entero|Pechuga de pollo|Muslo de pollo|Pechuga de pavo|Ternera para guisar|Filete de ternera|Ternera picada|Pierna de cerdo|Chuleta de cerdo|Cerdo picado|Cordero|Cabra|Pato|Conejo|Beicon|Jamón|Salchicha de pueblo|Salami|Dorada|Lubina|Filete de salmón|Atún fresco|Bacalao|Sardina|Anchoa|Gambas|Calamar|Pulpo|Sepia|Mejillones|Ostras|Cangrejo|Leche|Nata|Mantequilla|Yogur escurrido|Feta|Anthotyro|Mizithra|Graviera|Kefalotyri|Parmesano|Mozzarella|Halloumi|Mascarpone|Huevos|Lentejas pequeñas|Lentejas grandes|Garbanzos|Judías medianas|Judías gigantes|Guisantes fava|Arroz carolina|Arroz basmati|Arroz arborio|Quinoa|Bulgur|Orzo|Espaguetis|Penne|Tagliatelle|Pan de pueblo|Masa filo|Hojaldre|Sal|Pimienta negra|Orégano|Tomillo|Romero|Hoja de laurel|Canela|Clavo|Nuez moscada|Comino|Pimentón dulce|Pimentón ahumado|Cúrcuma|Curry en polvo|Perejil|Eneldo|Albahaca|Menta|Cilantro fresco|Azafrán|Aceite de oliva virgen extra|Aceite de girasol|Aceite de sésamo|Vinagre de vino|Vinagre balsámico|Salsa de tomate|Pasta de tomate|Mayonesa|Mostaza|Kétchup|Salsa de soja|Tahini|Aceitunas Kalamata|Alcaparras|Azúcar blanco|Azúcar moreno|Miel|Harina común|Harina integral|Sémola|Cacao|Chocolate negro|Chocolate con leche|Chocolate blanco|Nueces|Almendras|Avellanas|Pistachos|Piñones|Semillas de sésamo|Pasas|Vainilla|Levadura química|Levadura seca", "fr": "Pomme de terre|Oignon sec|Oignon nouveau|Ail|Carotte|Tomate|Tomates cerises|Concombre|Poivron vert|Poivron rouge|Poivron jaune|Aubergine|Courgette|Citrouille|Brocoli|Chou-fleur|Chou|Laitue|Épinard|Herbes sauvages|Haricots verts|Petits pois|Maïs|Champignons blancs|Champignons portobello|Pleurotes|Champignons shiitake|Betterave|Céleri|Poireau|Artichaut|Asperges|Radis|Patate douce|Gingembre frais|Piment frais|Citron|Orange|Mandarine|Pomme|Poire|Banane|Raisin|Pastèque|Melon|Pêche|Nectarine|Abricot|Cerise|Fraise|Mûre|Myrtille|Framboise|Ananas|Mangue|Avocat|Kiwi|Figue|Grenade|Citron vert|Poulet entier|Blanc de poulet|Cuisse de poulet|Blanc de dinde|Bœuf à mijoter|Filet de bœuf|Bœuf haché|Cuisse de porc|Côte de porc|Porc haché|Agneau|Chèvre|Canard|Lapin|Bacon|Jambon|Saucisse de village|Salami|Dorade|Bar|Filet de saumon|Thon frais|Cabillaud|Sardine|Anchois|Crevettes|Calamar|Poulpe|Seiche|Moules|Huîtres|Crabe|Lait|Crème|Beurre|Yaourt égoutté|Feta|Anthotyro|Mizithra|Graviera|Kefalotyri|Parmesan|Mozzarella|Halloumi|Mascarpone|Œufs|Petites lentilles|Grosses lentilles|Pois chiches|Haricots moyens|Haricots géants|Pois cassés fava|Riz carolina|Riz basmati|Riz arborio|Quinoa|Boulgour|Orzo|Spaghetti|Penne|Tagliatelle|Pain de village|Pâte filo|Pâte feuilletée|Sel|Poivre noir|Origan|Thym|Romarin|Feuille de laurier|Cannelle|Clou de girofle|Muscade|Cumin|Paprika doux|Paprika fumé|Curcuma|Curry en poudre|Persil|Aneth|Basilic|Menthe|Coriandre fraîche|Safran|Huile d'olive extra vierge|Huile de tournesol|Huile de sésame|Vinaigre de vin|Vinaigre balsamique|Sauce tomate|Concentré de tomate|Mayonnaise|Moutarde|Ketchup|Sauce soja|Tahini|Olives Kalamata|Câpres|Sucre blanc|Sucre roux|Miel|Farine tout usage|Farine complète|Semoule|Cacao|Chocolat noir|Chocolat au lait|Chocolat blanc|Noix|Amandes|Noisettes|Pistaches|Pignons de pin|Graines de sésame|Raisins secs|Vanille|Levure chimique|Levure sèche", "it": "Patata|Cipolla secca|Cipollotto|Aglio|Carota|Pomodoro|Pomodorini|Cetriolo|Peperone verde|Peperone rosso|Peperone giallo|Melanzana|Zucchina|Zucca|Broccoli|Cavolfiore|Cavolo|Lattuga|Spinaci|Erbe selvatiche|Fagiolini|Piselli|Mais|Funghi bianchi|Funghi portobello|Funghi ostrica|Funghi shiitake|Barbabietola|Sedano|Porro|Carciofo|Asparagi|Ravanello|Patata dolce|Zenzero fresco|Peperoncino fresco|Limone|Arancia|Mandarino|Mela|Pera|Banana|Uva|Anguria|Melone|Pesca|Nettarina|Albicocca|Ciliegia|Fragola|Mora|Mirtillo|Lampone|Ananas|Mango|Avocado|Kiwi|Fico|Melograno|Lime|Pollo intero|Petto di pollo|Coscia di pollo|Petto di tacchino|Manzo da stufato|Filetto di manzo|Manzo macinato|Coscia di maiale|Costoletta di maiale|Maiale macinato|Agnello|Capra|Anatra|Coniglio|Pancetta|Prosciutto|Salsiccia di paese|Salame|Orata|Branzino|Filetto di salmone|Tonno fresco|Merluzzo|Sardina|Acciuga|Gamberi|Calamaro|Polpo|Seppia|Cozze|Ostriche|Granchio|Latte|Panna|Burro|Yogurt colato|Feta|Anthotyro|Mizithra|Graviera|Kefalotyri|Parmigiano|Mozzarella|Halloumi|Mascarpone|Uova|Lenticchie piccole|Lenticchie grandi|Ceci|Fagioli medi|Fagioli giganti|Piselli fava|Riso carolina|Riso basmati|Riso arborio|Quinoa|Bulgur|Orzo|Spaghetti|Penne|Tagliatelle|Pane di paese|Pasta fillo|Pasta sfoglia|Sale|Pepe nero|Origano|Timo|Rosmarino|Foglia di alloro|Cannella|Chiodo di garofano|Noce moscata|Cumino|Paprica dolce|Paprica affumicata|Curcuma|Curry in polvere|Prezzemolo|Aneto|Basilico|Menta|Coriandolo fresco|Zafferano|Olio extravergine di oliva|Olio di girasole|Olio di sesamo|Aceto di vino|Aceto balsamico|Salsa di pomodoro|Concentrato di pomodoro|Maionese|Senape|Ketchup|Salsa di soia|Tahini|Olive Kalamata|Capperi|Zucchero bianco|Zucchero di canna|Miele|Farina 00|Farina integrale|Semolino|Cacao|Cioccolato fondente|Cioccolato al latte|Cioccolato bianco|Noci|Mandorle|Nocciole|Pistacchi|Pinoli|Semi di sesamo|Uvetta|Vaniglia|Lievito per dolci|Lievito secco"};
 let lang="el";
+let priceOverrides={};try{priceOverrides=JSON.parse(localStorage.getItem("bydPrices")||"{}")}catch(e){}
+let customIng=[];try{customIng=JSON.parse(localStorage.getItem("bydCustom")||"[]")}catch(e){}
 let basePortions=4;
 let items=[{name:"Μανιτάρια λευκά",qty:600},{name:"Κρεμμύδι ξερό",qty:150},{name:"Ελαιόλαδο έξτρα παρθένο",qty:40}];
-const byName={};catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:x[3],cat:x[4],catEn:x[5]});
+catalog.forEach((x,i)=>{x.push(i)});customIng.forEach(x=>catalog.push(x));
+const byName={};function rebuildByName(){catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:(priceOverrides[x[0]]!=null?priceOverrides[x[0]]:x[3]),cat:x[4],catEn:x[5],idx:x[6]});}rebuildByName();
 const $=id=>document.getElementById(id);
 const text={
-el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες ακολουθούν τις μερίδες αυτόματα",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",method:"Εκτέλεση",methodPlaceholder:"Γράψε εδώ την εκτέλεση της συνταγής...",voice:"🎙 Ηχογράφηση / υπαγόρευση εκτέλεσης",voiceStop:"⏹ Σταμάτα την ηχογράφηση",voiceUnsupported:"Η υπαγόρευση δεν υποστηρίζεται σε αυτόν τον browser. Μπορείς να γράψεις την εκτέλεση κανονικά.",savePdf:"Αποθήκευση σε PDF",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
-en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities scale automatically with portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",method:"Method",methodPlaceholder:"Write the recipe method here...",voice:"🎙 Record / dictate method",voiceStop:"⏹ Stop recording",voiceUnsupported:"Dictation is not supported in this browser. You can type the method normally.",savePdf:"Save to PDF",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price."}
+el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες ακολουθούν τις μερίδες αυτόματα",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",method:"Εκτέλεση",methodPlaceholder:"Γράψε εδώ την εκτέλεση της συνταγής...",voice:"🎙 Ηχογράφηση / υπαγόρευση εκτέλεσης",voiceStop:"⏹ Σταμάτα την ηχογράφηση",voiceUnsupported:"Η υπαγόρευση δεν υποστηρίζεται σε αυτόν τον browser. Μπορείς να γράψεις την εκτέλεση κανονικά.",savePdf:"Αποθήκευση σε PDF",privacy:"Απόρρητο",terms:"Όροι",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
+en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities scale automatically with portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",method:"Method",methodPlaceholder:"Write the recipe method here...",voice:"🎙 Record / dictate method",voiceStop:"⏹ Stop recording",voiceUnsupported:"Dictation is not supported in this browser. You can type the method normally.",savePdf:"Save to PDF",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price.",privacy:"Privacy",terms:"Terms"},
+de:{title:"Baue dein Gericht",subtitle:"Wähle Zutaten mit einem Klick, gib Gramm oder ml ein und sieh Gericht- und Portionskosten automatisch. Preise sind indicative griechische Durchschnittspreise und können durch eigene Kaufpreise ersetzt werden.",ingredients:"Zutatenliste",dish:"Mein Gericht",search:"Zutat suchen...",dishName:"Gerichtname",portions:"Portionen:",portionsNote:"Mengen folgen automatisch den Portionen",total:"Gesamtkosten",per:"Kosten / Portion",weight:"Gesamtgewicht",empty:"Das Gericht ist leer. Tippe Zutaten aus der Liste an.",method:"Zubereitung",methodPlaceholder:"Schreibe hier die Zubereitung...",voice:"🎙 Zubereitung diktieren",voiceStop:"⏹ Aufnahme stoppen",voiceUnsupported:"Diktieren wird hier nicht unterstützt. Du kannst normal schreiben.",savePdf:"Als PDF speichern",priceNote:"Durchschnittspreise: indicative griechische Marktpreise. Für echtes Catering eigene Kaufpreise eingeben.",privacy:"Datenschutz",terms:"Bedingungen"},
+es:{title:"Crea tu plato",subtitle:"Elige ingredientes con un clic, introduce gramos o ml y ve el coste del plato y de la porción automáticamente. Precios medios griegos indicativos, reemplazables por tus precios de compra.",ingredients:"Lista de ingredientes",dish:"Mi plato",search:"Buscar ingrediente...",dishName:"Nombre del plato",portions:"Porciones:",portionsNote:"las cantidades siguen las porciones automáticamente",total:"Coste total",per:"Coste / porción",weight:"Peso total",empty:"El plato está vacío. Toca ingredientes de la lista para añadirlos.",method:"Preparación",methodPlaceholder:"Escribe aquí la preparación...",voice:"🎙 Dictar preparación",voiceStop:"⏹ Detener grabación",voiceUnsupported:"El dictado no es compatible aquí. Puedes escribir normalmente.",savePdf:"Guardar en PDF",priceNote:"Precios medios indicativos del mercado griego. Para catering real introduce tus precios.",privacy:"Privacidad",terms:"Términos"},
+fr:{title:"Compose ton plat",subtitle:"Choisis les ingrédients en un clic, entre grammes ou ml et vois le coût du plat et de la portion automatiquement. Prix moyens grecs indicatifs, remplaçables par tes prix d'achat.",ingredients:"Liste des ingrédients",dish:"Mon plat",search:"Rechercher un ingrédient...",dishName:"Nom du plat",portions:"Portions :",portionsNote:"les quantités suivent les portions automatiquement",total:"Coût total",per:"Coût / portion",weight:"Poids total",empty:"Le plat est vide. Touche des ingrédients de la liste pour les ajouter.",method:"Préparation",methodPlaceholder:"Écris ici la préparation...",voice:"🎙 Dicter la préparation",voiceStop:"⏹ Arrêter l'enregistrement",voiceUnsupported:"La dictée n'est pas prise en charge ici. Tu peux écrire normalement.",savePdf:"Enregistrer en PDF",priceNote:"Prix moyens indicatifs du marché grec. Pour un vrai catering, entre tes prix d'achat.",privacy:"Confidentialité",terms:"Conditions"},
+it:{title:"Crea il tuo piatto",subtitle:"Scegli gli ingredienti con un clic, inserisci grammi o ml e vedi costo del piatto e della porzione automaticamente. Prezzi medi greci indicativi, sostituibili con i tuoi prezzi di acquisto.",ingredients:"Lista ingredienti",dish:"Il mio piatto",search:"Cerca ingrediente...",dishName:"Nome del piatto",portions:"Porzioni:",portionsNote:"le quantità seguono le porzioni automaticamente",total:"Costo totale",per:"Costo / porzione",weight:"Peso totale",empty:"Il piatto è vuoto. Tocca gli ingredienti della lista per aggiungerli.",method:"Preparazione",methodPlaceholder:"Scrivi qui la preparazione...",voice:"🎙 Detta la preparazione",voiceStop:"⏹ Ferma registrazione",voiceUnsupported:"La dettatura non è supportata qui. Puoi scrivere normalmente.",savePdf:"Salva in PDF",priceNote:"Prezzi medi indicativi del mercato greco. Per catering reale inserisci i tuoi prezzi.",privacy:"Privacy",terms:"Termini"}
 };
 function money(v){return "€"+v.toFixed(2)}
-function nameOf(x){return lang==="en"?x[1]:x[0]}
+function nameOf(x){if(lang==="el")return x[0];if(lang==="en"||x[6]==null)return x[1];return (ingNames[lang]||"").split("|")[x[6]]||x[1]}
+const catNames={de:{"Vegetables":"Gemüse","Fruits":"Obst","Meats":"Fleisch","Seafood":"Meeresfrüchte","Dairy & eggs":"Milchprodukte & Eier","Pulses, rice & pasta":"Hülsenfrüchte, Reis & Pasta","Spices & herbs":"Gewürze & Kräuter","Oils, sauces & vinegars":"Öle, Saucen & Essig","Sweet ingredients & nuts":"Süße Zutaten & Nüsse"},es:{"Vegetables":"Verduras","Fruits":"Frutas","Meats":"Carnes","Seafood":"Mariscos","Dairy & eggs":"Lácteos y huevos","Pulses, rice & pasta":"Legumbres, arroz y pasta","Spices & herbs":"Especias y hierbas","Oils, sauces & vinegars":"Aceites, salsas y vinagres","Sweet ingredients & nuts":"Ingredientes dulces y frutos secos"},fr:{"Vegetables":"Légumes","Fruits":"Fruits","Meats":"Viandes","Seafood":"Fruits de mer","Dairy & eggs":"Produits laitiers et œufs","Pulses, rice & pasta":"Légumineuses, riz et pâtes","Spices & herbs":"Épices et herbes","Oils, sauces & vinegars":"Huiles, sauces et vinaigres","Sweet ingredients & nuts":"Ingrédients sucrés et noix"},it:{"Vegetables":"Verdure","Fruits":"Frutta","Meats":"Carni","Seafood":"Frutti di mare","Dairy & eggs":"Latticini e uova","Pulses, rice & pasta":"Legumi, riso e pasta","Spices & herbs":"Spezie ed erbe","Oils, sauces & vinegars":"Oli, salse e aceti","Sweet ingredients & nuts":"Ingredienti dolci e frutta secca"}};
 function renderText(){
  const t=text[lang];document.documentElement.lang=lang;
  $("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("ingredientsTitle").textContent=t.ingredients;$("dishTitle").textContent=t.dish;
  $("search").placeholder=t.search;$("dishName").placeholder=t.dishName;$("portionsLabel").innerHTML="<b>"+t.portions+"</b>";$("portionsNote").textContent=t.portionsNote;
- $("methodTitle").textContent=t.method;$("method").placeholder=t.methodPlaceholder;$("voiceBtn").textContent=t.voice;$("savePdf").textContent=t.savePdf;$("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("backLink").textContent=t.back;$("priceNote").textContent=t.priceNote;
- $("btnEl").setAttribute("aria-pressed",lang==="el");$("btnEn").setAttribute("aria-pressed",lang==="en");
+ $("methodTitle").textContent=t.method;$("method").placeholder=t.methodPlaceholder;$("voiceBtn").textContent=t.voice;$("savePdf").textContent=t.savePdf;$("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("privacyLink").textContent=t.privacy||"Privacy";$("termsLink").textContent=t.terms||"Terms";$("priceNote").textContent=t.priceNote;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
 }
 function renderList(){
  const q=$("search").value.trim().toLowerCase();$("ingredients").innerHTML="";
  const groups={};
  catalog.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)||x[4].toLowerCase().includes(q)||x[5].toLowerCase().includes(q)).forEach(x=>{
-  const cat=lang==="en"?x[5]:x[4];
+  const cat=lang==="el"?x[4]:((catNames[lang]&&catNames[lang][x[5]])||x[5]);
   if(!groups[cat])groups[cat]=[];
   groups[cat].push(x);
  });
@@ -146,6 +159,9 @@ function renderList(){
    b.onclick=()=>{if(!items.some(i=>i.name===x[0])){items.push({name:x[0],qty:x[2]==="ml"?50:100});renderDish();}};
    wrap.appendChild(b);
   });
+  const add=document.createElement("button");add.className="ing";add.textContent="+";add.title="+";
+  add.onclick=()=>{const first=groups[cat][0];const nm=prompt(text[lang].ingredients+" +");if(!nm)return;const pr=Number(prompt("€ / kg-L","5"))||0;const entry=[nm,nm,first[2],pr,first[4],first[5]];customIng.push(entry);localStorage.setItem("bydCustom",JSON.stringify(customIng));catalog.push(entry);rebuildByName();renderList();};
+  wrap.appendChild(add);
   $("ingredients").appendChild(wrap);
  });
 }
@@ -157,12 +173,17 @@ function renderDish(){
   const info=byName[item.name];const portionsNow=Math.max(1,Number($("portions").value)||basePortions);const scaledQty=(Number(item.qty)||0)*portionsNow/basePortions;const cost=scaledQty/1000*info.price;total+=cost;weight+=scaledQty;
   const row=document.createElement("div");row.className="row";
   const label=document.createElement("div");label.innerHTML="<b></b><div class='unit'></div>";
-  label.querySelector("b").textContent=lang==="en"?info.en:item.name;
-  label.querySelector(".unit").textContent=money(info.price)+" / "+(info.unit==="ml"?"L":"kg");
-  const qtyCell=document.createElement("div");const qty=document.createElement("input");qty.type="number";qty.min="0";qty.step="10";qty.value=Math.round(scaledQty);
+  label.querySelector("b").textContent=nameOf(catalog.find(x=>x[0]===item.name)||[item.name,info.en]);
+  const pu=label.querySelector(".unit");pu.innerHTML="€ <input type='number' step='0.1' min='0' value='"+info.price+"' style='width:64px;padding:2px 6px'> / "+(info.unit==="ml"?"L":"kg");
+  pu.querySelector("input").onchange=e=>{priceOverrides[item.name]=Math.max(0,Number(e.target.value)||0);localStorage.setItem("bydPrices",JSON.stringify(priceOverrides));rebuildByName();renderDish();};
+  const qtyCell=document.createElement("div");const stepWrap=document.createElement("div");stepWrap.className="stepper";const qty=document.createElement("input");qty.type="number";qty.min="0";const step=info.catEn==="Spices & herbs"?1:(info.catEn==="Oils, sauces & vinegars"?5:(info.catEn==="Meats"||info.catEn==="Seafood"?50:10));qty.step=step;qty.value=Math.round(scaledQty);
+  const btns=document.createElement("div");btns.className="stepbtns";
+  const up=document.createElement("button");up.type="button";up.textContent="▲";up.onclick=()=>{qty.value=Math.max(0,(Number(qty.value)||0)+step);qty.onchange();};
+  const down=document.createElement("button");down.type="button";down.textContent="▼";down.onclick=()=>{qty.value=Math.max(0,(Number(qty.value)||0)-step);qty.onchange();};
+  btns.append(up,down);stepWrap.append(qty,btns);
   qty.onchange=()=>{const portionsNow=Math.max(1,Number($("portions").value)||basePortions);items[idx].qty=Math.max(0,Number(qty.value)||0)*basePortions/portionsNow;renderDish();};
   const unit=document.createElement("div");unit.className="unit";unit.textContent=info.unit;
-  qtyCell.appendChild(qty);qtyCell.appendChild(unit);
+  qtyCell.appendChild(stepWrap);qtyCell.appendChild(unit);
   const costEl=document.createElement("div");costEl.className="cost";costEl.textContent=money(cost);
   const remove=document.createElement("button");remove.className="remove";remove.textContent="×";
   remove.onclick=()=>{items.splice(idx,1);renderDish();};
@@ -174,8 +195,9 @@ function renderDish(){
 }
 $("search").oninput=renderList;
 $("portions").onchange=renderDish;
-$("btnEl").onclick=()=>{lang="el";renderText();renderList();renderDish();};
-$("btnEn").onclick=()=>{lang="en";renderText();renderList();renderDish();};
+$("portionsUp").onclick=()=>{$("portions").value=Math.min(1000,(Number($("portions").value)||1)+1);renderDish();};
+$("portionsDown").onclick=()=>{$("portions").value=Math.max(1,(Number($("portions").value)||1)-1);renderDish();};
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;renderText();renderList();renderDish();});
 
 let recognition=null,recording=false,voiceTimer=null,voiceDeadline=0,lastFinal="";
 function stopVoice(){
@@ -184,17 +206,24 @@ function stopVoice(){
  $("voiceBtn").classList.remove("recording");
  $("voiceBtn").textContent=text[lang].voice;
 }
+window.__dishSpeech=(t,fin)=>{if(t){const c=$("method").value.trim();$("method").value=(c?c+" ":"")+t;}};
+window.__dishSpeechEnd=()=>stopVoice();
 $("voiceBtn").onclick=()=>{
+ if(window.DishNative){
+   if(recording){DishNative.stopDictation();stopVoice();return;}
+   recording=true;$("voiceBtn").classList.add("recording");$("voiceBtn").textContent=text[lang].voiceStop;
+   DishNative.startDictation({el:"el-GR",en:"en-US",de:"de-DE",es:"es-ES",fr:"fr-FR",it:"it-IT"}[lang]||"en-US");return;
+ }
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert(text[lang].voiceUnsupported);return;}
  if(recording&&recognition){voiceDeadline=0;recognition.stop();stopVoice();return;}
  lastFinal="";
- voiceDeadline=Date.now()+60000;
+ voiceDeadline=Infinity;
  const startRecognition=()=>{
   recognition=new SR();
-  recognition.lang=lang==="el"?"el-GR":"en-US";
+  recognition.lang={el:"el-GR",en:"en-US",de:"de-DE",es:"es-ES",fr:"fr-FR",it:"it-IT"}[lang]||"en-US";
   recognition.interimResults=false;
-  recognition.continuous=false;
+  recognition.continuous=true;
   recognition.maxAlternatives=1;
   recognition.onresult=e=>{
    let added="";
@@ -237,10 +266,30 @@ $("voiceBtn").onclick=()=>{
  recording=true;
  $("voiceBtn").classList.add("recording");
  $("voiceBtn").textContent=text[lang].voiceStop;
- voiceTimer=setTimeout(()=>{voiceDeadline=0;if(recognition)recognition.stop();stopVoice();},60000);
+ voiceTimer=null;
  startRecognition();
 };
-$("savePdf").onclick=()=>window.print();
+$("savePdf").onclick=()=>{
+ const title=($("dishName").value.trim()||text[lang].dish);
+ const lines=[title,"",text[lang].portions+" "+$("portions").value,""];
+ items.forEach(it=>{const info=byName[it.name];const p=Math.max(1,Number($("portions").value)||basePortions);const q=Math.round(it.qty*p/basePortions);lines.push("- "+nameOf(catalog.find(x=>x[0]===it.name)||[it.name,info.en])+"  "+q+" "+info.unit+"  "+money(q/1000*info.price));});
+ lines.push("",text[lang].total+": "+$("total").textContent,text[lang].per+": "+$("per").textContent,"",text[lang].method+":");
+ ($("method").value||"").split(/\n/).forEach(l=>lines.push(l));
+ 
+ const fname=(title.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"")||"dish")+".pdf";
+ if(window.DishNative&&DishNative.savePdfText){DishNative.savePdfText(title,lines.slice(1).join("\n"),fname);return;}
+ const esc=t=>t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,c=>"");
+ let content="BT /F1 20 Tf 50 800 Td ("+esc(lines[0])+") Tj ET\n";
+ let y=760;lines.slice(1).forEach(l=>{content+="BT /F1 12 Tf 50 "+y+" Td ("+esc(l)+") Tj ET\n";y-=18;});
+ const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>","<< /Length "+content.length+" >>\nstream\n"+content+"endstream","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+ let pdf="%PDF-1.4\n";const offs=[];
+ objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n";});
+ const xref=pdf.length;pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+ offs.forEach(o=>pdf+=String(o).padStart(10,"0")+" 00000 n \n");
+ pdf+="trailer << /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+ const b64=btoa(pdf);
+ const a=document.createElement("a");a.href="data:application/pdf;base64,"+b64;a.download=fname;a.click();
+};
 renderText();renderList();renderDish();
 </script>
 </body>
