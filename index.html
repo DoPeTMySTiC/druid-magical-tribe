@@ -588,5 +588,6 @@ window.addEventListener('mousemove',e=>{if(!down)return;const dx=e.clientX-sx;if
 window.addEventListener('mouseup',()=>{down=false;el.style.cursor='grab';setTimeout(()=>dragged=false,50)});
 el.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation()}},true);});
 </script>
+<footer style="text-align:center;padding:24px 16px 40px"><div class="foot-btns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:.8rem 0"><a href="/privacy.html" style="border:1px solid #2a4636;border-radius:999px;padding:.4rem 1.1rem;text-decoration:none;color:#f5f5f0">Privacy</a><a href="/terms.html" style="border:1px solid #2a4636;border-radius:999px;padding:.4rem 1.1rem;text-decoration:none;color:#f5f5f0">Terms</a></div></footer>
 </body>
 </html>
