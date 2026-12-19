@@ -159,11 +159,11 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 /* Mobile website: keep footer buttons below the log/canvas but clear of
    permanent Android navigation buttons (safe-area + nav-bar allowance) */
 @media(max-width:820px){
-#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px));left:4px;right:4px;gap:4px}
+#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);width:min(calc(100vw - 16px),560px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;justify-content:center;align-items:center;margin:0 auto}
 #startScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-/* Mobile: footer buttons icons only (no words), all 8 fit the screen */
+/* Mobile: footer buttons icons only, centered, equal width and equal distance */
 #gameShell #mainControls .btnWord{display:none}
-#gameShell #mainControls button{flex:1 1 0!important;min-width:0;padding:10px 0;font-size:1.05rem;line-height:1;min-height:44px}
+#gameShell #mainControls button{width:100%;min-width:0;max-width:none;padding:10px 0;font-size:1.05rem;line-height:1;min-height:44px;text-align:center;justify-self:stretch}
 }
 </style>
 </head>
