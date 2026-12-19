@@ -159,8 +159,11 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 /* Mobile website: keep footer buttons below the log/canvas but clear of
    permanent Android navigation buttons (safe-area + nav-bar allowance) */
 @media(max-width:820px){
-#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px));left:4px;right:4px;gap:4px}
 #startScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* Mobile: footer buttons icons only (no words), all 8 fit the screen */
+#gameShell #mainControls .btnWord{display:none}
+#gameShell #mainControls button{flex:1 1 0!important;min-width:0;padding:10px 0;font-size:1.05rem;line-height:1;min-height:44px}
 }
 </style>
 </head>
@@ -202,7 +205,7 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 <div id="overlay"><div class="overlayPanel"><h2 id="overlayTitle"></h2><p id="overlayText"></p><div id="overlayGraph"></div><button id="overlayPrimary" type="button"></button><button id="overlaySecondary" type="button"></button></div></div>
 
 <div class="appCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</div>
-<div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled>🌬️ ×0</button><button id="splashBtn" type="button" disabled>💧 ×0</button><button id="musicBtn" type="button">🔊 Music</button><button id="nextBtn" type="button" title="Next track">⏭ Next</button><button id="pauseBtn" type="button">⏸ Pause</button><button id="resetBtn" type="button">↺ Restart</button><button id="homeBtn" type="button">⌂ Main</button><button id="exitBtn" type="button">✕ Exit</button></div>
+<div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled aria-label="Slow Wind" title="Slow Wind">🌬️ ×0</button><button id="splashBtn" type="button" disabled aria-label="Splash" title="Splash">💧 ×0</button><button id="musicBtn" type="button" aria-label="Music" title="Music">🔊 <span class="btnWord">Music</span></button><button id="nextBtn" type="button" aria-label="Next track" title="Next track">⏭ <span class="btnWord">Next</span></button><button id="pauseBtn" type="button" aria-label="Pause" title="Pause">⏸ <span class="btnWord">Pause</span></button><button id="resetBtn" type="button" aria-label="Restart" title="Restart">↺ <span class="btnWord">Restart</span></button><button id="homeBtn" type="button" aria-label="Main" title="Main">⌂ <span class="btnWord">Main</span></button><button id="exitBtn" type="button" aria-label="Exit" title="Exit">✕ <span class="btnWord">Exit</span></button></div>
 </div>
 <p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a slow wind carries her: she drifts much slower, gently rising and falling, floating in the upper two-thirds of the grove and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
 <p class="small"></p>
@@ -859,7 +862,7 @@ function playRandom(){
 }
 function startMusic(){if(musicStarted)return;musicStarted=true;playTrack(0)}
 audio.addEventListener('ended',playRandom);
-function syncMusicButtons(){musicBtn.textContent=musicOn?'🔊 Music':'🔇 Music';startMusicBtn.textContent=musicOn?'🔊 Music: On':'🔇 Music: Off'}
+function syncMusicButtons(){musicBtn.innerHTML=(musicOn?'🔊':'🔇')+' <span class="btnWord">Music</span>';startMusicBtn.textContent=musicOn?'🔊 Music: On':'🔇 Music: Off'}
 function toggleMusic(){musicOn=!musicOn;syncMusicButtons();if(musicOn){if(curTrack<0)startMusic();else audio.play().catch(()=>{})}else audio.pause()}
 function nextTrack(){ // sequential next in the playlist, wraps around; pressing it turns music on
  musicOn=true;musicStarted=true;syncMusicButtons();
