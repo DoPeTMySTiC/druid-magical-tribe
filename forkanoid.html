@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>FORKANOID — DruiD MagicaL TribE</title>
 <meta name="description" content="FORKANOID, the forest Arkanoid game of DruiD MagicaL TribE. Break the enchanted forest wall with the firefly orb.">
 <style>
@@ -156,6 +156,12 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 /* one row bottom controls below log */
 #gameShell #mainControls{bottom:8px;flex-wrap:nowrap}
 #gameShell #mainControls button{flex:1 1 0;min-width:0}
+/* Mobile website: keep footer buttons below the log/canvas but clear of
+   permanent Android navigation buttons (safe-area + nav-bar allowance) */
+@media(max-width:820px){
+#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#startScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
