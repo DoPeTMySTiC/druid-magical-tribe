@@ -230,6 +230,17 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell #mainControls{bottom:calc(73px + env(safe-area-inset-bottom,0px))}
 #infoRow{bottom:calc(19px + env(safe-area-inset-bottom,0px))}
 }
+
+/* 2026-12-20 desktop only (fine pointer, >820px): controls centered/equal under game in windowed + fullscreen; HUD in corners clear of FORKANOID sign. Mobile/tablet unchanged. */
+@media(pointer:fine) and (min-width:821px){
+#gameShell #mainControls{left:50%;right:auto;transform:translateX(-50%);bottom:54px;width:min(680px,calc(75dvh - 16px),calc(100vw - 32px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;justify-content:center;align-items:center;margin:0}
+#gameShell #mainControls button{flex:none;width:100%;min-width:0;padding:10px 6px;font-size:.95rem;line-height:1.15;text-align:center;white-space:nowrap}
+#infoRow{bottom:10px;width:min(680px,calc(75dvh - 16px),calc(100vw - 32px))}
+#gameShell .hud{top:10px;left:50%;right:auto;transform:translateX(-50%);width:min(calc(75dvh - 24px),calc(100vw - 32px));display:flex;justify-content:space-between;gap:8px}
+#gameShell .hud .pill{padding:5px 14px}
+#msg{top:auto;bottom:106px;max-width:min(680px,calc(75dvh - 32px))}
+#statusRow{top:auto;bottom:146px}
+}
 </style>
 </head>
 <body>
