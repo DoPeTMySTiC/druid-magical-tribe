@@ -317,6 +317,24 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell #nextBtn{top:calc(var(--dtop) + 178px)}
 #gameShell #pauseBtn{top:calc(var(--dtop) + 250px)}
 }
+
+/* 2026-12-20 LAST FIX (all devices): NO info/message box on the forest graphics.
+   Splash info pill and stage-intro info panel removed completely (the Splash button
+   shows its count; stage messages use the message box on the solid green).
+   Every non-desktop size (coarse any width, or <=820px any pointer) gets the reserved
+   solid-green strips with the canvas pinned inside them, fullscreen included, so the
+   message box can never drift onto the background. Desktop side columns unchanged. */
+#infoRow{display:none!important}
+#stageIntro{display:none!important}
+@media(pointer:coarse),(max-width:820px){
+#gameShell{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--topR:calc(var(--sat) + 175px);--botR:calc(var(--sab) + 119px)}
+#gameShell .hud{top:calc(var(--sat) + 30px)!important;height:30px}
+#statusRow{top:calc(var(--sat) + 71px)!important;height:48px;left:8px;right:8px;transform:none;width:auto;max-width:none;align-items:center;justify-content:center;flex-wrap:nowrap}
+#msg{top:calc(var(--sat) + 130px)!important;bottom:auto!important;height:34px;padding:2px 12px;font-size:.78rem;line-height:1.15;display:flex;align-items:center;justify-content:center;max-width:min(92vw,560px);overflow:hidden}
+#gameShell .stage,#gameShell:fullscreen .stage,#gameShell:-webkit-full-screen .stage{inset:var(--topR) 0 var(--botR) 0!important;width:100vw;height:auto;align-items:flex-start;justify-content:center}
+#gameShell canvas,#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{width:min(100vw,calc((100dvh - var(--topR) - var(--botR))*.75))!important;height:min(calc(100dvh - var(--topR) - var(--botR)),133.333vw)!important;max-height:calc(100dvh - var(--topR) - var(--botR))!important}
+#gameShell #mainControls{bottom:calc(var(--sab) + 64px)!important;height:44px}
+}
 </style>
 </head>
 <body>
