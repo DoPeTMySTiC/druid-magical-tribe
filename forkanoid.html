@@ -165,6 +165,15 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell #mainControls .btnWord,#gameShell #mainControls .btnCount{display:none}
 #gameShell #mainControls button{width:100%;min-width:0;max-width:none;padding:10px 0;font-size:1.05rem;line-height:1;min-height:44px;text-align:center;justify-self:stretch}
 }
+/* Tablet portrait only (touch): reserve a bottom strip for the buttons and
+   shrink the canvas to fit above it, so the buttons never cover the log.
+   Phones (<600px) and desktop (fine pointer / landscape) are untouched. */
+@media(min-width:600px) and (max-width:1200px) and (orientation:portrait) and (pointer:coarse){
+#gameShell .stage{inset:0 0 calc(132px + env(safe-area-inset-bottom,0px)) 0}
+#gameShell canvas{width:min(100vw,calc((100vh - 132px - env(safe-area-inset-bottom,0px))*.75));width:min(100vw,calc((100dvh - 132px - env(safe-area-inset-bottom,0px))*.75));height:min(133.333vw,calc(100vh - 132px - env(safe-area-inset-bottom,0px)));height:min(133.333vw,calc(100dvh - 132px - env(safe-area-inset-bottom,0px)));max-height:calc(100vh - 132px - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 132px - env(safe-area-inset-bottom,0px))}
+#gameShell #mainControls{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#startScreen{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
