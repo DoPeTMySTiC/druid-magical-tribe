@@ -335,6 +335,32 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell canvas,#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{width:min(100vw,calc((100dvh - var(--topR) - var(--botR))*.75))!important;height:min(calc(100dvh - var(--topR) - var(--botR)),133.333vw)!important;max-height:calc(100dvh - var(--topR) - var(--botR))!important}
 #gameShell #mainControls{bottom:calc(var(--sab) + 64px)!important;height:44px}
 }
+
+/* 2026-12-20: message/info box removed COMPLETELY (even from solid green).
+   Top glowing ability row, left->right: honey pot, comet, Splash, Slow Wind.
+   All four always in the row, smaller so all fit at once; number INSIDE each
+   graphic only (charges; comet = seconds left). Nothing overlays the forest. */
+#msg{display:none!important}
+#statusRow{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;pointer-events:none;z-index:6}
+.abilityIcon{position:relative;display:block;width:46px;height:46px;flex:0 0 auto;text-align:center;transition:opacity .6s ease,filter .6s ease}
+.abilityEmoji{display:block;font-size:40px;line-height:46px}
+.abilityCount{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);min-width:17px;height:17px;padding:0 3px;border-radius:999px;background:rgba(2,20,10,.88);border:1px solid rgba(255,215,0,.85);color:#fff;font-size:12px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 0 6px rgba(0,0,0,.6)}
+#honeyPot{display:block;font-size:40px;padding:0}
+#pierceComet{display:block;font-size:40px;padding:0}
+#splashIcon{filter:drop-shadow(0 0 14px rgba(56,189,248,.95)) drop-shadow(0 0 34px rgba(2,132,199,.7))}
+#slowWindIcon{filter:drop-shadow(0 0 14px rgba(224,247,255,.95)) drop-shadow(0 0 34px rgba(165,243,252,.7))}
+#slowWindIcon.abilityActive{animation:cometPulse .9s ease-in-out infinite}
+.abilityIcon.abilityOff{opacity:.32;filter:grayscale(.45) drop-shadow(0 0 3px rgba(255,255,255,.18))!important}
+@media(pointer:coarse),(max-width:820px){
+#gameShell{--topR:calc(var(--sat) + 126px)}
+#statusRow{top:calc(var(--sat) + 71px)!important;height:46px;left:8px;right:8px;transform:none;width:auto;max-width:none}
+}
+@media(pointer:fine) and (min-width:821px){
+#gameShell{--dtop:108px;--dcw:min(calc(100vw - 356px),calc((100dvh - 120px)*.75))}
+#statusRow{left:50%;right:auto;top:53px;bottom:auto;transform:translateX(-50%);width:auto;max-width:none;height:46px}
+.abilityIcon{width:48px;height:48px}.abilityEmoji{font-size:42px;line-height:48px}
+#honeyPot,#pierceComet{font-size:42px}
+}
 </style>
 </head>
 <body>
@@ -369,7 +395,7 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 <p class="startCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</p>
 </div>
 <div id="gameShell">
-<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Lives <span id="lives">3</span></span></div><div class="pill" id="msg">Tap to launch</div><div id="statusRow"><span id="honeyPot" role="img" aria-label="Sticky Honey" title="Sticky Honey">🍯</span><span id="pierceComet" role="img" aria-label="Comet Pierce" title="Comet Pierce">☄️</span></div>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Lives <span id="lives">3</span></span></div><div id="statusRow"><span class="abilityIcon" id="honeyPot" role="img" aria-label="Sticky Honey" title="Sticky Honey"><span class="abilityEmoji">🍯</span><span class="abilityCount" id="honeyCount">0</span></span><span class="abilityIcon" id="pierceComet" role="img" aria-label="Comet Pierce" title="Comet Pierce"><span class="abilityEmoji">☄️</span><span class="abilityCount" id="cometCount">0</span></span><span class="abilityIcon" id="splashIcon" role="img" aria-label="Splash" title="Splash"><span class="abilityEmoji">💧</span><span class="abilityCount" id="splashCount">0</span></span><span class="abilityIcon" id="slowWindIcon" role="img" aria-label="Slow Wind" title="Slow Wind"><span class="abilityEmoji">🌬️</span><span class="abilityCount" id="slowWindCount">0</span></span></div>
 
 <div class="stage"><canvas id="game" width="450" height="600" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div id="stageIntro"><div class="stageIntroPanel"><div class="siEyebrow">🌿 DruiD MagicaL TribE 🌿</div><h2 id="stageIntroTitle"></h2><p id="stageIntroText"></p><p>🧚 Tap / click / Space to launch</p></div></div>
@@ -377,7 +403,6 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 
 <div class="appCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</div>
 <div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled aria-label="Slow Wind" title="Slow Wind">🌬️<span class="btnCount"> ×0</span></button><button id="splashBtn" type="button" disabled aria-label="Splash" title="Splash">💧<span class="btnCount"> ×0</span></button><button id="musicBtn" type="button" aria-label="Music" title="Music">🔊 <span class="btnWord">Music</span></button><button id="nextBtn" type="button" aria-label="Next track" title="Next track">⏭ <span class="btnWord">Next</span></button><button id="pauseBtn" type="button" aria-label="Pause" title="Pause">⏸ <span class="btnWord">Pause</span></button></div>
-<div id="infoRow"><span class="pill" id="splashPill" style="visibility:hidden;border-color:#38bdf8;color:#bae6fd">💧 Splash ×0</span></div>
 <div id="pauseScreen" aria-label="Paused"><div class="pausePanel"><div class="pauseEyebrow">🌿 DruiD MagicaL TribE 🌿</div><h2>⏸ Paused</h2><div id="pauseStats"></div><button id="resumeBtn" type="button">▶ Resume</button><button id="resetBtn" type="button" aria-label="Restart stage" title="Restart stage">↺ Restart stage</button><button id="homeBtn" type="button" aria-label="Main screen" title="Main screen">⌂ Main screen</button><button id="exitBtn" type="button" aria-label="Exit game" title="Exit game">✕ Exit game</button></div></div>
 </div>
 <p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a slow wind carries her: she drifts much slower, gently rising and falling, floating in the upper two-thirds of the grove and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
@@ -408,20 +433,20 @@ const types=[
  {name:'Splash',emoji:'💧',color:'#0284c7',dark:'#082f49',hp:1,points:150,splash:true},
  {name:'Stone',emoji:'🪨',color:'#78716c',dark:'#292524',hp:999,points:0,stone:true}
 ];
-function setMsg(t){if(t===msgCache)return;msgCache=t;document.getElementById('msg').textContent=t}
+function setMsg(t){msgCache=t} // message/info box removed completely 2026-12-20; statistics + ability icons only
 function hud(){const k=score+'|'+lives;if(k!==hudCache){hudCache=k;scoreEl.textContent=score;livesEl.textContent=lives}syncSticky();syncPierce();syncSlowWind();syncSplash()}
 let splashShown=-1;
-function syncSplash(){const btn=document.getElementById('splashBtn'),pill=document.getElementById('splashPill');if(!btn)return;if(splashCharges!==splashShown){splashShown=splashCharges;btn.innerHTML='💧<span class="btnCount"> ×'+splashCharges+'</span>';btn.disabled=splashCharges<=0;btn.className=splashCharges>0?'charged':'';if(pill){pill.style.visibility=splashCharges>0?'visible':'hidden';pill.textContent='💧 Splash ×'+splashCharges+' — press 💧 / F to fire'}}}
+function syncSplash(){const btn=document.getElementById('splashBtn'),icon=document.getElementById('splashIcon'),cnt=document.getElementById('splashCount');if(btn&&splashCharges!==splashShown){splashShown=splashCharges;btn.innerHTML='💧<span class="btnCount"> ×'+splashCharges+'</span>';btn.disabled=splashCharges<=0;btn.className=splashCharges>0?'charged':''}if(cnt)cnt.textContent=splashCharges;if(icon)icon.classList.toggle('abilityOff',splashCharges<=0)}
 function fireSplash(){if(splashCharges<=0||!running||paused||gameOver||transitioning)return;if(!launched){setMsg('💧 Launch first, then Splash');return}splashCharges--;splashShots.push({x:paddle.x+paddle.w/2,y:paddle.y-18,r:11,vy:-760});burst(paddle.x+paddle.w/2,paddle.y-14,'#38bdf8',8);setMsg('💧 Splash!');syncSplash()}
 function stoneCountForLevel(lvl){let n;if(lvl<=20)n=1+Math.floor((lvl-1)*4/19);else if(lvl<=40)n=5+Math.ceil((lvl-20)/4);else if(lvl<=60)n=10+Math.ceil((lvl-40)/2);else if(lvl<=80)n=20+(lvl-60);else n=40+Math.ceil((lvl-80)/2);return n} // stage1=1, up to 5/10/20/40/50 (capped in makeLevel so a stage stays clearable)
 function stuckCount(){return balls.filter(b=>b.stuck).length}
 let honeyShownCharges=-1;
 function syncSticky(){const el=document.getElementById('honeyPot');if(!el)return;const stuck=stuckCount();
- if(stickyCharges>0||stuck>0){el.style.display='block';
+ el.style.display='block';{const c=document.getElementById('honeyCount');if(c)c.textContent=stickyCharges;
   const dim=stickyCharges>=3?'':stickyCharges===2?'honeyDim1':stickyCharges===1?'honeyDim2':'honeyDim3';
   if(el.dataset.dim!==dim){el.dataset.dim=dim;el.classList.remove('honeyDim1','honeyDim2','honeyDim3');if(dim)el.classList.add(dim)}
   if(stickyCharges>honeyShownCharges){el.classList.add('honeyPulse');setTimeout(()=>el.classList.remove('honeyPulse'),3100)}}
- else el.style.display='none';
+ el.classList.toggle('abilityOff',stickyCharges<=0&&stuck<=0);
  honeyShownCharges=stickyCharges}
 function randomBounceAngle(rel){ // log full: never straight up, never the aimed angle — random playable angle
  const relAng=-90+rel*62;let ang;
@@ -429,13 +454,12 @@ function randomBounceAngle(rel){ // log full: never straight up, never the aimed
  return ang*Math.PI/180}
 let piercePrev=0,pierceFadeTimer=null;
 function syncPierce(){const el=document.getElementById('pierceComet');if(!el)return;
- if(pierceTimeLeft>0){if(pierceFadeTimer){clearTimeout(pierceFadeTimer);pierceFadeTimer=null}
-  el.style.display='block';el.classList.remove('cometDim3');
+ el.style.display='block';{const c=document.getElementById('cometCount');if(c)c.textContent=Math.ceil(pierceTimeLeft)}
+ if(pierceTimeLeft>0){el.classList.remove('cometDim3','abilityOff');
   const dim=pierceTimeLeft>20/3?'':pierceTimeLeft>10/3?'cometDim1':'cometDim2'; // full glow, then dims as the 10s ability fades
   if(el.dataset.dim!==dim){el.dataset.dim=dim;el.classList.remove('cometDim1','cometDim2');if(dim)el.classList.add(dim)}
   if(pierceTimeLeft>piercePrev+0.5){el.classList.add('cometPulse');setTimeout(()=>el.classList.remove('cometPulse'),3100)}} // pickup pulse
- else if(piercePrev>0){el.classList.remove('cometDim1','cometDim2','cometPulse');el.dataset.dim='';el.classList.add('cometDim3'); // ability done: fade out, then hide
-  if(!pierceFadeTimer)pierceFadeTimer=setTimeout(()=>{el.style.display='none';el.classList.remove('cometDim3');pierceFadeTimer=null},650)}
+ else{el.classList.remove('cometDim1','cometDim2','cometPulse');el.dataset.dim='';el.classList.add('cometDim3','abilityOff')} // ability done: stays in row, dimmed, count 0
  piercePrev=pierceTimeLeft}
 let slowWindShown=-1,slowWindBtnShown=-1;
 function syncSlowWind(){const btn=document.getElementById('slowWindBtn');if(!btn)return;
@@ -443,6 +467,7 @@ function syncSlowWind(){const btn=document.getElementById('slowWindBtn');if(!btn
  btn.disabled=slowWindCharges<=0||slowWindTimeLeft>0;
  btn.className=slowWindTimeLeft>0?'active':(slowWindCharges>0?'charged':'');
  btn.style.setProperty('--windGlow',Math.min(5,slowWindCharges+(slowWindTimeLeft>0?2:0)));
+ const icon=document.getElementById('slowWindIcon'),cnt=document.getElementById('slowWindCount');if(cnt)cnt.textContent=slowWindCharges;if(icon){icon.classList.toggle('abilityOff',slowWindCharges<=0&&slowWindTimeLeft<=0);icon.classList.toggle('abilityActive',slowWindTimeLeft>0)}
 }
 function activateSlowWind(){
  if(slowWindTimeLeft>0||slowWindCharges<=0)return;
