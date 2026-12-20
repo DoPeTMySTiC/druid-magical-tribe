@@ -197,9 +197,33 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #pauseStats{margin:14px 0 18px;text-align:left;color:#eaffdf;line-height:1.55;font-size:1rem;white-space:pre-line;background:rgba(0,0,0,.32);border:1px solid rgba(155,225,93,.5);border-radius:16px;padding:12px 16px}
 .pausePanel button{display:block;width:100%;margin:0 0 10px;padding:14px 20px;font-size:1.05rem}
 .pausePanel button:last-child{margin-bottom:0}
+
+/* 2026-12-20 evening batch: multi-touch buttons, logo splash, HUD/info placement */
+#logoSplash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#1d5c35 0,#0a2e1a 48%,#04140c 82%);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#logoSplash img{display:block;width:min(620px,94vw);max-height:82dvh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,215,0,.35)) drop-shadow(0 18px 34px rgba(0,0,0,.5))}
+#logoSplash.hide{display:none}
+/* Score/Lives: below phone status bar (safe-area + status allowance), centered, equal boxes */
+#gameShell .hud{top:calc(env(safe-area-inset-top,0px) + 30px);left:50%;right:auto;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(92vw,380px);justify-content:center;align-items:stretch}
+#gameShell .hud .pill{text-align:center;padding:5px 10px}
+#msg{top:calc(env(safe-area-inset-top,0px) + 70px)}
+#statusRow{top:calc(env(safe-area-inset-top,0px) + 106px)}
+/* Slow Wind (box 1) + Splash (box 2) info: bottom, centered, equal width/distance */
+#infoRow{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(calc(100vw - 16px),560px);justify-content:center;align-items:stretch;pointer-events:none}
+#infoRow .pill{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.25;padding:5px 8px;font-size:.74rem;min-height:34px}
+#gameShell #mainControls{bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+#gameShell #mainControls button{touch-action:none;-webkit-user-select:none;user-select:none}
+@media(max-width:820px){
+#gameShell #mainControls{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#infoRow{bottom:calc(22px + env(safe-area-inset-bottom,0px));width:min(calc(100vw - 16px),560px)}
+}
+@media(min-width:600px) and (max-width:1200px) and (orientation:portrait) and (pointer:coarse){
+#gameShell #mainControls{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#infoRow{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
+<div id="logoSplash" aria-label="FORKANOID — DruiD MagicaL TribE"><img id="logoSplashImg" alt="FORKANOID — DruiD MagicaL TribE"></div>
 <div id="videoScreen" aria-label="FORKANOID video"><video id="forkanoidVideo" playsinline preload="auto"></video><div id="videoCaption"></div><button id="videoSound" type="button">🔊 Tap for sound</button><button id="videoSkip" type="button">Skip ⏭</button></div>
 <main class="wrap">
 <p class="eyebrow">DruiD MagicaL TribE</p>
@@ -230,7 +254,7 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 <p class="startCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</p>
 </div>
 <div id="gameShell">
-<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Lives <span id="lives">3</span></span></div><div class="pill" id="msg">Tap to launch</div><div id="statusRow"><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span><span class="pill" id="slowWindPill" style="display:none;border-color:#a5f3fc;color:#e0f7ff">🌬️ Slow Wind</span><span class="pill" id="splashPill" style="display:none;border-color:#38bdf8;color:#bae6fd">💧 Splash ×0</span></div>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Lives <span id="lives">3</span></span></div><div class="pill" id="msg">Tap to launch</div><div id="statusRow"><span class="pill" id="stickyPill" style="display:none;border-color:#ffb300;color:#ffe082">🍯 Sticky armed</span><span class="pill" id="piercePill" style="display:none;border-color:#00e5ff;color:#b2ebf2">☄️ Piercing</span></div>
 
 <div class="stage"><canvas id="game" width="450" height="600" aria-label="FORKANOID forest brick breaker game"></canvas></div>
 <div id="stageIntro"><div class="stageIntroPanel"><div class="siEyebrow">🌿 DruiD MagicaL TribE 🌿</div><h2 id="stageIntroTitle"></h2><p id="stageIntroText"></p><p>🧚 Tap / click / Space to launch</p></div></div>
@@ -238,6 +262,7 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 
 <div class="appCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</div>
 <div class="controls" id="mainControls"><button id="slowWindBtn" type="button" disabled aria-label="Slow Wind" title="Slow Wind">🌬️<span class="btnCount"> ×0</span></button><button id="splashBtn" type="button" disabled aria-label="Splash" title="Splash">💧<span class="btnCount"> ×0</span></button><button id="musicBtn" type="button" aria-label="Music" title="Music">🔊 <span class="btnWord">Music</span></button><button id="nextBtn" type="button" aria-label="Next track" title="Next track">⏭ <span class="btnWord">Next</span></button><button id="pauseBtn" type="button" aria-label="Pause" title="Pause">⏸ <span class="btnWord">Pause</span></button></div>
+<div id="infoRow"><span class="pill" id="slowWindPill" style="visibility:hidden;border-color:#a5f3fc;color:#e0f7ff">🌬️ Slow Wind</span><span class="pill" id="splashPill" style="visibility:hidden;border-color:#38bdf8;color:#bae6fd">💧 Splash ×0</span></div>
 <div id="pauseScreen" aria-label="Paused"><div class="pausePanel"><div class="pauseEyebrow">🌿 DruiD MagicaL TribE 🌿</div><h2>⏸ Paused</h2><div id="pauseStats"></div><button id="resumeBtn" type="button">▶ Resume</button><button id="resetBtn" type="button" aria-label="Restart stage" title="Restart stage">↺ Restart stage</button><button id="homeBtn" type="button" aria-label="Main screen" title="Main screen">⌂ Main screen</button><button id="exitBtn" type="button" aria-label="Exit game" title="Exit game">✕ Exit game</button></div></div>
 </div>
 <p class="legend"><b>How to play:</b> move with mouse, finger, or ← → keys. Launch with click, tap, or Space. Catch falling gifts: <b>🍄 Wide Log</b>, <b>✨ Triple Fairies</b>, <b>❤️ Extra Life</b>. One brick in every stage holds a <b>🌬️ Slow Wind</b>: catch it to collect a charge (you start with 0), then press the <b>🌬️ Slow Wind</b> button above the game when you choose — for 15 seconds a slow wind carries her: she drifts much slower, gently rising and falling, floating in the upper two-thirds of the grove and cannot fall to be lost. and the rare golden <b>🍯 Honey brick</b> drops Sticky Honey: catch it and the fairy sticks to the log — aim, then click / tap / Space to launch her again. The rare <b>☄️ Comet Crystal brick</b> drops Comet Pierce: catch it and for 10 seconds the fairy pierces straight through bricks, breaking them without bouncing. Clear every breakable forest block to enter the next grove.</p>
@@ -271,7 +296,7 @@ const types=[
 function setMsg(t){if(t===msgCache)return;msgCache=t;document.getElementById('msg').textContent=t}
 function hud(){const k=score+'|'+lives;if(k!==hudCache){hudCache=k;scoreEl.textContent=score;livesEl.textContent=lives}syncSticky();syncPierce();syncSlowWind();syncSplash()}
 let splashShown=-1;
-function syncSplash(){const btn=document.getElementById('splashBtn'),pill=document.getElementById('splashPill');if(!btn)return;if(splashCharges!==splashShown){splashShown=splashCharges;btn.innerHTML='💧<span class="btnCount"> ×'+splashCharges+'</span>';btn.disabled=splashCharges<=0;btn.className=splashCharges>0?'charged':'';if(pill){pill.style.display=splashCharges>0?'':'none';pill.textContent='💧 Splash ×'+splashCharges+' — press 💧 / F to fire'}}}
+function syncSplash(){const btn=document.getElementById('splashBtn'),pill=document.getElementById('splashPill');if(!btn)return;if(splashCharges!==splashShown){splashShown=splashCharges;btn.innerHTML='💧<span class="btnCount"> ×'+splashCharges+'</span>';btn.disabled=splashCharges<=0;btn.className=splashCharges>0?'charged':'';if(pill){pill.style.visibility=splashCharges>0?'visible':'hidden';pill.textContent='💧 Splash ×'+splashCharges+' — press 💧 / F to fire'}}}
 function fireSplash(){if(splashCharges<=0||!running||paused||gameOver||transitioning)return;if(!launched){setMsg('💧 Launch first, then Splash');return}splashCharges--;splashShots.push({x:paddle.x+paddle.w/2,y:paddle.y-18,r:11,vy:-760});burst(paddle.x+paddle.w/2,paddle.y-14,'#38bdf8',8);setMsg('💧 Splash!');syncSplash()}
 function stoneCountForLevel(lvl){let n;if(lvl<=20)n=1+Math.floor((lvl-1)*4/19);else if(lvl<=40)n=5+Math.ceil((lvl-20)/4);else if(lvl<=60)n=10+Math.ceil((lvl-40)/2);else if(lvl<=80)n=20+(lvl-60);else n=40+Math.ceil((lvl-80)/2);return n} // stage1=1, up to 5/10/20/40/50 (capped in makeLevel so a stage stays clearable)
 function stuckCount(){return balls.filter(b=>b.stuck).length}
@@ -294,8 +319,9 @@ function syncSlowWind(){const btn=document.getElementById('slowWindBtn'),pill=do
  btn.className=slowWindTimeLeft>0?'active':(slowWindCharges>0?'charged':'');
  btn.style.setProperty('--windGlow',Math.min(5,slowWindCharges+(slowWindTimeLeft>0?2:0)));
  if(pill){const sec=Math.ceil(slowWindTimeLeft);
-  if(slowWindTimeLeft>0){pill.style.display='';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind — floating slow'}}
-  else{pill.style.display='none';slowWindShown=-1}}}
+  if(slowWindTimeLeft>0){pill.style.visibility='visible';if(sec!==slowWindShown){slowWindShown=sec;pill.textContent='🌬️ Slow Wind — floating slow'}}
+  else if(slowWindCharges>0){pill.style.visibility='visible';slowWindShown=-1;pill.textContent='🌬️ Slow Wind ×'+slowWindCharges+' — press 🌬️ to float'}
+  else{pill.style.visibility='hidden';slowWindShown=-1}}}
 function activateSlowWind(){
  if(slowWindTimeLeft>0||slowWindCharges<=0)return;
  if(!running||!launched||paused){setMsg('🌬️ Launch first, then Slow Wind');return}
@@ -865,7 +891,9 @@ slowWindBtnEl.onclick=e=>{e.preventDefault()};
 const splashBtnEl=document.getElementById('splashBtn');
 splashBtnEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fireSplash()});
 splashBtnEl.onclick=e=>{e.preventDefault()};
-document.getElementById('pauseBtn').onclick=togglePause;
+const pauseBtnEl=document.getElementById('pauseBtn');
+pauseBtnEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();togglePause()}); // second finger while holding log
+pauseBtnEl.onclick=e=>{e.preventDefault()};
 document.getElementById('resumeBtn').onclick=()=>{if(running)setPaused(false)};
 document.getElementById('resetBtn').onclick=()=>{if(!confirm('Restart stage '+level+'? What you gathered in this stage will be lost.'))return;hideOverlay();hidePauseScreen();gameOver=false;score=stageStartScore;lives=stageStartLives;paused=false;running=true;makeLevel();setMsg('↺ Stage '+level+' restarted — gathered in this stage lost')};
 document.getElementById('homeBtn').onclick=()=>{if(confirm('Back to the main screen? The current game will end.'))backToStart()};
@@ -915,8 +943,10 @@ function nextTrack(){ // sequential next in the playlist, wraps around; pressing
  musicOn=true;musicStarted=true;syncMusicButtons();
  playTrack(curTrack<0?0:(curTrack+1)%tracks.length);
 }
-musicBtn.onclick=toggleMusic;startMusicBtn.onclick=toggleMusic;
-nextBtn.onclick=nextTrack;startNextBtn.onclick=nextTrack;
+musicBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleMusic()}); // second finger while holding log
+musicBtn.onclick=e=>{e.preventDefault()};startMusicBtn.onclick=toggleMusic;
+nextBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();nextTrack()});
+nextBtn.onclick=e=>{e.preventDefault()};startNextBtn.onclick=nextTrack;
 
 // --- v1.2.0 local player profile (remember me, GDPR) ---
 let playerName='';
@@ -973,7 +1003,10 @@ function finishForkanoiVideo(){
 document.getElementById('videoSkip').onclick=finishForkanoiVideo;
 document.getElementById('forkanoidVideo').addEventListener('ended',finishForkanoiVideo);
 document.getElementById('videoSound').onclick=()=>{const vid=document.getElementById('forkanoidVideo');vid.muted=false;document.getElementById('videoSound').classList.remove('show');vid.play().catch(()=>{})};
-playForkanoiVideo(INTRO_VIDEO,'',null); // intro before main screen, skippable
+// Clean start: logo only for 3 seconds (no scrambled flash), then intro video, then main screen
+(function(){const splash=document.getElementById('logoSplash'),img=document.getElementById('logoSplashImg'),logo=document.querySelector('#startScreen .forkanoidLogo');
+if(img&&logo)img.src=logo.src;
+setTimeout(()=>{if(splash)splash.classList.add('hide');playForkanoiVideo(INTRO_VIDEO,'',null)},3000)})();
 
 loadProfile();level=savedCheckpoint;syncBestLine();makeLevel();requestAnimationFrame(loop); // resume at saved checkpoint, not stage 1
 </script>
