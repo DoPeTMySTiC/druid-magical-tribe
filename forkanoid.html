@@ -186,14 +186,14 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 </div>
 <div id="privacyPanel">
 <p><b>Privacy notice (GDPR)</b></p>
-<p>FORKANOID has <b>no server account and no cloud login</b> in this version. If you tick “Remember me”, your player name and best score are stored <b>only on this device</b> (browser/app local storage) so the game can welcome you back. That tick is your consent; untick it and nothing is saved.</p>
+<p>FORKANOID has <b>no server account and no cloud login</b> in this version. If you tick “Remember me”, your player name, best score and checkpoint stage (21, 41, 61 or 81 after passing stage 20, 40, 60 or 80) are stored <b>only on this device</b> (browser/app local storage) so the game can welcome you back to your checkpoint. That tick is your consent for saving your name; the checkpoint and best score stay only on this device and <b>Delete profile</b> erases them.</p>
 <p>We collect <b>no</b> email, password, location, contacts, advertising ID or analytics, and the game sends <b>no data</b> to us or anyone else. No ads, no tracking, no play-to-earn.</p>
-<p>Your rights: see what is stored (your name above), change it any time, or erase it with <b>Delete profile</b> — that removes your name and best score from this device immediately. Uninstalling the app also removes it. Questions: druidmagicaltribe.in@gmail.com</p>
+<p>Your rights: see what is stored (your name above), change it any time, or erase it with <b>Delete profile</b> — that removes your name, best score and saved checkpoint from this device immediately. Uninstalling the app also removes it. Questions: druidmagicaltribe.in@gmail.com</p>
 <p>A future version may offer optional Google Play Games sign-in; it will be announced here first and will never be required to play.</p>
 </div>
 <button id="launchBtn" type="button">▶ Launch</button>
 <div class="startMusicRow"><button id="startMusicBtn" type="button">🔊 Music: On</button><button id="startNextBtn" type="button" title="Next track">⏭ Next track</button></div>
-<p class="legend"><b>How to play:</b> move your finger to guide the log. Tap to launch the fairy. Catch falling gifts: 🍄 Wide Log, ✨ Triple Fairies, ❤️ Extra Life, 🍯 Sticky Honey (up to 3 fairies stick to the log — a 4th bounces off at a random angle), ☄️ Comet Pierce, 🌬️ Slow Wind, 💧 Splash (break a Splash brick, catch the drop for 3 charges, press 💧 to fire — one Splash breaks one brick completely, even a 🪨 Stone brick; charges carry to the next stage and are kept if you lose a life). 🪨 Stone bricks cannot be broken by the fairy — she only bounces off them, and a stage clears when every breakable block is gone. Clear every breakable forest block to enter the next grove — 20 geometric stages (circle, triangle, diamond, spiral, heart, maze, mandala…), each faster with tougher bricks. After stage 20 the patterns loop harder, the numbering keeps counting to stage 100 — clear stage 100 to finish the game. Checkpoints every twenty stages: pass stage 20, 40, 60 or 80 and, if you lose, Play Again returns you to stage 21, 41, 61 or 81 — not back to stage 1. 🌬️ Slow Wind can be pressed with a second finger while you keep holding and moving the log.</p>
+<p class="legend"><b>How to play:</b> move your finger to guide the log. Tap to launch the fairy. Catch falling gifts: 🍄 Wide Log, ✨ Triple Fairies, ❤️ Extra Life, 🍯 Sticky Honey (up to 3 fairies stick to the log — a 4th bounces off at a random angle), ☄️ Comet Pierce, 🌬️ Slow Wind, 💧 Splash (break a Splash brick, catch the drop for 3 charges, press 💧 to fire — one Splash breaks one brick completely, even a 🪨 Stone brick; charges carry to the next stage and are kept if you lose a life). 🪨 Stone bricks cannot be broken by the fairy — she only bounces off them, and a stage clears when every breakable block is gone. Clear every breakable forest block to enter the next grove — 20 geometric stages (circle, triangle, diamond, spiral, heart, maze, mandala…), each faster with tougher bricks. After stage 20 the patterns loop harder, the numbering keeps counting to stage 100 — clear stage 100 to finish the game. Checkpoints every twenty stages are saved on this device: pass stage 20, 40, 60 or 80 and your checkpoint (stage 21, 41, 61 or 81) is kept locally — if you lose, close the game or come back later, you return to that checkpoint, not back to stage 1. 🌬️ Slow Wind can be pressed with a second finger while you keep holding and moving the log.</p>
 <p id="bestScoreLine" style="display:none"></p>
 <p class="startCredit">Developed by John &amp; Marley<br>for DruiD MagicaL TribE<br>Music by DruiD MagicaL TribE Records artists</p>
 </div>
@@ -465,9 +465,15 @@ function paddleBase(){return Math.max(110,156-Math.min(46,(level-1)*3))} // log 
 function stageMsg(){return 'Stage '+level+' — '+stageName()+' · Tap to launch'}
 // v1.4.1 checkpoints: pass 20/40/60/80 and a lost game retries from 21/41/61/81, not stage 1.
 function checkpointStage(lvl){const l=(typeof lvl==='number'&&lvl>=1)?Math.min(100,Math.floor(lvl)):level;return l<=20?1:Math.floor((l-1)/20)*20+1}
+// Local save (2026-12-20): passing 20/40/60/80 saves checkpoint 21/41/61/81 on this
+// device only, so closing the app and returning resumes there, not at stage 1.
+const CHECKPOINTS=[1,21,41,61,81];
+let savedCheckpoint=1;try{const c=parseInt(localStorage.getItem('forkanoidCheckpoint')||'1',10);if(CHECKPOINTS.includes(c))savedCheckpoint=c}catch(e){}
+function saveCheckpoint(stage){const c=checkpointStage(stage);if(c<=savedCheckpoint)return savedCheckpoint;savedCheckpoint=c;try{localStorage.setItem('forkanoidCheckpoint',String(c))}catch(e){}syncBestLine();return c}
+function clearCheckpoint(){savedCheckpoint=1;try{localStorage.removeItem('forkanoidCheckpoint')}catch(e){}syncBestLine()}
 let bestScore=0;try{bestScore=parseInt(localStorage.getItem('forkanoidBest')||'0',10)||0}catch(e){}
 function updateBest(){if(score>bestScore){bestScore=score;try{localStorage.setItem('forkanoidBest',String(bestScore))}catch(e){}syncBestLine();return true}return false}
-function syncBestLine(){const el=document.getElementById('bestScoreLine');if(!el)return;if(bestScore>0){el.style.display='';el.textContent='🏆 Best score: '+bestScore}else el.style.display='none'}
+function syncBestLine(){const el=document.getElementById('bestScoreLine');if(!el)return;const parts=[];if(savedCheckpoint>1)parts.push('🌿 Checkpoint saved: Stage '+savedCheckpoint+' — Launch continues there');if(bestScore>0)parts.push('🏆 Best score: '+bestScore);if(parts.length){el.style.display='';el.textContent=parts.join(' · ')}else el.style.display='none'}
 function showOverlay(title,text,primaryLabel,onPrimary,secondaryLabel,onSecondary,graphicClass){
  const titleEl=document.getElementById('overlayTitle');
  if(graphicClass){titleEl.className='graphicTitle '+graphicClass;titleEl.innerHTML='<span class="graphicLetters"></span>';titleEl.querySelector('.graphicLetters').textContent=title}
@@ -483,7 +489,7 @@ function showGraph(rows){const g=document.getElementById('overlayGraph');if(!g)r
 function showStageIntro(){const el=document.getElementById('stageIntro');if(!el)return;document.getElementById('stageIntroTitle').textContent='Stage '+level+' — '+stageName();const stones=bricks.filter(b=>b.stone).length;document.getElementById('stageIntroText').textContent='🌿 Clear every breakable block'+(stones?' · 🪨 '+stones+' Stone brick'+(stones>1?'s':'')+' (fairy bounces off; 💧 Splash breaks one)':'')+(splashCharges>0?' · 💧 Splash ×'+splashCharges:'');el.classList.add('show')}
 function hideStageIntro(){const el=document.getElementById('stageIntro');if(el)el.classList.remove('show')}
 function backToStart(){
- hideOverlay();gameOver=false;restart();running=false;paused=false;
+ hideOverlay();gameOver=false;restart(savedCheckpoint);running=false;paused=false;
  document.body.classList.remove('playing');
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}
  syncBestLine();
@@ -491,6 +497,7 @@ function backToStart(){
 function stageCleared(){if(transitioning)return;transitioning=true;hideStageIntro();
  score+=250;running=false;launched=false;balls=[];gifts=[];hud();
  if(level>=100){ // stage 100 cleared: the game is finished
+  clearCheckpoint(); // a finished game starts fresh next time
   const isBest=updateBest();
   showOverlay('Congratulations!',
    '🏆 You cleared all 100 stages of the forest!'+(playerName?'\nPlayer: '+playerName:'')+'\nFinal score: '+score+' · Lives left: '+lives+'\n🏆 Best score: '+bestScore+(isBest&&score>0?' (new best!)':'')+'\nThe fairies dance for you, keeper of the grove. 🧚',
@@ -500,11 +507,12 @@ function stageCleared(){if(transitioning)return;transitioning=true;hideStageIntr
   setMsg('🏆 Congratulations! All 100 stages cleared!');return;
  }
  updateBest();
+ const newCheckpoint=(level%20===0&&level<100)?saveCheckpoint(level+1):0; // 20->21, 40->41, 60->61, 80->81, saved before the overlay
  const wasFinal=stageIndex()===STAGES.length-1;
  const nextLevel=level+1,nextName=STAGES[(nextLevel-1)%STAGES.length].name;
  showOverlay(wasFinal?'🌕 Forest Cleared!':'🌿 Grove Cleared!',
   (wasFinal?'You cleared all '+STAGES.length+' grove patterns.\nThe forest loops — harder now, and the numbering keeps counting to 100.':'Stage '+level+' — '+stageName()+' cleared!')+
-  '\nScore: '+score+' · Lives: '+lives+'\nNext: Stage '+nextLevel+' — '+nextName,
+  '\nScore: '+score+' · Lives: '+lives+(newCheckpoint>1?'\n🌿 Checkpoint saved on this device: Stage '+newCheckpoint+' — you will return here, not to stage 1':'')+'\nNext: Stage '+nextLevel+' — '+nextName,
   '▶ Stage '+nextLevel+' — '+nextName,
   ()=>{hideOverlay();level=nextLevel;running=true;paused=false;makeLevel()},
   '⌂ Back to Start',backToStart);
@@ -513,7 +521,7 @@ function stageCleared(){if(transitioning)return;transitioning=true;hideStageIntr
 }
 function showGameOver(){
  const isBest=updateBest();
- const checkpoint=checkpointStage(level);
+ const checkpoint=saveCheckpoint(level);
  showOverlay('Lost in the Forest',
   'The forest sleeps… for now.'+(playerName?'\nPlayer: '+playerName:'')+'\nFinal score: '+score+'\nStage reached: '+level+' — '+stageName()+'\n🌿 Checkpoint: Stage '+checkpoint+' — Play Again returns you there'+(checkpoint>1?', not to stage 1':'')+'\n🏆 Best score: '+bestScore+(isBest&&score>0?' (new best!)':''),
   '▶ Play Again — Stage '+checkpoint,
@@ -896,11 +904,11 @@ nameInput.addEventListener('change',saveProfile);
 rememberBox.addEventListener('change',saveProfile);
 document.getElementById('privacyBtn').onclick=()=>document.getElementById('privacyPanel').classList.toggle('show');
 deleteBtn.onclick=()=>{
- if(!confirm('Delete your local profile and best score from this device?'))return;
- try{localStorage.removeItem('forkanoidProfile');localStorage.removeItem('forkanoidBest')}catch(e){}
+ if(!confirm('Delete your local profile, best score and saved checkpoint from this device?'))return;
+ try{localStorage.removeItem('forkanoidProfile');localStorage.removeItem('forkanoidBest');localStorage.removeItem('forkanoidCheckpoint')}catch(e){}savedCheckpoint=1;
  playerName='';nameInput.value='';bestScore=0;syncBestLine();syncProfileUI();setMsg('Profile deleted from this device');
 };
-loadProfile();syncBestLine();makeLevel();requestAnimationFrame(loop);
+loadProfile();level=savedCheckpoint;syncBestLine();makeLevel();requestAnimationFrame(loop); // resume at saved checkpoint, not stage 1
 </script>
 <p class="legend" style="text-align:center;margin-top:18px">🌲 Developed by <b>John &amp; Marley</b> for <b>DruiD MagicaL TribE</b> · Music by <b>DruiD MagicaL TribE Records artists</b> 🧚</p>
 </body>
