@@ -289,6 +289,34 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #pierceComet{font-size:46px}
 #msg{top:calc(var(--sat) + 130px)}
 }
+
+/* 2026-12-20 desktop website only (fine pointer, >820px): NOTHING overlays the game background.
+   Bottom boxes removed from the background: left green side, one above the other, the two ACTIVE
+   buttons Slow Wind + Splash, then the two INACTIVE indicators honey pot + comet;
+   right green side, one above the other, Music / Next / Pause. Score/Lives + message sit in a
+   reserved strip above the canvas. Canvas shrinks to leave both side columns + top strip clear.
+   Mobile/tablet (coarse pointer) unchanged. */
+@media(pointer:fine) and (min-width:821px){
+#gameShell{--dcw:min(calc(100vw - 356px),calc((100dvh - 124px)*.75));--dtop:112px}
+#gameShell .stage,#gameShell:fullscreen .stage,#gameShell:-webkit-full-screen .stage{inset:var(--dtop) 0 12px 0;width:100vw;height:auto}
+#gameShell .stage canvas,#gameShell:fullscreen canvas,#gameShell:-webkit-full-screen canvas{width:var(--dcw);height:calc(var(--dcw)*1.333333);max-height:calc(100dvh - 124px)}
+#gameShell .hud{top:12px;left:50%;right:auto;transform:translateX(-50%);width:min(var(--dcw),420px);display:grid;grid-template-columns:1fr 1fr;gap:8px;justify-content:center}
+#gameShell .hud .pill{text-align:center;padding:6px 14px}
+#msg{top:54px;bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:var(--dcw);height:44px;padding:2px 16px;font-size:.85rem;line-height:1.15;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#infoRow{display:none}
+#gameShell #mainControls{position:absolute;inset:0;left:0;right:0;bottom:auto;transform:none;width:auto;height:auto;display:block;margin:0;pointer-events:none}
+#gameShell #mainControls button{position:absolute;pointer-events:auto;height:54px;padding:10px 8px;font-size:.95rem;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden}
+#gameShell #slowWindBtn{left:calc(50% - var(--dcw)/2 - 151px);top:calc(var(--dtop) + 70px);width:140px;font-size:.88rem;padding:10px 4px}
+#gameShell #splashBtn{left:calc(50% - var(--dcw)/2 - 151px);top:calc(var(--dtop) + 142px);width:140px;font-size:.88rem;padding:10px 4px}
+#slowWindBtn::after{content:' Slow Wind'}
+#splashBtn::after{content:' Splash'}
+#statusRow{left:calc(50% - var(--dcw)/2 - 151px);right:auto;top:calc(var(--dtop) + 214px);bottom:auto;transform:none;width:140px;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:18px;flex-wrap:nowrap}
+#honeyPot,#pierceComet{font-size:56px}
+#gameShell #musicBtn,#gameShell #nextBtn,#gameShell #pauseBtn{left:calc(50% + var(--dcw)/2 + 11px);width:150px;background:linear-gradient(#2e7d32,#14532d);border-color:#ffd700;color:#fff8d6}
+#gameShell #musicBtn{top:calc(var(--dtop) + 106px)}
+#gameShell #nextBtn{top:calc(var(--dtop) + 178px)}
+#gameShell #pauseBtn{top:calc(var(--dtop) + 250px)}
+}
 </style>
 </head>
 <body>
