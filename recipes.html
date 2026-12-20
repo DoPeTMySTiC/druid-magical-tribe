@@ -52,8 +52,8 @@ input[type=search],input[type=text]{width:100%}
 .note{color:#cfe8d8;line-height:1.6;font-size:.95rem}
 .back{display:inline-block;margin-top:22px;color:#ffd700}
 textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px solid rgba(255,179,71,.55);background:rgba(0,0,0,.35);color:#f5f5f0;font:inherit;line-height:1.6;resize:vertical}
-.voice{display:block;width:100%;min-height:52px;margin-top:12px;border:1px solid rgba(135,206,235,.8);border-radius:999px;background:rgba(20,40,30,.85);color:#87ceeb;font:inherit;font-weight:800;cursor:pointer}.voice.recording{background:#7a1f1f;color:#fff;border-color:#ffb3b3}.savepdf{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;background:#ffb347;color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
-@media print{body{background:#fff;color:#111}.lang,.list,#search,.remove,.savepdf,.back{display:none!important}.wrap{max-width:none}h1,h2,.cost,.card b{color:#111}.sub,.note,.unit{color:#333}input,textarea{border:1px solid #999;background:#fff;color:#111}.card{border-color:#999;background:#fff}}
+.voice{display:block;width:100%;min-height:52px;margin-top:12px;border:1px solid rgba(135,206,235,.8);border-radius:999px;background:rgba(20,40,30,.85);color:#87ceeb;font:inherit;font-weight:800;cursor:pointer}.voice.recording{background:#7a1f1f;color:#fff;border-color:#ffb3b3}.dishNameRow{display:flex;gap:8px;align-items:stretch}.dishNameRow input{flex:1;min-width:0}.voiceSmall{flex:0 0 48px;width:48px;min-height:48px;border:1px solid rgba(135,206,235,.8);border-radius:12px;background:rgba(20,40,30,.85);color:#87ceeb;font:inherit;font-size:1.15rem;cursor:pointer}.voiceSmall.recording{background:#7a1f1f;color:#fff;border-color:#ffb3b3}.savepdf{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;background:#ffb347;color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
+@media print{body{background:#fff;color:#111}.lang,.list,#search,.remove,.savepdf,.back,.voiceSmall{display:none!important}.wrap{max-width:none}h1,h2,.cost,.card b{color:#111}.sub,.note,.unit{color:#333}input,textarea{border:1px solid #999;background:#fff;color:#111}.card{border-color:#999;background:#fff}}
 .empty{border:1px dashed rgba(245,245,240,.4);border-radius:14px;padding:16px;color:#cfe8d8;line-height:1.6}
 </style>
 </head>
@@ -78,7 +78,7 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 </section>
 <section>
 <h2 id="dishTitle">Το πιάτο μου</h2>
-<input type="text" id="dishName" placeholder="Όνομα πιάτου">
+<div class="dishNameRow"><input type="text" id="dishName" placeholder="Όνομα πιάτου"><button class="voiceSmall" id="titleVoiceBtn" type="button" aria-label="🎙 Υπαγόρευση ονόματος πιάτου" title="🎙 Υπαγόρευση ονόματος πιάτου">🎙</button></div>
 <div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><span class="stepper"><input type="number" id="portions" min="1" max="1000" value="4"><span class="stepbtns"><button type="button" id="portionsUp">▲</button><button type="button" id="portionsDown">▼</button></span></span><span class="unit" id="portionsNote">οι ποσότητες ακολουθούν τις μερίδες αυτόματα</span></div>
 <div id="dish"></div>
 <div class="totals">
@@ -126,12 +126,12 @@ catalog.forEach((x,i)=>{x.push(i)});customIng.forEach(x=>catalog.push(x));
 const byName={};function rebuildByName(){catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:(priceOverrides[x[0]]!=null?priceOverrides[x[0]]:x[3]),cat:x[4],catEn:x[5],idx:x[6]});}rebuildByName();
 const $=id=>document.getElementById(id);
 const text={
-el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες ακολουθούν τις μερίδες αυτόματα",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",method:"Εκτέλεση",methodPlaceholder:"Γράψε εδώ την εκτέλεση της συνταγής...",voice:"🎙 Ηχογράφηση / υπαγόρευση εκτέλεσης",voiceStop:"⏹ Σταμάτα την ηχογράφηση",voiceUnsupported:"Η υπαγόρευση δεν υποστηρίζεται σε αυτόν τον browser. Μπορείς να γράψεις την εκτέλεση κανονικά.",savePdf:"Αποθήκευση σε PDF",privacy:"Απόρρητο",terms:"Όροι",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
-en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities scale automatically with portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",method:"Method",methodPlaceholder:"Write the recipe method here...",voice:"🎙 Record / dictate method",voiceStop:"⏹ Stop recording",voiceUnsupported:"Dictation is not supported in this browser. You can type the method normally.",savePdf:"Save to PDF",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price.",privacy:"Privacy",terms:"Terms"},
-de:{title:"Baue dein Gericht",subtitle:"Wähle Zutaten mit einem Klick, gib Gramm oder ml ein und sieh Gericht- und Portionskosten automatisch. Preise sind indicative griechische Durchschnittspreise und können durch eigene Kaufpreise ersetzt werden.",ingredients:"Zutatenliste",dish:"Mein Gericht",search:"Zutat suchen...",dishName:"Gerichtname",portions:"Portionen:",portionsNote:"Mengen folgen automatisch den Portionen",total:"Gesamtkosten",per:"Kosten / Portion",weight:"Gesamtgewicht",empty:"Das Gericht ist leer. Tippe Zutaten aus der Liste an.",method:"Zubereitung",methodPlaceholder:"Schreibe hier die Zubereitung...",voice:"🎙 Zubereitung diktieren",voiceStop:"⏹ Aufnahme stoppen",voiceUnsupported:"Diktieren wird hier nicht unterstützt. Du kannst normal schreiben.",savePdf:"Als PDF speichern",priceNote:"Durchschnittspreise: indicative griechische Marktpreise. Für echtes Catering eigene Kaufpreise eingeben.",privacy:"Datenschutz",terms:"Bedingungen"},
-es:{title:"Crea tu plato",subtitle:"Elige ingredientes con un clic, introduce gramos o ml y ve el coste del plato y de la porción automáticamente. Precios medios griegos indicativos, reemplazables por tus precios de compra.",ingredients:"Lista de ingredientes",dish:"Mi plato",search:"Buscar ingrediente...",dishName:"Nombre del plato",portions:"Porciones:",portionsNote:"las cantidades siguen las porciones automáticamente",total:"Coste total",per:"Coste / porción",weight:"Peso total",empty:"El plato está vacío. Toca ingredientes de la lista para añadirlos.",method:"Preparación",methodPlaceholder:"Escribe aquí la preparación...",voice:"🎙 Dictar preparación",voiceStop:"⏹ Detener grabación",voiceUnsupported:"El dictado no es compatible aquí. Puedes escribir normalmente.",savePdf:"Guardar en PDF",priceNote:"Precios medios indicativos del mercado griego. Para catering real introduce tus precios.",privacy:"Privacidad",terms:"Términos"},
-fr:{title:"Compose ton plat",subtitle:"Choisis les ingrédients en un clic, entre grammes ou ml et vois le coût du plat et de la portion automatiquement. Prix moyens grecs indicatifs, remplaçables par tes prix d'achat.",ingredients:"Liste des ingrédients",dish:"Mon plat",search:"Rechercher un ingrédient...",dishName:"Nom du plat",portions:"Portions :",portionsNote:"les quantités suivent les portions automatiquement",total:"Coût total",per:"Coût / portion",weight:"Poids total",empty:"Le plat est vide. Touche des ingrédients de la liste pour les ajouter.",method:"Préparation",methodPlaceholder:"Écris ici la préparation...",voice:"🎙 Dicter la préparation",voiceStop:"⏹ Arrêter l'enregistrement",voiceUnsupported:"La dictée n'est pas prise en charge ici. Tu peux écrire normalement.",savePdf:"Enregistrer en PDF",priceNote:"Prix moyens indicatifs du marché grec. Pour un vrai catering, entre tes prix d'achat.",privacy:"Confidentialité",terms:"Conditions"},
-it:{title:"Crea il tuo piatto",subtitle:"Scegli gli ingredienti con un clic, inserisci grammi o ml e vedi costo del piatto e della porzione automaticamente. Prezzi medi greci indicativi, sostituibili con i tuoi prezzi di acquisto.",ingredients:"Lista ingredienti",dish:"Il mio piatto",search:"Cerca ingrediente...",dishName:"Nome del piatto",portions:"Porzioni:",portionsNote:"le quantità seguono le porzioni automaticamente",total:"Costo totale",per:"Costo / porzione",weight:"Peso totale",empty:"Il piatto è vuoto. Tocca gli ingredienti della lista per aggiungerli.",method:"Preparazione",methodPlaceholder:"Scrivi qui la preparazione...",voice:"🎙 Detta la preparazione",voiceStop:"⏹ Ferma registrazione",voiceUnsupported:"La dettatura non è supportata qui. Puoi scrivere normalmente.",savePdf:"Salva in PDF",priceNote:"Prezzi medi indicativi del mercato greco. Per catering reale inserisci i tuoi prezzi.",privacy:"Privacy",terms:"Termini"}
+el:{title:"Χτίσε το Πιάτο σου",subtitle:"Διάλεξε υλικά με ένα κλικ, βάλε γραμμάρια ή ml, και δες το κόστος του πιάτου και της μερίδας να υπολογίζεται αυτόματα. Οι τιμές είναι μέσες ενδεικτικές τιμές Ελλάδας και μπορούν να αλλάξουν με δικές σου τιμές αγοράς.",ingredients:"Λίστα υλικών",dish:"Το πιάτο μου",search:"Αναζήτηση υλικού...",dishName:"Όνομα πιάτου",portions:"Μερίδες:",portionsNote:"οι ποσότητες ακολουθούν τις μερίδες αυτόματα",total:"Συνολικό κόστος",per:"Κόστος / μερίδα",weight:"Συνολικό βάρος",empty:"Το πιάτο είναι άδειο. Πάτα υλικά από τη λίστα για να τα προσθέσεις.",back:"← Πίσω στο DruiD Restaurant",method:"Εκτέλεση",methodPlaceholder:"Γράψε εδώ την εκτέλεση της συνταγής...",voice:"🎙 Ηχογράφηση / υπαγόρευση εκτέλεσης",voiceStop:"⏹ Σταμάτα την ηχογράφηση",voiceTitle:"🎙 Υπαγόρευση ονόματος πιάτου",voiceUnsupported:"Η υπαγόρευση δεν υποστηρίζεται σε αυτόν τον browser. Μπορείς να γράψεις την εκτέλεση κανονικά.",savePdf:"Αποθήκευση σε PDF",privacy:"Απόρρητο",terms:"Όροι",priceNote:"Πηγή μέσων τιμών: ενδεικτικές τιμές αγοράς Ελλάδας, προς σύνδεση με το Πόσο Κάνει (posokanei.gov.gr). Για πραγματικό κόστος catering, βάλε τη δική σου τιμή αγοράς."},
+en:{title:"Build Your Dish",subtitle:"Pick ingredients with one click, enter grams or ml, and see dish and portion cost calculated automatically. Prices are indicative average Greek prices and can be replaced with your own purchase prices.",ingredients:"Ingredient list",dish:"My dish",search:"Search ingredient...",dishName:"Dish name",portions:"Portions:",portionsNote:"quantities scale automatically with portions",total:"Total cost",per:"Cost / portion",weight:"Total weight",empty:"The dish is empty. Tap ingredients from the list to add them.",back:"← Back to DruiD Restaurant",method:"Method",methodPlaceholder:"Write the recipe method here...",voice:"🎙 Record / dictate method",voiceStop:"⏹ Stop recording",voiceTitle:"🎙 Dictate dish name",voiceUnsupported:"Dictation is not supported in this browser. You can type the method normally.",savePdf:"Save to PDF",priceNote:"Average-price source: indicative Greek market prices, to be connected with Poso Kanei (posokanei.gov.gr). For real catering cost, enter your own purchase price.",privacy:"Privacy",terms:"Terms"},
+de:{title:"Baue dein Gericht",subtitle:"Wähle Zutaten mit einem Klick, gib Gramm oder ml ein und sieh Gericht- und Portionskosten automatisch. Preise sind indicative griechische Durchschnittspreise und können durch eigene Kaufpreise ersetzt werden.",ingredients:"Zutatenliste",dish:"Mein Gericht",search:"Zutat suchen...",dishName:"Gerichtname",portions:"Portionen:",portionsNote:"Mengen folgen automatisch den Portionen",total:"Gesamtkosten",per:"Kosten / Portion",weight:"Gesamtgewicht",empty:"Das Gericht ist leer. Tippe Zutaten aus der Liste an.",method:"Zubereitung",methodPlaceholder:"Schreibe hier die Zubereitung...",voice:"🎙 Zubereitung diktieren",voiceStop:"⏹ Aufnahme stoppen",voiceTitle:"🎙 Gerichtname diktieren",voiceUnsupported:"Diktieren wird hier nicht unterstützt. Du kannst normal schreiben.",savePdf:"Als PDF speichern",priceNote:"Durchschnittspreise: indicative griechische Marktpreise. Für echtes Catering eigene Kaufpreise eingeben.",privacy:"Datenschutz",terms:"Bedingungen"},
+es:{title:"Crea tu plato",subtitle:"Elige ingredientes con un clic, introduce gramos o ml y ve el coste del plato y de la porción automáticamente. Precios medios griegos indicativos, reemplazables por tus precios de compra.",ingredients:"Lista de ingredientes",dish:"Mi plato",search:"Buscar ingrediente...",dishName:"Nombre del plato",portions:"Porciones:",portionsNote:"las cantidades siguen las porciones automáticamente",total:"Coste total",per:"Coste / porción",weight:"Peso total",empty:"El plato está vacío. Toca ingredientes de la lista para añadirlos.",method:"Preparación",methodPlaceholder:"Escribe aquí la preparación...",voice:"🎙 Dictar preparación",voiceStop:"⏹ Detener grabación",voiceTitle:"🎙 Dictar nombre del plato",voiceUnsupported:"El dictado no es compatible aquí. Puedes escribir normalmente.",savePdf:"Guardar en PDF",priceNote:"Precios medios indicativos del mercado griego. Para catering real introduce tus precios.",privacy:"Privacidad",terms:"Términos"},
+fr:{title:"Compose ton plat",subtitle:"Choisis les ingrédients en un clic, entre grammes ou ml et vois le coût du plat et de la portion automatiquement. Prix moyens grecs indicatifs, remplaçables par tes prix d'achat.",ingredients:"Liste des ingrédients",dish:"Mon plat",search:"Rechercher un ingrédient...",dishName:"Nom du plat",portions:"Portions :",portionsNote:"les quantités suivent les portions automatiquement",total:"Coût total",per:"Coût / portion",weight:"Poids total",empty:"Le plat est vide. Touche des ingrédients de la liste pour les ajouter.",method:"Préparation",methodPlaceholder:"Écris ici la préparation...",voice:"🎙 Dicter la préparation",voiceStop:"⏹ Arrêter l'enregistrement",voiceTitle:"🎙 Dicter le nom du plat",voiceUnsupported:"La dictée n'est pas prise en charge ici. Tu peux écrire normalement.",savePdf:"Enregistrer en PDF",priceNote:"Prix moyens indicatifs du marché grec. Pour un vrai catering, entre tes prix d'achat.",privacy:"Confidentialité",terms:"Conditions"},
+it:{title:"Crea il tuo piatto",subtitle:"Scegli gli ingredienti con un clic, inserisci grammi o ml e vedi costo del piatto e della porzione automaticamente. Prezzi medi greci indicativi, sostituibili con i tuoi prezzi di acquisto.",ingredients:"Lista ingredienti",dish:"Il mio piatto",search:"Cerca ingrediente...",dishName:"Nome del piatto",portions:"Porzioni:",portionsNote:"le quantità seguono le porzioni automaticamente",total:"Costo totale",per:"Costo / porzione",weight:"Peso totale",empty:"Il piatto è vuoto. Tocca gli ingredienti della lista per aggiungerli.",method:"Preparazione",methodPlaceholder:"Scrivi qui la preparazione...",voice:"🎙 Detta la preparazione",voiceStop:"⏹ Ferma registrazione",voiceTitle:"🎙 Detta il nome del piatto",voiceUnsupported:"La dettatura non è supportata qui. Puoi scrivere normalmente.",savePdf:"Salva in PDF",priceNote:"Prezzi medi indicativi del mercato greco. Per catering reale inserisci i tuoi prezzi.",privacy:"Privacy",terms:"Termini"}
 };
 function money(v){return "€"+v.toFixed(2)}
 function nameOf(x){if(lang==="el")return x[0];if(lang==="en"||x[6]==null)return x[1];return (ingNames[lang]||"").split("|")[x[6]]||x[1]}
@@ -140,7 +140,7 @@ function renderText(){
  const t=text[lang];document.documentElement.lang=lang;
  $("title").textContent=t.title;$("subtitle").textContent=t.subtitle;$("ingredientsTitle").textContent=t.ingredients;$("dishTitle").textContent=t.dish;
  $("search").placeholder=t.search;$("dishName").placeholder=t.dishName;$("portionsLabel").innerHTML="<b>"+t.portions+"</b>";$("portionsNote").textContent=t.portionsNote;
- $("methodTitle").textContent=t.method;$("method").placeholder=t.methodPlaceholder;$("voiceBtn").textContent=t.voice;$("savePdf").textContent=t.savePdf;$("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("privacyLink").textContent=t.privacy||"Privacy";$("termsLink").textContent=t.terms||"Terms";$("priceNote").textContent=t.priceNote;
+ $("methodTitle").textContent=t.method;$("method").placeholder=t.methodPlaceholder;$("voiceBtn").textContent=(recording&&voiceTarget==="method")?t.voiceStop:t.voice;$("titleVoiceBtn").textContent=(recording&&voiceTarget==="dishName")?"⏹":"🎙";$("titleVoiceBtn").setAttribute("aria-label",t.voiceTitle||t.voice);$("titleVoiceBtn").title=t.voiceTitle||t.voice;$("savePdf").textContent=t.savePdf;$("totalLabel").textContent=t.total;$("perLabel").textContent=t.per;$("weightLabel").textContent=t.weight;$("privacyLink").textContent=t.privacy||"Privacy";$("termsLink").textContent=t.terms||"Terms";$("priceNote").textContent=t.priceNote;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
 }
 function renderList(){
@@ -199,19 +199,23 @@ $("portionsUp").onclick=()=>{$("portions").value=Math.min(1000,(Number($("portio
 $("portionsDown").onclick=()=>{$("portions").value=Math.max(1,(Number($("portions").value)||1)-1);renderDish();};
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;renderText();renderList();renderDish();});
 
-let recognition=null,recording=false,voiceTimer=null,voiceDeadline=0,lastFinal="";
+let recognition=null,recording=false,voiceTimer=null,voiceDeadline=0,lastFinal="",voiceTarget="method";
 function stopVoice(){
  recording=false;
  if(voiceTimer){clearTimeout(voiceTimer);voiceTimer=null;}
  $("voiceBtn").classList.remove("recording");
  $("voiceBtn").textContent=text[lang].voice;
+ $("titleVoiceBtn").classList.remove("recording");
+ $("titleVoiceBtn").textContent="🎙";
 }
-window.__dishSpeech=(t,fin)=>{if(t){const c=$("method").value.trim();$("method").value=(c?c+" ":"")+t;}};
+window.__dishSpeech=(t,fin)=>{if(t){const c=$(voiceTarget).value.trim();$(voiceTarget).value=(c?c+" ":"")+t;}};
 window.__dishSpeechEnd=()=>stopVoice();
-$("voiceBtn").onclick=()=>{
+function toggleVoice(target){
+ voiceTarget=target;
+ const btn=target==="dishName"?$("titleVoiceBtn"):$("voiceBtn");
  if(window.DishNative){
    if(recording){DishNative.stopDictation();stopVoice();return;}
-   recording=true;$("voiceBtn").classList.add("recording");$("voiceBtn").textContent=text[lang].voiceStop;
+   recording=true;btn.classList.add("recording");btn.textContent=target==="dishName"?"⏹":text[lang].voiceStop;
    DishNative.startDictation({el:"el-GR",en:"en-US",de:"de-DE",es:"es-ES",fr:"fr-FR",it:"it-IT"}[lang]||"en-US");return;
  }
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -240,10 +244,10 @@ $("voiceBtn").onclick=()=>{
    }
    const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9α-ω ]/gi,"").replace(/\s+/g," ").trim();
    if(added&&norm(added)!==norm(lastFinal)){
-    const current=$("method").value.trim();
+    const current=$(voiceTarget).value.trim();
     if(!norm(current).endsWith(norm(added))){
      lastFinal=added;
-     $("method").value=(current?current+" ":"")+added;
+     $(voiceTarget).value=(current?current+" ":"")+added;
     }
    }
   };
@@ -264,11 +268,13 @@ $("voiceBtn").onclick=()=>{
   try{recognition.start();}catch(err){stopVoice();}
  };
  recording=true;
- $("voiceBtn").classList.add("recording");
- $("voiceBtn").textContent=text[lang].voiceStop;
+ btn.classList.add("recording");
+ btn.textContent=target==="dishName"?"⏹":text[lang].voiceStop;
  voiceTimer=null;
  startRecognition();
-};
+}
+$("voiceBtn").onclick=()=>toggleVoice("method");
+$("titleVoiceBtn").onclick=()=>toggleVoice("dishName");
 $("savePdf").onclick=()=>{
  const title=($("dishName").value.trim()||text[lang].dish);
  const lines=[title,"",text[lang].portions+" "+$("portions").value,""];
