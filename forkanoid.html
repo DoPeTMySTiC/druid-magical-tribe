@@ -220,6 +220,16 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell #mainControls{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 #infoRow{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 }
+
+/* 2026-12-20 mobile+tablet only: status/honey one line above Score/Lives, Score/Lives just above message, bottom boxes 3px down. Desktop unchanged. */
+@media(pointer:coarse) and (max-width:1200px){
+#statusRow{top:calc(env(safe-area-inset-top,0px) + 36px);flex-wrap:nowrap;max-width:96vw}
+#statusRow .pill{white-space:nowrap;line-height:1.25}
+#gameShell .hud{top:calc(env(safe-area-inset-top,0px) + 72px)}
+#msg{top:calc(env(safe-area-inset-top,0px) + 108px)}
+#gameShell #mainControls{bottom:calc(73px + env(safe-area-inset-bottom,0px))}
+#infoRow{bottom:calc(19px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
