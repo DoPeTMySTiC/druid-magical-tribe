@@ -248,13 +248,15 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #videoScreen video{opacity:0}
 #videoScreen.playing video{opacity:1}
 /* 2026-12-20 mobile+tablet only (coarse, <=1200px): NOTHING overlays the game background.
-   Reserved strips outside canvas, 11px gaps (~3mm): honey/status, 3mm, Score/Lives, 3mm, message, 3mm, game top;
-   game bottom, 3mm, Slow Wind/Splash info, 3mm, controls, Android nav allowance. Desktop unchanged. */
+   Reserved strips outside canvas, 11px gaps (~3mm): Score/Lives, 3mm, honey/status, 3mm, message, 3mm, game top;
+   game bottom, 3mm, Slow Wind/Splash info, 3mm, controls, Android nav allowance. Desktop unchanged.
+   Honey/status row is pinned inside the screen edges (8px each side) so the oval borders are fully
+   visible left and right; pills shrink with ellipsis instead of spilling off-screen, text left-aligned. */
 @media(pointer:coarse) and (max-width:1200px){
 #gameShell{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--g3:11px;--topR:calc(var(--sat) + 155px);--botR:calc(var(--sab) + 164px)}
-#statusRow{top:calc(var(--sat) + 30px);height:28px;align-items:center;flex-wrap:nowrap;max-width:96vw}
-#statusRow .pill{white-space:nowrap;line-height:1.25}
-#gameShell .hud{top:calc(var(--sat) + 69px);height:30px;align-items:stretch}
+#gameShell .hud{top:calc(var(--sat) + 30px);height:30px;align-items:stretch}
+#statusRow{top:calc(var(--sat) + 71px);height:28px;left:8px;right:8px;transform:none;width:auto;max-width:none;align-items:center;justify-content:flex-start;flex-wrap:nowrap}
+#statusRow .pill{white-space:nowrap;line-height:1.25;text-align:left;padding-left:8px;padding-right:10px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #msg{top:calc(var(--sat) + 110px);height:34px;padding:2px 12px;font-size:.78rem;line-height:1.15;display:flex;align-items:center;justify-content:center;max-width:min(92vw,560px);overflow:hidden}
 #gameShell .stage{inset:var(--topR) 0 var(--botR) 0;width:100vw;height:auto}
 #gameShell canvas{width:min(100vw,calc((100dvh - var(--topR) - var(--botR))*.75));height:min(calc(100dvh - var(--topR) - var(--botR)),133.333vw);max-height:calc(100dvh - var(--topR) - var(--botR))}
