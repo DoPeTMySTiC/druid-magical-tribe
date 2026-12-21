@@ -377,6 +377,17 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #musicBtn::after{content:' [M]'}
 #nextBtn::after{content:' [N]'}
 }
+
+/* 2026-12-21 Slow Wind [W] fully visible */
+@media(pointer:fine) and (min-width:821px){
+#gameShell #mainControls #slowWindBtn,#gameShell #mainControls #splashBtn{left:calc(50% - var(--dcw)/2 - 183px)!important;width:172px!important;max-width:172px!important;font-size:.86rem!important;white-space:nowrap!important;overflow:visible!important}
+}
+
+/* 2026-12-21 Slow above Wind [W] two lines */
+@media(pointer:fine) and (min-width:821px){
+#gameShell #mainControls #slowWindBtn{left:calc(50% - var(--dcw)/2 - 151px)!important;width:140px!important;max-width:140px!important;height:auto!important;min-height:64px!important;line-height:1.15!important;white-space:normal!important}
+#slowWindBtn::after{content:' Slow\A Wind [W]'!important;white-space:pre-line!important}
+}
 </style>
 </head>
 <body>
