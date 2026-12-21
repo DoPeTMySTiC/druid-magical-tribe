@@ -361,6 +361,14 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 .abilityIcon{width:48px;height:48px}.abilityEmoji{font-size:42px;line-height:48px}
 #honeyPot,#pierceComet{font-size:42px}
 }
+
+/* 2026-12-21 SOS desktop fix: side buttons must NOT stretch full width onto forest.
+   Earlier width:100% rule outranked side-column widths. Nothing on forest bg. */
+@media(pointer:fine) and (min-width:821px){
+#gameShell #mainControls #slowWindBtn,#gameShell #mainControls #splashBtn{left:calc(50% - var(--dcw)/2 - 151px)!important;width:140px!important;max-width:140px!important}
+#gameShell #mainControls #musicBtn,#gameShell #mainControls #nextBtn,#gameShell #mainControls #pauseBtn{left:calc(50% + var(--dcw)/2 + 11px)!important;width:150px!important;max-width:150px!important}
+#gameShell #mainControls button{flex:none!important;justify-self:auto!important}
+}
 </style>
 </head>
 <body>
