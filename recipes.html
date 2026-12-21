@@ -55,6 +55,19 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 .voice{display:block;width:100%;min-height:52px;margin-top:12px;border:1px solid rgba(135,206,235,.8);border-radius:999px;background:rgba(20,40,30,.85);color:#87ceeb;font:inherit;font-weight:800;cursor:pointer}.voice.recording{background:#7a1f1f;color:#fff;border-color:#ffb3b3}.dishNameRow{display:flex;gap:8px;align-items:stretch}.dishNameRow input{flex:1;min-width:0}.voiceSmall{flex:0 0 48px;width:48px;min-height:48px;border:1px solid rgba(135,206,235,.8);border-radius:12px;background:rgba(20,40,30,.85);color:#87ceeb;font:inherit;font-size:1.15rem;cursor:pointer}.voiceSmall.recording{background:#7a1f1f;color:#fff;border-color:#ffb3b3}.savepdf{display:block;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;background:#ffb347;color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
 @media print{body{background:#fff;color:#111}.lang,.list,#search,.remove,.savepdf,.back,.voiceSmall{display:none!important}.wrap{max-width:none}h1,h2,.cost,.card b{color:#111}.sub,.note,.unit{color:#333}input,textarea{border:1px solid #999;background:#fff;color:#111}.card{border-color:#999;background:#fff}}
 .empty{border:1px dashed rgba(245,245,240,.4);border-radius:14px;padding:16px;color:#cfe8d8;line-height:1.6}
+
+/* 2026-12-21 batch: reset fit, ingredient/plate no overlap, selected highlight */
+html,body{overflow-x:hidden}
+.portions{flex-wrap:wrap;max-width:100%}
+#resetBtn{max-width:100%}
+.list{overflow-x:hidden}
+.catitems{align-items:flex-start}
+.ing{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.ing.selected{background:#ffb347!important;color:#1a1206!important;border-color:#fff;box-shadow:0 0 0 2px rgba(255,179,71,.55)}
+.row{grid-template-columns:minmax(0,1fr) 104px 58px 30px;min-width:0}
+.row>*{min-width:0;overflow-wrap:anywhere}
+.totals .card{min-width:min(140px,100%)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 92px 52px 28px;gap:6px}}
 </style>
 </head>
 <body>
@@ -79,7 +92,7 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px 
 <section>
 <h2 id="dishTitle">Το πιάτο μου</h2>
 <div class="dishNameRow"><input type="text" id="dishName" placeholder="Όνομα πιάτου"><button class="voiceSmall" id="titleVoiceBtn" type="button" aria-label="🎙 Υπαγόρευση ονόματος πιάτου" title="🎙 Υπαγόρευση ονόματος πιάτου">🎙</button></div>
-<div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><span class="stepper"><input type="number" id="portions" min="1" max="1000" value="4"><span class="stepbtns"><button type="button" id="portionsUp">▲</button><button type="button" id="portionsDown">▼</button></span></span><span class="unit" id="portionsNote">οι ποσότητες ακολουθούν τις μερίδες αυτόματα</span></div>
+<div class="portions"><label id="portionsLabel"><b>Μερίδες:</b></label><span class="stepper"><input type="number" id="portions" min="1" max="1000" value="4"><span class="stepbtns"><button type="button" id="portionsUp">▲</button><button type="button" id="portionsDown">▼</button></span></span><button type="button" id="resetBtn" style="background:#e53935;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;flex:0 0 auto">RESET</button><span class="unit" id="portionsNote">οι ποσότητες ακολουθούν τις μερίδες αυτόματα</span></div>
 <div id="dish"></div>
 <div class="totals">
 <div class="card"><span id="totalLabel">Συνολικό κόστος</span><b id="total">€0.00</b></div>
@@ -122,7 +135,8 @@ let lang="el";
 let priceOverrides={};try{priceOverrides=JSON.parse(localStorage.getItem("bydPrices")||"{}")}catch(e){}
 let customIng=[];try{customIng=JSON.parse(localStorage.getItem("bydCustom")||"[]")}catch(e){}
 let basePortions=4;
-let items=[{name:"Μανιτάρια λευκά",qty:600},{name:"Κρεμμύδι ξερό",qty:150},{name:"Ελαιόλαδο έξτρα παρθένο",qty:40}];
+let items=[];let selectedIng=null;try{const _r=JSON.parse(localStorage.getItem("bydRecipe")||"null");if(_r&&Array.isArray(_r.items)){items=_r.items;selectedIng=_r.selectedIng||null;setTimeout(()=>{if(_r.name)$("dishName").value=_r.name;if(_r.portions)$("portions").value=_r.portions;if(_r.method)$("method").value=_r.method;renderList();renderDish();},0);}}catch(e){}
+function saveRecipe(){try{localStorage.setItem("bydRecipe",JSON.stringify({name:$("dishName").value,portions:$("portions").value,method:$("method").value,items:items,selectedIng:selectedIng}))}catch(e){}}
 catalog.forEach((x,i)=>{x.push(i)});customIng.forEach(x=>catalog.push(x));
 const byName={};function rebuildByName(){catalog.forEach(x=>byName[x[0]]={en:x[1],unit:x[2],price:(priceOverrides[x[0]]!=null?priceOverrides[x[0]]:x[3]),cat:x[4],catEn:x[5],idx:x[6]});}rebuildByName();
 const $=id=>document.getElementById(id);
@@ -156,8 +170,8 @@ function renderList(){
   const h=document.createElement("h3");h.className="cat";h.textContent=cat;$("ingredients").appendChild(h);
   const wrap=document.createElement("div");wrap.className="catitems";
   groups[cat].forEach(x=>{
-   const b=document.createElement("button");b.className="ing";b.textContent="+ "+nameOf(x);
-   b.onclick=()=>{if(!items.some(i=>i.name===x[0])){items.push({name:x[0],qty:x[2]==="ml"?50:100});renderDish();}};
+   const b=document.createElement("button");b.className="ing"+(selectedIng===x[0]?" selected":"");b.textContent="+ "+nameOf(x);
+   b.onclick=()=>{selectedIng=x[0];if(!items.some(i=>i.name===x[0]))items.push({name:x[0],qty:x[2]==="ml"?50:100});saveRecipe();renderList();renderDish();};
    wrap.appendChild(b);
   });
   const add=document.createElement("button");add.className="ing";add.textContent="+";add.title="+";
@@ -198,7 +212,10 @@ $("search").oninput=renderList;
 $("portions").onchange=renderDish;
 $("portionsUp").onclick=()=>{$("portions").value=Math.min(1000,(Number($("portions").value)||1)+1);renderDish();};
 $("portionsDown").onclick=()=>{$("portions").value=Math.max(1,(Number($("portions").value)||1)-1);renderDish();};
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;renderText();renderList();renderDish();});
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$("resetBtn").onclick=()=>{items=[];selectedIng=null;$("dishName").value="";$("method").value="";$("portions").value=4;try{localStorage.removeItem("bydRecipe")}catch(e){}renderList();renderDish();};
+["dishName","method","portions"].forEach(id=>$(id).addEventListener("input",saveRecipe));
+const _rd=renderDish;renderDish=function(){_rd();saveRecipe();};
+renderText();renderList();renderDish();});
 
 let recognition=null,recording=false,voiceTimer=null,voiceDeadline=0,lastFinal="",voiceTarget="method";
 function stopVoice(){
@@ -297,6 +314,9 @@ $("savePdf").onclick=()=>{
  const b64=btoa(pdf);
  const a=document.createElement("a");a.href="data:application/pdf;base64,"+b64;a.download=fname;a.click();
 };
+$("resetBtn").onclick=()=>{items=[];selectedIng=null;$("dishName").value="";$("method").value="";$("portions").value=4;try{localStorage.removeItem("bydRecipe")}catch(e){}renderList();renderDish();};
+["dishName","method","portions"].forEach(id=>$(id).addEventListener("input",saveRecipe));
+const _rd=renderDish;renderDish=function(){_rd();saveRecipe();};
 renderText();renderList();renderDish();
 </script>
 </body>
