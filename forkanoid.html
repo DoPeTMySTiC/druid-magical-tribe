@@ -369,6 +369,14 @@ body.playing #gameShell{display:block;position:fixed;inset:0;width:100vw;height:
 #gameShell #mainControls #musicBtn,#gameShell #mainControls #nextBtn,#gameShell #mainControls #pauseBtn{left:calc(50% + var(--dcw)/2 + 11px)!important;width:150px!important;max-width:150px!important}
 #gameShell #mainControls button{flex:none!important;justify-self:auto!important}
 }
+
+/* 2026-12-21 keyboard shortcuts displayed in side boxes (desktop solid green) */
+@media(pointer:fine) and (min-width:821px){
+#slowWindBtn::after{content:' Slow Wind [W]'!important}
+#splashBtn::after{content:' Splash [S]'!important}
+#musicBtn::after{content:' [M]'}
+#nextBtn::after{content:' [N]'}
+}
 </style>
 </head>
 <body>
@@ -1165,5 +1173,15 @@ setTimeout(()=>{const logo=splash?splash.querySelector('.forkanoidLogo'):null,ti
 loadProfile();level=savedCheckpoint;syncBestLine();makeLevel();requestAnimationFrame(loop); // resume at saved checkpoint, not stage 1
 </script>
 <p class="legend" style="text-align:center;margin-top:18px">🌲 Developed by <b>John &amp; Marley</b> for <b>DruiD MagicaL TribE</b> · Music by <b>DruiD MagicaL TribE Records artists</b> 🧚</p>
+
+<script>
+/* FORKANOID keyboard shortcuts: W Slow Wind, S Splash, M Music, N Next */
+document.addEventListener('keydown',function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ var t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+ var k=(e.key||'').toLowerCase(), id={w:'slowWindBtn',s:'splashBtn',m:'musicBtn',n:'nextBtn'}[k];
+ if(!id)return; var b=document.getElementById(id); if(b&&!b.disabled){e.preventDefault();b.click();}
+});
+</script>
 </body>
 </html>
