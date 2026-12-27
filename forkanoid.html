@@ -1245,7 +1245,9 @@ function fadeGameMusic(target,dur){
 function playCheckpointIntro(){
  const prev=level-1;
  if((prev===20||prev===40||prev===60||prev===80)&&typeof MILESTONE_VIDEOS!=='undefined'&&MILESTONE_VIDEOS[prev]){
-  playForkanoiVideo(MILESTONE_VIDEOS[prev],'',null);
+  // Music waits for the actual game screen: fade it out under the film, bring it back 2s after the film ends
+  const prevVol=audio.volume;fadeGameMusic(0,900);
+  playForkanoiVideo(MILESTONE_VIDEOS[prev],'',function(){setTimeout(()=>fadeGameMusic(prevVol,800),2000)});
  }
 }
 function showMilestone(clearedStage,checkpoint,then){
