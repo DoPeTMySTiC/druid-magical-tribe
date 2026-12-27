@@ -1245,9 +1245,10 @@ function fadeGameMusic(target,dur){
 function playCheckpointIntro(){
  const prev=level-1;
  if((prev===20||prev===40||prev===60||prev===80)&&typeof MILESTONE_VIDEOS!=='undefined'&&MILESTONE_VIDEOS[prev]){
-  // Music waits for the actual game screen: fade it out under the film, bring it back 2s after the film ends
-  const prevVol=audio.volume;fadeGameMusic(0,900);
-  playForkanoiVideo(MILESTONE_VIDEOS[prev],'',function(){setTimeout(()=>fadeGameMusic(prevVol,800),2000)});
+  // John's rule: NO game music over the film at all (not even a fade tail) — hold it fully silent,
+  // and start it only when the actual stage screen begins: film end + 2 seconds.
+  audio.pause();
+  playForkanoiVideo(MILESTONE_VIDEOS[prev],'',function(){setTimeout(()=>{if(musicOn&&document.body.classList.contains('playing'))audio.play().catch(()=>{})},2000)});
  }
 }
 function showMilestone(clearedStage,checkpoint,then){
