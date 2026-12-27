@@ -68,6 +68,7 @@ html,body{overflow-x:hidden}
 .row>*{min-width:0;overflow-wrap:anywhere}
 .totals .card{min-width:min(140px,100%)}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 92px 52px 28px;gap:6px}}
+/* 2026-12-27 batch: reset confirmation dialog; ingredient highlight persists while in dish */
 </style>
 </head>
 <body>
@@ -148,6 +149,7 @@ es:{subtitle:"Elige ingredientes con un clic, introduce gramos o ml y ve el cost
 fr:{subtitle:"Choisis les ingrédients en un clic, entre grammes ou ml et vois le coût du plat et de la portion automatiquement. Prix moyens grecs indicatifs, remplaçables par tes prix d'achat.",ingredients:"Liste des ingrédients",dish:"Mon plat",search:"Rechercher un ingrédient...",dishName:"Nom du plat",portions:"Portions :",portionsNote:"les quantités suivent les portions automatiquement",total:"Coût total",per:"Coût / portion",weight:"Poids total",empty:"Le plat est vide. Touche des ingrédients de la liste pour les ajouter.",method:"Préparation",methodPlaceholder:"Écris ici la préparation...",voice:"🎙 Dicter la préparation",voiceStop:"⏹ Arrêter l'enregistrement",voiceTitle:"🎙 Dicter le nom du plat",voiceUnsupported:"La dictée n'est pas prise en charge ici. Tu peux écrire normalement.",savePdf:"Enregistrer en PDF",priceNote:"Prix indicatifs : contrôle curaté 20/12/2026 en référence à PosoKanei (posokanei.gov.gr) et aux prix publics des supermarchés grecs. Pas de connexion en direct. Tes prix ne sont jamais écrasés.",privacy:"Confidentialité",terms:"Conditions"},
 it:{subtitle:"Scegli gli ingredienti con un clic, inserisci grammi o ml e vedi costo del piatto e della porzione automaticamente. Prezzi medi greci indicativi, sostituibili con i tuoi prezzi di acquisto.",ingredients:"Lista ingredienti",dish:"Il mio piatto",search:"Cerca ingrediente...",dishName:"Nome del piatto",portions:"Porzioni:",portionsNote:"le quantità seguono le porzioni automaticamente",total:"Costo totale",per:"Costo / porzione",weight:"Peso totale",empty:"Il piatto è vuoto. Tocca gli ingredienti della lista per aggiungerli.",method:"Preparazione",methodPlaceholder:"Scrivi qui la preparazione...",voice:"🎙 Detta la preparazione",voiceStop:"⏹ Ferma registrazione",voiceTitle:"🎙 Detta il nome del piatto",voiceUnsupported:"La dettatura non è supportata qui. Puoi scrivere normalmente.",savePdf:"Salva in PDF",priceNote:"Prezzi indicativi: controllo curato 20/12/2026 con riferimento a PosoKanei (posokanei.gov.gr) e prezzi pubblici dei supermercati greci. Nessuna connessione live. I tuoi prezzi non vengono mai sovrascritti.",privacy:"Privacy",terms:"Termini"}
 };
+text.el.resetConfirm="Σίγουρα θέλεις να καθαρίσεις το πιάτο; Θα χαθούν όλα τα υλικά, το όνομα και η εκτέλεση.";text.en.resetConfirm="Are you sure you want to reset? All ingredients, the dish name and the method will be cleared.";text.de.resetConfirm="Willst du wirklich zurücksetzen? Alle Zutaten, der Gerichtname und die Zubereitung werden gelöscht.";text.es.resetConfirm="¿Seguro que quieres reiniciar? Se borrarán todos los ingredientes, el nombre y la preparación.";text.fr.resetConfirm="Veux-tu vraiment réinitialiser ? Tous les ingrédients, le nom et la préparation seront effacés.";text.it.resetConfirm="Vuoi davvero azzerare? Tutti gli ingredienti, il nome e la preparazione verranno cancellati.";
 function money(v){return "€"+v.toFixed(2)}
 function nameOf(x){if(lang==="el")return x[0];if(lang==="en"||x[6]==null)return x[1];return (ingNames[lang]||"").split("|")[x[6]]||x[1]}
 const catNames={de:{"Vegetables":"Gemüse","Fruits":"Obst","Meats":"Fleisch","Seafood":"Meeresfrüchte","Dairy & eggs":"Milchprodukte & Eier","Pulses, rice & pasta":"Hülsenfrüchte, Reis & Pasta","Spices & herbs":"Gewürze & Kräuter","Oils, sauces & vinegars":"Öle, Saucen & Essig","Sweet ingredients & nuts":"Süße Zutaten & Nüsse"},es:{"Vegetables":"Verduras","Fruits":"Frutas","Meats":"Carnes","Seafood":"Mariscos","Dairy & eggs":"Lácteos y huevos","Pulses, rice & pasta":"Legumbres, arroz y pasta","Spices & herbs":"Especias y hierbas","Oils, sauces & vinegars":"Aceites, salsas y vinagres","Sweet ingredients & nuts":"Ingredientes dulces y frutos secos"},fr:{"Vegetables":"Légumes","Fruits":"Fruits","Meats":"Viandes","Seafood":"Fruits de mer","Dairy & eggs":"Produits laitiers et œufs","Pulses, rice & pasta":"Légumineuses, riz et pâtes","Spices & herbs":"Épices et herbes","Oils, sauces & vinegars":"Huiles, sauces et vinaigres","Sweet ingredients & nuts":"Ingrédients sucrés et noix"},it:{"Vegetables":"Verdure","Fruits":"Frutta","Meats":"Carni","Seafood":"Frutti di mare","Dairy & eggs":"Latticini e uova","Pulses, rice & pasta":"Legumi, riso e pasta","Spices & herbs":"Spezie ed erbe","Oils, sauces & vinegars":"Oli, salse e aceti","Sweet ingredients & nuts":"Ingredienti dolci e frutta secca"}};
@@ -170,7 +172,7 @@ function renderList(){
   const h=document.createElement("h3");h.className="cat";h.textContent=cat;$("ingredients").appendChild(h);
   const wrap=document.createElement("div");wrap.className="catitems";
   groups[cat].forEach(x=>{
-   const b=document.createElement("button");b.className="ing"+(selectedIng===x[0]?" selected":"");b.textContent="+ "+nameOf(x);
+   const b=document.createElement("button");b.className="ing"+(items.some(i=>i.name===x[0])?" selected":"");b.textContent="+ "+nameOf(x);
    b.onclick=()=>{selectedIng=x[0];if(!items.some(i=>i.name===x[0]))items.push({name:x[0],qty:x[2]==="ml"?50:100});saveRecipe();renderList();renderDish();};
    wrap.appendChild(b);
   });
@@ -201,18 +203,19 @@ function renderDish(){
   qtyCell.appendChild(stepWrap);qtyCell.appendChild(unit);
   const costEl=document.createElement("div");costEl.className="cost";costEl.textContent=money(cost);
   const remove=document.createElement("button");remove.className="remove";remove.textContent="×";
-  remove.onclick=()=>{items.splice(idx,1);renderDish();};
+  remove.onclick=()=>{items.splice(idx,1);renderList();renderDish();};
   row.append(label,qtyCell,costEl,remove);dish.appendChild(row);
  });
  const p=Math.max(1,Number($("portions").value)||1);
  $("total").textContent=money(total);$("per").textContent=money(total/p);
  $("weight").textContent=weight>=1000?(weight/1000).toFixed(2)+" kg":Math.round(weight)+" g/ml";
 }
+function doReset(){items=[];selectedIng=null;$("dishName").value="";$("method").value="";$("portions").value=4;try{localStorage.removeItem("bydRecipe")}catch(e){}renderList();renderDish();}
 $("search").oninput=renderList;
 $("portions").onchange=renderDish;
 $("portionsUp").onclick=()=>{$("portions").value=Math.min(1000,(Number($("portions").value)||1)+1);renderDish();};
 $("portionsDown").onclick=()=>{$("portions").value=Math.max(1,(Number($("portions").value)||1)-1);renderDish();};
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$("resetBtn").onclick=()=>{items=[];selectedIng=null;$("dishName").value="";$("method").value="";$("portions").value=4;try{localStorage.removeItem("bydRecipe")}catch(e){}renderList();renderDish();};
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$("resetBtn").onclick=()=>{if(confirm(text[lang].resetConfirm))doReset();};
 ["dishName","method","portions"].forEach(id=>$(id).addEventListener("input",saveRecipe));
 const _rd=renderDish;renderDish=function(){_rd();saveRecipe();};
 renderText();renderList();renderDish();});
@@ -314,7 +317,7 @@ $("savePdf").onclick=()=>{
  const b64=btoa(pdf);
  const a=document.createElement("a");a.href="data:application/pdf;base64,"+b64;a.download=fname;a.click();
 };
-$("resetBtn").onclick=()=>{items=[];selectedIng=null;$("dishName").value="";$("method").value="";$("portions").value=4;try{localStorage.removeItem("bydRecipe")}catch(e){}renderList();renderDish();};
+$("resetBtn").onclick=()=>{if(confirm(text[lang].resetConfirm))doReset();};
 ["dishName","method","portions"].forEach(id=>$(id).addEventListener("input",saveRecipe));
 const _rd=renderDish;renderDish=function(){_rd();saveRecipe();};
 renderText();renderList();renderDish();
