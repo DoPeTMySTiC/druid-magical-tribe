@@ -1087,9 +1087,9 @@ let paddlePointerId=null; // v1.4.0 multi-touch: the log follows ONE finger; a s
 cv.addEventListener('pointermove',e=>{if(paddlePointerId!==null&&e.pointerId!==paddlePointerId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():null;moveTo(evs&&evs.length?evs[evs.length-1].clientX:e.clientX)},{passive:false});
 const endPaddlePointer=e=>{if(e.pointerId===paddlePointerId)paddlePointerId=null};
 cv.addEventListener('pointerup',endPaddlePointer);cv.addEventListener('pointercancel',endPaddlePointer);
-gameShellTap();
-function gameShellTap(){document.getElementById('gameShell').addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('#overlay')||e.target.closest('#pauseScreen'))return;if(balls.some(b=>b.stuck))launch()})}
-cv.addEventListener('pointerdown',e=>{if(paddlePointerId!==null&&e.pointerId!==paddlePointerId)return;e.preventDefault();paddlePointerId=e.pointerId;refreshRect();try{cv.setPointerCapture(e.pointerId)}catch(_){}moveTo(e.clientX);launch()},{passive:false});
+// Tap-to-launch removed at John's word (2026-12-27): the flower button is the only touch launch.
+// (The shell-wide stuck-fairy tap relaunch that lived here is gone for the same reason.)
+cv.addEventListener('pointerdown',e=>{if(paddlePointerId!==null&&e.pointerId!==paddlePointerId)return;e.preventDefault();paddlePointerId=e.pointerId;refreshRect();try{cv.setPointerCapture(e.pointerId)}catch(_){}moveTo(e.clientX)},{passive:false}); // log movement only — launching is the flower button's job (Space still launches on keyboard)
 cv.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false}); // pointer events move the log; touchmove only stops scrolling, so a 2nd finger can press buttons
 window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '){e.preventDefault();launch()}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='f')fireSplash()});
 window.addEventListener('keyup',e=>keys[e.key]=false);
