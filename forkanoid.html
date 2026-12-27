@@ -481,7 +481,7 @@ function setMsg(t){msgCache=t} // message/info box removed completely 2026-12-20
 // --- 2026-12-27: flower Launch button (graphic, John's design) — launches the fairy without touching the field
 const flowerBtn=document.getElementById('flowerLaunchBtn');
 function syncLaunchBtn(){if(!flowerBtn)return;const can=running&&!paused&&!gameOver&&!transitioning&&(!launched||balls.some(b=>b.stuck));flowerBtn.classList.toggle('off',!can)}
-if(flowerBtn)flowerBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();launch();syncLaunchBtn()});
+if(flowerBtn)flowerBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();launch();syncLaunchBtn()}); // touch-down like every other in-game button, so a second finger can launch while the first holds the log
 function hud(){const k=score+'|'+lives;if(k!==hudCache){hudCache=k;scoreEl.textContent=score;livesEl.textContent=lives}syncSticky();syncPierce();syncSlowWind();syncSplash();syncLaunchBtn()}
 let splashShown=-1;
 function syncSplash(){const btn=document.getElementById('splashBtn'),icon=document.getElementById('splashIcon'),cnt=document.getElementById('splashCount');if(btn&&splashCharges!==splashShown){splashShown=splashCharges;btn.innerHTML='💧<span class="btnCount"> ×'+splashCharges+'</span>';btn.disabled=splashCharges<=0;btn.className=splashCharges>0?'charged':''}if(cnt)cnt.textContent=splashCharges;if(icon)icon.classList.toggle('abilityOff',splashCharges<=0)}
