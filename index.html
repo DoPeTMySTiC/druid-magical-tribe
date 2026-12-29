@@ -380,7 +380,10 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
       </select>
     </div>
     <div class="products" id="products"></div>
+    <div id="all-showcase" class="nft-grid" hidden></div>
+    <div id="all-toggle-row" style="text-align:center;margin:6px 0 2px" hidden><button type="button" class="chip all-toggle-btn" aria-expanded="false">Show all</button></div>
     <div id="all-grid" class="nft-grid" hidden></div>
+    <div id="all-bottom-row" style="text-align:center;margin:2px 0 10px" hidden><button type="button" class="chip all-toggle-btn" aria-expanded="false">Show all</button></div>
     <p class="empty" id="empty" hidden>Nothing in the market matches that — try another word.</p>
     <div id="nft-grid" hidden>
 <p class="lede" style="margin-bottom:6px">Forty pieces — the first release of each is €70: the NFT plus its stamped T-shirt. Tap a piece for its own page.</p>
@@ -535,6 +538,14 @@ var PRODUCTS=[
 var filter="all";
 var box=document.getElementById("products"),empty=document.getElementById("empty");
 var allGrid=document.getElementById("all-grid");
+var allOpen=false;
+var sc=document.getElementById("all-showcase"),tr=document.getElementById("all-toggle-row"),br=document.getElementById("all-bottom-row");
+function syncAllToggle(){
+  document.querySelectorAll(".all-toggle-btn").forEach(function(b){
+    b.setAttribute("aria-expanded",allOpen?"true":"false");
+    b.textContent=allOpen?(window.__dmtLang==='el'?"Δείξε λιγότερα":"Show less"):(window.__dmtLang==='el'?"Δείξε τα όλα":"Show all");
+  });
+}
 function merchCard(p){
   var subject=encodeURIComponent("Market enquiry: "+p.name);
   var kind=(window.__dmtLang==='el'&&p.kind==='Macram\u00e9')?'\u039c\u03b1\u03ba\u03c1\u03b1\u03bc\u03ad':(window.__dmtLang==='el'&&p.kind==='Top')?'\u03a4\u03bf\u03c0':p.kind;
@@ -552,6 +563,7 @@ function render(){
   var ca=document.getElementById("chip-all"); if(ca)ca.textContent=(window.__dmtLang==='el'?"\u038c\u03bb\u03b1 ":"All ")+total;
   var isNft=filter==="nfts";
   var isAll=filter==="all";
+  if(!isAll){sc.hidden=true;tr.hidden=true;br.hidden=true;}
   document.getElementById("nft-grid").hidden=!isNft;
   allGrid.hidden=!isAll;
   box.style.display=(isNft||isAll)?"none":"";
@@ -564,11 +576,29 @@ function render(){
     document.querySelectorAll("#nft-grid .nft-grid figure").forEach(function(f){
       if(!q||f.textContent.toLowerCase().indexOf(q)>-1){pool.push({price:70,html:f.outerHTML});}
     });
-    if(sort==="low")pool.sort(function(a,b){return a.price-b.price});
-    else if(sort==="high")pool.sort(function(a,b){return b.price-a.price});
-    else shuffle(pool);
+    if(q||sort!=="listed"){
+      sc.hidden=true; tr.hidden=true; br.hidden=true;
+      if(sort==="low")pool.sort(function(a,b){return a.price-b.price});
+      if(sort==="high")pool.sort(function(a,b){return b.price-a.price});
+      allGrid.hidden=false;
+      allGrid.innerHTML=pool.map(function(x){return x.html}).join("");
+      empty.hidden=pool.length>0;
+      return;
+    }
+    shuffle(pool);
     allGrid.innerHTML=pool.map(function(x){return x.html}).join("");
-    empty.hidden=pool.length>0;
+    allGrid.hidden=!allOpen;
+    tr.hidden=false; br.hidden=!allOpen;
+    var pick=function(a){return a[Math.floor(Math.random()*a.length)];};
+    var tops=PRODUCTS.filter(function(p){return p.cat==="tops";});
+    var hoods=PRODUCTS.filter(function(p){return p.cat==="hoodies";});
+    var figs=[]; document.querySelectorAll("#nft-grid .nft-grid figure").forEach(function(f){figs.push(f);});
+    var show=[merchCard(pick(tops)),merchCard(pick(hoods)),pick(figs).outerHTML];
+    shuffle(show);
+    sc.innerHTML=show.join("");
+    sc.hidden=false;
+    empty.hidden=true;
+    syncAllToggle();
     return;
   }
   var list=PRODUCTS.filter(function(p){
@@ -581,13 +611,20 @@ function render(){
 }
 document.querySelectorAll(".chip").forEach(function(chip){
   chip.addEventListener("click",function(){
-    filter=chip.getAttribute("data-filter");
+    filter=chip.getAttribute("data-filter"); if(filter!=="all")allOpen=false;
     document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false")});
     render();
   });
 });
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
+document.querySelectorAll(".all-toggle-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    allOpen=!allOpen;
+    render();
+    if(!allOpen){var m=document.getElementById("market"); if(m)m.scrollIntoView({behavior:"smooth"});}
+  });
+});
 render();
 
 document.getElementById("copy-email").addEventListener("click",function(){
