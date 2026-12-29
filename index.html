@@ -228,7 +228,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
       <div class="stats">
         <div><b>3</b><span>Skyholders &amp; co-founders</span></div>
         <div><b>Goa</b><span>where it began · opening</span></div>
-        <div><b>5</b><span>pieces in the market</span></div>
+        <div><b id="market-count">45</b><span>pieces in the market</span></div>
       </div>
     </div>
     <img class="hero-logo" src="assets/druid-magical-tribe-logo.png" alt="DruiD MagicaL TribE — Tree of Life inside a Celtic knot circle">
@@ -368,7 +368,7 @@ footer img{width:54px;height:54px;border-radius:50%;object-fit:cover}
       <p class="lede">Our own pieces, made by the tribe. Income of DruiD MagicaL TribE is intended to help make its philosophy a reality and to support the wellbeing of the tribe. We are still small, artisanal and non-profit in aim — most products are limited supply, made for the wellbeing of the tribe, not commercial profit. Made to order by CyBeRpRiEsT. Enquire by email; order confirmed by email with size, shipping and total before payment.</p><div class="motifs"><span>Clothing</span><span>Our own produce</span><span>Honey · Μέλι</span><span>Spoon sweets · Γλυκά του κουταλιού</span><span>Canned organic · Κονσερβοποιημένα βιολογικά</span><span>Mother Nature products</span><span>NFT Vision</span></div><p class="lede">Market tabs will also carry products we produce ourselves — packaged honey, spoon sweets, canned organic goods and more that Mother Nature offers — limited supply, as available.</p>
     </div>
     <div class="market-tools">
-      <button class="chip" data-filter="all" aria-pressed="true">All 45</button>
+      <button class="chip" id="chip-all" data-filter="all" aria-pressed="true">All 45</button>
       <button class="chip" data-filter="tops" aria-pressed="false">Tops &amp; tees</button>
       <button class="chip" data-filter="hoodies" aria-pressed="false">Hoodies</button>
       <button class="chip" data-filter="nfts" aria-pressed="false">NFTs</button>
@@ -547,6 +547,9 @@ function merchCard(p){
 }
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function render(){
+  var total=PRODUCTS.length+document.querySelectorAll("#nft-grid .nft-grid figure").length;
+  var mc=document.getElementById("market-count"); if(mc)mc.textContent=total;
+  var ca=document.getElementById("chip-all"); if(ca)ca.textContent=(window.__dmtLang==='el'?"\u038c\u03bb\u03b1 ":"All ")+total;
   var isNft=filter==="nfts";
   var isAll=filter==="all";
   document.getElementById("nft-grid").hidden=!isNft;
